@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export const Hero = () => {
   return (
-    <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 overflow-hidden">
+    <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-black opacity-20"></div>
       <div className="absolute inset-0 bg-gradient-to-r from-blue-900/50 to-transparent"></div>
@@ -62,10 +62,10 @@ export const Hero = () => {
           
           {/* Image */}
           <div className="relative">
-            <div className="bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl p-4 shadow-2xl">
+            <div className="bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl shadow-2xl">
               <div className="bg-white rounded-xl overflow-hidden shadow-lg">
                 <img 
-                  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80"
+                  src="https://images.unsplash.com/photo-1626105985445-6430a31f6f96?auto=format&fit=crop&w=600&q=80"
                   alt="Business meeting with laptops"
                   className="object-cover"
                 />

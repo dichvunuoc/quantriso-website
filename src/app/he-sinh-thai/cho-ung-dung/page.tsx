@@ -18,7 +18,10 @@ const featuredApps = [
   { id: 2, name: 'Kế toán', description: 'Kế toán doanh nghiệp', icon: Calculator, color: 'bg-blue-500' },
   { id: 3, name: 'CRM', description: 'Quản lý KH, bán hàng', icon: Users, color: 'bg-green-500' },
   { id: 4, name: 'Công việc', description: 'Quản lý công việc', icon: CheckSquare, color: 'bg-purple-500' },
-  { id: 5, name: 'Bộ giải pháp Quản trị', description: 'Giải pháp quản trị nguồn lực', icon: Building, color: 'bg-orange-500' }
+  { id: 5, name: 'Bộ giải pháp Quản trị', description: 'Giải pháp quản trị nguồn lực', icon: Building, color: 'bg-orange-500' },
+  { id: 6, name: 'MISA meinvoice', description: 'Hóa đơn điện tử', icon: FileText, color: 'bg-blue-600' },
+  { id: 7, name: 'Kế toán cho HTX', description: 'Phần mềm kế toán online...', icon: TrendingUp, color: 'bg-green-600' },
+  { id: 8, name: 'Thuế TNCN', description: 'Kê khai thuế TNCN', icon: FileText, color: 'bg-red-500' }
 ];
 
 const apps: any = {
@@ -120,9 +123,9 @@ const AppGalleryPage = () => {
                 {featuredApps.map((app, index) => {
                   const LucideIcon = app.icon;
                   return (
-                    <CarouselItem key={app.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                    <CarouselItem key={app.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4 py-2">
                       <div
-                        className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+                        className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
                         style={{ animationDelay: `${index * 0.1}s` }}
                       >
                         <div className="flex items-center justify-between gap-4">
@@ -133,16 +136,9 @@ const AppGalleryPage = () => {
                             <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate w-full text-left">
                               {app.name}
                             </h3>
-                            <p className="text-gray-600 text-sm leading-relaxed truncate">
+                            <p className="text-gray-600 text-sm leading-relaxed truncate text-left">
                               {app.description}
                             </p>
-                          </div>
-                          <div className="opacity-0 group-hover:opacity-100 transition-all duration-200">
-                            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                              </svg>
-                            </div>
                           </div>
                         </div>
                       </div>
@@ -204,7 +200,7 @@ const AppGalleryPage = () => {
                 return (
                   <div 
                     key={app.id}
-                    className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1"
+                    className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
                     style={{ animationDelay: `${index * 0.1}s` }}
                   >
                     {/* App Icon & Info Row */}
@@ -219,13 +215,6 @@ const AppGalleryPage = () => {
                         <p className="text-gray-600 text-sm leading-relaxed truncate">
                           {app.description}
                         </p>
-                      </div>
-                      <div className="opacity-0 group-hover:opacity-100 transition-all duration-200">
-                        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                          <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                          </svg>
-                        </div>
                       </div>
                     </div>
                   </div>
