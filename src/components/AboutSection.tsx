@@ -1,19 +1,59 @@
+"use client";
+import { motion, easeInOut, AnimatePresence } from 'framer-motion';
+import { Award, Star as LucideStar, Lightbulb } from 'lucide-react';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeInOut } },
+};
+
+const badgeVariants = {
+  hidden: { opacity: 0, y: -10, scale: 0.8 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: easeInOut } },
+};
+const headingVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: easeInOut, delay: 0.1 } },
+};
+const statVariants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: (i: number) => ({ opacity: 1, scale: 1, transition: { delay: i * 0.12, duration: 0.4, ease: easeInOut } }),
+};
+const featureVariants = {
+  hidden: { opacity: 0, x: 10 },
+  visible: (i: number) => ({ opacity: 1, x: 0, transition: { delay: i * 0.09, duration: 0.3, ease: easeInOut } }),
+};
+const imageVariants = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: easeInOut } },
+};
+const floatVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.8 },
+  visible: (i: number) => ({ opacity: 1, y: 0, scale: 1, transition: { delay: 0.2 + i * 0.15, duration: 0.5, ease: easeInOut } }),
+};
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20 bg-white">
+    <motion.section
+      id="about"
+      className="py-20 bg-white"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      variants={fadeInUp}
+    >
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Content Column */}
           <div className="space-y-8">
             <div className="space-y-6">
-              <div className="inline-flex items-center bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">
+              <motion.div className="inline-flex items-center bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium" variants={badgeVariants} initial="hidden" animate="visible">
                 💡 Về Quản trị số
-              </div>
-              <h2 className="text-4xl font-bold text-gray-900 leading-tight">
+              </motion.div>
+              <motion.h2 className="text-4xl font-bold text-gray-900 leading-tight" variants={headingVariants} initial="hidden" animate="visible">
                 Đồng hành cùng doanh nghiệp Việt trong hành trình 
                 <span className="text-blue-600"> chuyển đổi số</span>
-              </h2>
+              </motion.h2>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Với hơn 10 năm kinh nghiệm trong lĩnh vực công nghệ và quản trị doanh nghiệp, 
                 chúng tôi hiểu rõ những thách thức mà các doanh nghiệp Việt Nam phải đối mặt 
@@ -23,18 +63,23 @@ const AboutSection = () => {
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6">
-              <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl">
-                <div className="text-2xl font-bold text-blue-600">10+</div>
-                <div className="text-sm text-gray-600">Năm kinh nghiệm</div>
-              </div>
-              <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl">
-                <div className="text-2xl font-bold text-green-600">1000+</div>
-                <div className="text-sm text-gray-600">Doanh nghiệp tin tưởng</div>
-              </div>
-              <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-violet-50 rounded-2xl">
-                <div className="text-2xl font-bold text-purple-600">24/7</div>
-                <div className="text-sm text-gray-600">Hỗ trợ không ngừng</div>
-              </div>
+              {[
+                { value: '10+', label: 'Năm kinh nghiệm', color: 'text-blue-600', bg: 'from-blue-50 to-indigo-50' },
+                { value: '1000+', label: 'Doanh nghiệp tin tưởng', color: 'text-green-600', bg: 'from-green-50 to-emerald-50' },
+                { value: '24/7', label: 'Hỗ trợ không ngừng', color: 'text-purple-600', bg: 'from-purple-50 to-violet-50' },
+              ].map((stat, i) => (
+                <motion.div
+                  key={i}
+                  className={`text-center p-4 bg-gradient-to-br ${stat.bg} rounded-2xl`}
+                  custom={i}
+                  initial="hidden"
+                  animate="visible"
+                  variants={statVariants}
+                >
+                  <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
+                  <div className="text-sm text-gray-600">{stat.label}</div>
+                </motion.div>
+              ))}
             </div>
 
             <div className="space-y-4">
@@ -52,21 +97,21 @@ const AboutSection = () => {
                   'Hỗ trợ đa ngôn ngữ và đa múi giờ',
                   'Tuân thủ các quy định pháp lý trong nước'
                 ].map((item, index) => (
-                  <div key={index} className="flex items-start space-x-3">
+                  <motion.div key={index} className="flex items-start space-x-3" custom={index} initial="hidden" animate="visible" variants={featureVariants}>
                     <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center mt-0.5">
                       <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     </div>
                     <p className="text-gray-600">{item}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
           </div>
 
           {/* Image Column */}
-          <div className="relative">
+          <motion.div className="relative" variants={imageVariants} initial="hidden" animate="visible">
             <div className="relative">
               {/* Main image */}
               <div className="rounded-3xl overflow-hidden shadow-2xl">
@@ -78,26 +123,25 @@ const AboutSection = () => {
               </div>
               
               {/* Floating elements */}
-              <div className="absolute -top-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
+              <motion.div className="absolute -top-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-gray-100" custom={0} variants={floatVariants} initial="hidden" animate="visible">
                 <div className="text-center">
-                  <div className="text-3xl mb-2">🏆</div>
+                  <Award className="w-6 h-6 mb-2 mx-auto text-blue-600" />
                   <div className="text-sm font-semibold text-gray-900">Top 10</div>
                   <div className="text-xs text-gray-600">SaaS Việt Nam</div>
                 </div>
-              </div>
-              
-              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
+              </motion.div>
+              <motion.div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-gray-100" custom={1} variants={floatVariants} initial="hidden" animate="visible">
                 <div className="text-center">
-                  <div className="text-3xl mb-2">⭐</div>
+                  <LucideStar className="w-6 h-6 mb-2 mx-auto text-yellow-500" />
                   <div className="text-sm font-semibold text-gray-900">4.9/5</div>
                   <div className="text-xs text-gray-600">Đánh giá khách hàng</div>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
