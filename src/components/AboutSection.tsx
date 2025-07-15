@@ -1,6 +1,7 @@
 "use client";
-import { motion, easeInOut, AnimatePresence } from 'framer-motion';
-import { Award, Star as LucideStar, Lightbulb } from 'lucide-react';
+import { motion, easeInOut } from 'motion/react';
+import { Award, Star as LucideStar } from 'lucide-react';
+import Image from 'next/image';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -115,7 +116,7 @@ const AboutSection = () => {
             <div className="relative">
               {/* Main image */}
               <div className="rounded-3xl overflow-hidden shadow-2xl">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                   alt="Về Quản trị số"
                   className="w-full h-full object-cover rounded-2xl"

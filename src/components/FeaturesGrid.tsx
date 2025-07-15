@@ -1,5 +1,6 @@
 "use client";
-import { motion, easeInOut, AnimatePresence } from 'framer-motion';
+import { motion, easeInOut, AnimatePresence } from 'motion/react';
+import Image from 'next/image';
 
 const features = [
 	{
@@ -121,7 +122,7 @@ const FeaturesGrid = () => {
 									{/* Image */}
 									<motion.div className="flex-shrink-0" variants={imageVariants} initial="hidden" animate="visible">
 										<div className="size-40 rounded-2xl overflow-hidden shadow-lg group-hover:shadow-xl transition-all duration-300">
-											<img
+											<Image
 												src={feature.image}
 												alt={feature.title}
 												className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

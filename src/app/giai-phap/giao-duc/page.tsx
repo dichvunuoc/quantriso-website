@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import React from "react";
-
+import Image from "next/image";
 export default function GiaoDucPage() {
   return (
     <main className="bg-blue-50 text-blue-900 font-sans">
@@ -46,7 +46,7 @@ export default function GiaoDucPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           <div className="text-center">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80"
               alt="Classroom"
               className="mx-auto mb-3 md:mb-4 rounded shadow-md"
@@ -56,7 +56,7 @@ export default function GiaoDucPage() {
             </p>
           </div>
           <div className="text-center">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80"
               alt="Online Learning"
               className="mx-auto mb-3 md:mb-4 rounded shadow-md"
@@ -66,7 +66,7 @@ export default function GiaoDucPage() {
             </p>
           </div>
           <div className="text-center">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80"
               alt="Library"
               className="mx-auto mb-3 md:mb-4 rounded shadow-md"
@@ -85,7 +85,7 @@ export default function GiaoDucPage() {
         </h2>
         <div className="md:flex md:items-center md:space-x-10">
           <div className="md:w-1/2 mb-6 md:mb-0">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80"
               alt="Education System"
               className="rounded shadow-md"
@@ -180,12 +180,12 @@ export default function GiaoDucPage() {
         </h2>
         <div className="grid grid-cols-3 md:grid-cols-6 gap-6 items-center justify-center">
           {/* Replace with actual logos */}
-          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" alt="Trường A" className="mx-auto" />
-          <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80" alt="Trường B" className="mx-auto" />
-          <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80" alt="Trường C" className="mx-auto" />
-          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Trường D" className="mx-auto" />
-          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" alt="Trường E" className="mx-auto" />
-          <img src="https://images.unsplash.com/photo-1515165562835-cf3f1a7a7a3a?auto=format&fit=crop&w=800&q=80" alt="Trường F" className="mx-auto" />
+          <Image src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" alt="Trường A" className="mx-auto" />
+          <Image src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80" alt="Trường B" className="mx-auto" />
+          <Image src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80" alt="Trường C" className="mx-auto" />
+          <Image src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Trường D" className="mx-auto" />
+          <Image src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" alt="Trường E" className="mx-auto" />
+          <Image src="https://images.unsplash.com/photo-1515165562835-cf3f1a7a7a3a?auto=format&fit=crop&w=800&q=80" alt="Trường F" className="mx-auto" />
           {/* Add more logos as needed */}
         </div>
       </section>
@@ -197,7 +197,7 @@ export default function GiaoDucPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="rounded shadow-md overflow-hidden">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80"
               alt="Success Story 1"
               className="w-full"
@@ -208,7 +208,7 @@ export default function GiaoDucPage() {
             </div>
           </div>
           <div className="rounded shadow-md overflow-hidden">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80"
               alt="Success Story 2"
               className="w-full"
@@ -219,7 +219,7 @@ export default function GiaoDucPage() {
             </div>
           </div>
           <div className="rounded shadow-md overflow-hidden">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80"
               alt="Success Story 3"
               className="w-full"

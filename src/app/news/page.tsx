@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Clock, User, ArrowRight } from "lucide-react";
 import { newsArticles } from "@/data/newsData";
 import Link from "next/link";
+import Image from "next/image";
 
 const News = () => {
   
@@ -31,7 +32,7 @@ const News = () => {
             {newsArticles.map((article) => (
               <Card key={article.id} className="hover:shadow-lg transition-shadow duration-300 overflow-hidden border-0">
                 <div className="aspect-video overflow-hidden">
-                  <img
+                  <Image
                     src={article.image}
                     alt={article.title}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"

@@ -1,5 +1,5 @@
 "use client";
-import { motion, easeInOut } from 'framer-motion';
+import { motion, easeInOut } from 'motion/react';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },

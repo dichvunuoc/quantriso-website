@@ -1,3 +1,4 @@
+import Image from "next/image";
 
 const Partners = () => {
   const partners = [
@@ -23,7 +24,7 @@ const Partners = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {partners.map((partner, index) => (
             <div key={index} className="bg-white rounded-lg p-6 flex items-center justify-center hover:shadow-lg transition-shadow">
-              <img
+              <Image
                 src={partner.logo}
                 alt={partner.name}
                 className="max-h-12 object-contain"

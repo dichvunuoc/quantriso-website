@@ -12,6 +12,7 @@ import {
   Phone,
   MapPin
 } from "lucide-react";
+import Image from "next/image";
 
 const About = () => {
   const values = [
@@ -106,12 +107,12 @@ const About = () => {
               </Button>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
                 alt="Team working"
                 className="rounded-lg"
               />
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop"
                 alt="Modern office"
                 className="rounded-lg mt-8"
@@ -200,7 +201,7 @@ const About = () => {
               <Card key={index} className="text-center hover:shadow-lg transition-shadow border-0">
                 <CardContent className="p-6">
                   <div className="w-32 h-32 rounded-full overflow-hidden mx-auto mb-4">
-                    <img
+                    <Image
                       src={member.image}
                       alt={member.name}
                       className="w-full h-full object-cover"

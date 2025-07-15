@@ -1,6 +1,6 @@
 "use client";
 import { Star, ArrowRight } from 'lucide-react';
-import { motion, easeInOut, AnimatePresence } from 'framer-motion';
+import { motion, easeInOut, AnimatePresence } from 'motion/react';
 
 const testimonials = [
 	{
