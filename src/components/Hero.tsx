@@ -2,6 +2,7 @@
 import { Rocket, PlayCircle } from 'lucide-react';
 import { easeInOut, motion } from "motion/react";
 import Image from "next/image";
+import Link from 'next/link';
 
 const textVariants = {
   hidden: { opacity: 0, x: -40 },
@@ -48,14 +49,18 @@ const Hero = () => {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-blue-600 text-white cursor-pointer px-8 py-4 rounded-lg text-sm lg:text-lg font-semibold hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
-                <Rocket className="w-5 h-5" />
-                Bắt đầu ngay
-              </button>
-              <button className="bg-transparent border-2 cursor-pointer border-white text-white px-8 py-4 rounded-lg text-sm lg:text-lg font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 flex items-center justify-center gap-2">
-                <PlayCircle className="w-5 h-5" />
-                Yêu cầu demo
-              </button>
+              <Link href={"/he-sinh-thai/cho-ung-dung"}>
+                <button className="bg-blue-600 text-white cursor-pointer px-8 py-4 rounded-lg text-sm lg:text-lg font-semibold hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                  <Rocket className="w-5 h-5" />
+                  Bắt đầu ngay
+                </button>
+              </Link>
+              <Link href={"/contact"}>
+                <button className="bg-transparent border-2 cursor-pointer border-white text-white px-8 py-4 rounded-lg text-sm lg:text-lg font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 flex items-center justify-center gap-2">
+                  <PlayCircle className="w-5 h-5" />
+                  Yêu cầu demo
+                </button>
+              </Link>
             </div>
             <div className="flex items-center space-x-6 text-sm text-white pt-4">
               <div className="flex items-center">

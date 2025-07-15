@@ -2,44 +2,31 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 
 import { 
   MessageCircle, 
-  Bot, 
   Users, 
   Zap, 
-  Target, 
   BarChart3, 
-  Clock, 
   CheckCircle,
   Star,
   ArrowRight,
   Play,
   Globe,
   Shield,
-  Smartphone,
   Headphones,
-  Settings,
   TrendingUp,
   Database,
   Cpu,
   Layers,
   FileText,
   Monitor,
-  Coffee,
   Building,
-  Calendar,
   UserCheck,
   PhoneCall,
-  Mail,
   ChevronRight,
   Award,
   Briefcase,
-  Code,
-  PieChart,
-  BarChart,
-  LineChart,
   CreditCard
 } from 'lucide-react';
 
@@ -63,7 +50,7 @@ const Index = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-4 text-white">
-              Bắt đầu miễn phí 14 ngày
+              Bắt đầu miễn phí
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 text-lg px-8 py-4">
@@ -103,7 +90,7 @@ const Index = () => {
                     <CardTitle className="text-lg">Người dùng hoạt động</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-3xl font-bold text-green-600 mb-2">12,847</div>
+                    <div className="text-3xl font-bold text-green-600 mb-2">1,847</div>
                     <p className="text-sm text-gray-600">Trong 30 ngày qua</p>
                   </CardContent>
                 </Card>
@@ -119,7 +106,7 @@ const Index = () => {
                     <CardTitle className="text-lg">Tác vụ tự động</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-3xl font-bold text-purple-600 mb-2">8,426</div>
+                    <div className="text-3xl font-bold text-purple-600 mb-2">1,046</div>
                     <p className="text-sm text-gray-600">Hoàn thành hôm nay</p>
                   </CardContent>
                 </Card>
@@ -134,7 +121,7 @@ const Index = () => {
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold mb-2">15,000+</div>
+              <div className="text-4xl font-bold mb-2">1,000+</div>
               <div className="text-blue-100">Doanh nghiệp tin tưởng</div>
             </div>
             <div>
@@ -536,7 +523,7 @@ const Index = () => {
                   <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
                   <span>Phân tích cơ bản</span>
                 </div>
-                <Button className="w-full mt-8 bg-gray-600 hover:bg-gray-700">
+                <Button className="w-full mt-8 bg-gray-600 hover:bg-gray-700 text-white">
                   Bắt đầu miễn phí
                 </Button>
               </CardContent>
@@ -549,7 +536,7 @@ const Index = () => {
               <CardHeader className="text-center pb-6">
                 <CardTitle className="text-2xl font-bold">Chuyên Nghiệp</CardTitle>
                 <div className="text-5xl font-bold text-blue-600 mt-4">
-                  1,490K<span className="text-xl font-normal text-gray-600">/tháng</span>
+                  Liên hệ
                 </div>
                 <CardDescription className="text-lg mt-2">Cho doanh nghiệp vừa và nhỏ</CardDescription>
               </CardHeader>
@@ -582,9 +569,8 @@ const Index = () => {
                   <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
                   <span>Tùy chỉnh giao diện</span>
                 </div>
-                <Button className="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-lg">
-                  Chọn gói này
-                  <ArrowRight className="ml-2 w-4 h-4" />
+                <Button className="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white">
+                  Liên hệ tư vấn
                 </Button>
               </CardContent>
             </Card>
@@ -626,7 +612,7 @@ const Index = () => {
                   <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
                   <span>Tư vấn chiến lược</span>
                 </div>
-                <Button className="w-full mt-8 bg-purple-600 hover:bg-purple-700">
+                <Button className="w-full mt-8 bg-purple-600 hover:bg-purple-700 text-white">
                   Liên hệ tư vấn
                 </Button>
               </CardContent>
@@ -654,8 +640,8 @@ const Index = () => {
                   ))}
                 </div>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
-                  "Quản trị số AI đã thay đổi hoàn toàn cách chúng tôi vận hành. Hiệu quả tăng 400%, 
-                  chi phí giảm 60%. Đội ngũ giờ tập trung vào công việc sáng tạo hơn."
+                  Quản trị số AI đã thay đổi hoàn toàn cách chúng tôi vận hành. Hiệu quả tăng 400%, 
+                  chi phí giảm 60%. Đội ngũ giờ tập trung vào công việc sáng tạo hơn.
                 </p>
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
@@ -677,8 +663,8 @@ const Index = () => {
                   ))}
                 </div>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
-                  "AI Agent của Quản trị số hiểu rõ khách hàng Việt Nam. Tỷ lệ hài lòng của khách hàng 
-                  tăng từ 78% lên 96% chỉ sau 3 tháng triển khai."
+                  AI Agent của Quản trị số hiểu rõ khách hàng Việt Nam. Tỷ lệ hài lòng của khách hàng 
+                  tăng từ 78% lên 96% chỉ sau 3 tháng triển khai.
                 </p>
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
@@ -700,8 +686,8 @@ const Index = () => {
                   ))}
                 </div>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
-                  "Từ startup 10 người đến công ty 500+ nhân viên, Quản trị số AI luôn đồng hành. 
-                  Khả năng mở rộng không giới hạn với chi phí hợp lý."
+                  Từ startup 10 người đến công ty 500+ nhân viên, Quản trị số AI luôn đồng hành. 
+                  Khả năng mở rộng không giới hạn với chi phí hợp lý.
                 </p>
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
@@ -775,15 +761,15 @@ const Index = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 text-lg px-8 py-4">
-              Dùng thử miễn phí 14 ngày
+              Dùng thử miễn phí
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-4">
-              Đặt lịch tư vấn miễn phí
+              Đặt lịch tư vấn
             </Button>
           </div>
           <p className="text-blue-200 text-sm">
-            ⭐ Được tin tưởng bởi 15,000+ doanh nghiệp • Đánh giá 4.9/5 sao
+            ⭐ Được tin tưởng bởi 1,000+ doanh nghiệp • Đánh giá 4.9/5 sao
           </p>
         </div>
       </section>

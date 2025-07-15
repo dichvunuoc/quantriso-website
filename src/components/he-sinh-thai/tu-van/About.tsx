@@ -19,7 +19,7 @@ const About = () => {
             </p>
             <p className="text-lg text-gray-700 leading-relaxed">
               Những giải pháp tư vấn của QTS Consulting là sự kết tinh giữa tinh hoa quản trị thế giới 
-              "vốn đã được chuẩn hóa trên phạm vi toàn cầu" với "sự am tường về môi trường kinh doanh đặc thù ở Việt Nam".
+              vốn đã được chuẩn hóa trên phạm vi toàn cầu với sự am tường về môi trường kinh doanh đặc thù ở Việt Nam.
             </p>
           </div>
         </div>

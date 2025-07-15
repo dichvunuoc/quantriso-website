@@ -1,87 +1,43 @@
 "use client";
 import { useState } from 'react';
-import { Search, ChevronLeft, ChevronRight, Calculator, Users, User, Package, CheckSquare, BarChart3, ShoppingCart, Factory, Star, Clock, DollarSign, Shield, GraduationCap, Building, TrendingUp, Briefcase, FileText, Settings, Repeat, Globe } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { MINI_APPS, MiniApp } from '@/data/appsData';
+import Link from 'next/link';
 
+// Dynamically generate categories from apps object
 const categories = [
-  { id: 'all', name: 'Tất cả', count: 32 },
-  { id: 'finance', name: 'Tài chính', count: 8 },
-  { id: 'business', name: 'Kinh doanh', count: 6 },
-  { id: 'hr', name: 'Nhân sự', count: 5 },
-  { id: 'office', name: 'Văn phòng số', count: 7 },
-  { id: 'manufacturing', name: 'Sản xuất', count: 4 },
-  { id: 'education', name: 'Giáo dục', count: 2 }
+  { id: 'all', name: 'Tất cả', count: Object.values(MINI_APPS).flat().length },
+  ...Object.entries(MINI_APPS).map(([key, value]) => ({
+    id: key,
+    name:
+      key === 'finance' ? 'Tài chính' :
+      key === 'business' ? 'Kinh doanh' :
+      key === 'hr' ? 'Nhân sự' :
+      key === 'office' ? 'Văn phòng số' :
+      key === 'manufacturing' ? 'Sản xuất' :
+      key === 'education' ? 'Giáo dục' :
+      key,
+    count: (value as MiniApp[]).length
+  }))
 ];
 
-const featuredApps = [
-  { id: 1, name: 'Marketing', description: 'Tự động hóa Marketing', icon: BarChart3, color: 'bg-red-500' },
-  { id: 2, name: 'Kế toán', description: 'Kế toán doanh nghiệp', icon: Calculator, color: 'bg-blue-500' },
-  { id: 3, name: 'CRM', description: 'Quản lý KH, bán hàng', icon: Users, color: 'bg-green-500' },
-  { id: 4, name: 'Công việc', description: 'Quản lý công việc', icon: CheckSquare, color: 'bg-purple-500' },
-  { id: 5, name: 'Bộ giải pháp Quản trị', description: 'Giải pháp quản trị nguồn lực', icon: Building, color: 'bg-orange-500' },
-  { id: 6, name: 'MISA meinvoice', description: 'Hóa đơn điện tử', icon: FileText, color: 'bg-blue-600' },
-  { id: 7, name: 'Kế toán cho HTX', description: 'Phần mềm kế toán online...', icon: TrendingUp, color: 'bg-green-600' },
-  { id: 8, name: 'Thuế TNCN', description: 'Kê khai thuế TNCN', icon: FileText, color: 'bg-red-500' }
-];
-
-const apps: any = {
-  finance: [
-    { id: 1, name: 'Kế toán', description: 'Kế toán doanh nghiệp', icon: Calculator, color: 'bg-blue-500' },
-    { id: 2, name: 'Kế toán cho HKD', description: 'Phần mềm kế toán online...', icon: BarChart3, color: 'bg-green-500' },
-    { id: 3, name: 'Chữ ký số', description: 'Dịch vụ chữ ký số', icon: FileText, color: 'bg-purple-500' },
-    { id: 4, name: 'Công thanh toán', description: 'Giải pháp tự động hóa nh...', icon: DollarSign, color: 'bg-teal-500' },
-    { id: 5, name: 'Ngân hàng điện tử', description: 'Kết nối NH điện tử', icon: Building, color: 'bg-indigo-500' },
-    { id: 6, name: 'MISA meinvoice', description: 'Hóa đơn điện tử', icon: FileText, color: 'bg-blue-600' },
-    { id: 7, name: 'Kế toán cho HTX', description: 'Phần mềm kế toán online...', icon: TrendingUp, color: 'bg-green-600' },
-    { id: 8, name: 'Thuế TNCN', description: 'Kê khai thuế TNCN', icon: FileText, color: 'bg-red-500' }
-  ],
-  business: [
-    { id: 9, name: 'Marketing', description: 'Tự động hóa Marketing', icon: BarChart3, color: 'bg-red-500' },
-    { id: 10, name: 'CRM', description: 'Quản lý KH, bán hàng', icon: Users, color: 'bg-blue-500' },
-    { id: 11, name: 'Khuyến mại', description: 'Quản lý khuyến mại', icon: Star, color: 'bg-purple-500' },
-    { id: 12, name: 'Cửa hàng', description: 'Quản lý cửa hàng', icon: ShoppingCart, color: 'bg-indigo-500' },
-    { id: 13, name: 'Gotadi', description: 'Gotadi là trang web/ứng...', icon: Globe, color: 'bg-green-500' },
-    { id: 14, name: 'Công việc', description: 'Quản lý công việc', icon: CheckSquare, color: 'bg-teal-500' }
-  ],
-  hr: [
-    { id: 15, name: 'Bộ giải pháp Quản trị', description: 'Giải pháp quản trị nguồn...', icon: Building, color: 'bg-orange-500' },
-    { id: 16, name: 'Tuyển dụng', description: 'Quản lý tuyển dụng', icon: Search, color: 'bg-blue-500' },
-    { id: 17, name: 'Thông tin nhân sự', description: 'Hồ sơ nhân sự', icon: User, color: 'bg-green-500' },
-    { id: 18, name: 'Nhân viên', description: 'Thủ tục của nhân viên', icon: Briefcase, color: 'bg-purple-500' },
-    { id: 19, name: 'Mục tiêu', description: 'Quản lý mục tiêu', icon: Star, color: 'bg-red-500' }
-  ],
-  office: [
-    { id: 20, name: 'Đánh giá', description: 'Đánh giá nhân sự', icon: Star, color: 'bg-yellow-500' },
-    { id: 21, name: 'Chấm công', description: 'Quản lý chấm công', icon: Clock, color: 'bg-orange-500' },
-    { id: 22, name: 'Tiền lương', description: 'Tính lương tự động', icon: DollarSign, color: 'bg-green-500' },
-    { id: 23, name: 'BHXH', description: 'Kê khai BHXH', icon: Shield, color: 'bg-blue-500' },
-    { id: 24, name: 'Academy', description: 'Kho tài nguyên tri thức', icon: GraduationCap, color: 'bg-indigo-500' },
-    { id: 25, name: 'Quản lý tập đoàn', description: 'Quản lý kế toán tập đo...', icon: Building, color: 'bg-purple-500' },
-    { id: 26, name: 'Điều hành', description: 'Quản lý, điều hành', icon: TrendingUp, color: 'bg-teal-500' }
-  ],
-  manufacturing: [
-    { id: 27, name: 'Bộ giải pháp MISA', description: 'Kiến tạo văn hóa làm việc...', icon: Settings, color: 'bg-blue-500' },
-    { id: 28, name: 'Ghi chép', description: '', icon: FileText, color: 'bg-yellow-500' },
-    { id: 29, name: 'Văn thư', description: '', icon: FileText, color: 'bg-orange-500' },
-    { id: 30, name: 'Tài sản', description: '', icon: Package, color: 'bg-green-500' }
-  ],
-  education: [
-    { id: 31, name: 'Quy trình', description: 'Quản lý quy trình', icon: Repeat, color: 'bg-blue-500' },
-    { id: 32, name: 'Mạng xã hội', description: '', icon: Globe, color: 'bg-purple-500' }
-  ]
-};
+// Featured MINI_APPS: take the first app from each category (except 'all')
+const featuredApps: MiniApp[] = Object.entries(MINI_APPS)
+  .map(([, value]) => (value as MiniApp[])[0])
+  .filter(Boolean);
 
 const AppGalleryPage = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
 
   const getAllApps = () => {
-    return Object.values(apps).flat();
+    return Object.values(MINI_APPS).flat();
   };
 
   const getFilteredApps = () => {
-    const allApps = activeCategory === 'all' ? getAllApps() : apps[activeCategory] || [];
-    return allApps.filter((app: any) => 
+    const allApps = activeCategory === 'all' ? getAllApps() : MINI_APPS[activeCategory] || [];
+    return allApps.filter((app: MiniApp) => 
       app.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       app.description.toLowerCase().includes(searchTerm.toLowerCase())
     );
@@ -124,24 +80,26 @@ const AppGalleryPage = () => {
                   const LucideIcon = app.icon;
                   return (
                     <CarouselItem key={app.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4 py-2">
-                      <div
-                        className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
-                        style={{ animationDelay: `${index * 0.1}s` }}
-                      >
-                        <div className="flex items-center justify-between gap-4">
-                          <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
-                            <LucideIcon size={32} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate w-full text-left">
-                              {app.name}
-                            </h3>
-                            <p className="text-gray-600 text-sm leading-relaxed truncate text-left">
-                              {app.description}
-                            </p>
+                      <Link href={`/he-sinh-thai/cho-ung-dung/${app.id}`} key={app.id}>
+                        <div
+                          className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+                          style={{ animationDelay: `${index * 0.1}s` }}
+                        >
+                          <div className="flex items-center justify-between gap-4">
+                            <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
+                              <LucideIcon size={32} />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate w-full text-left">
+                                {app.name}
+                              </h3>
+                              <p className="text-gray-600 text-sm leading-relaxed truncate text-left">
+                                {app.description}
+                              </p>
+                            </div>
                           </div>
                         </div>
-                      </div>
+                      </Link>
                     </CarouselItem>
                   );
                 })}
@@ -195,29 +153,31 @@ const AppGalleryPage = () => {
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {getFilteredApps().map((app: any, index: number) => {
+              {getFilteredApps().map((app: MiniApp, index: number) => {
                 const LucideIcon = app.icon;
                 return (
-                  <div 
-                    key={app.id}
-                    className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    {/* App Icon & Info Row */}
-                    <div className="flex items-center justify-between gap-4">
-                      <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
-                        <LucideIcon size={32} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate">
-                          {app.name}
-                        </h3>
-                        <p className="text-gray-600 text-sm leading-relaxed truncate">
-                          {app.description}
-                        </p>
+                  <Link href={`/he-sinh-thai/cho-ung-dung/${app.id}`} key={app.id}>
+                    <div 
+                      key={app.id}
+                      className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+                      style={{ animationDelay: `${index * 0.1}s` }}
+                    >
+                      {/* App Icon & Info Row */}
+                      <div className="flex items-center justify-between gap-4">
+                        <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
+                          <LucideIcon size={32} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate">
+                            {app.name}
+                          </h3>
+                          <p className="text-gray-600 text-sm leading-relaxed truncate">
+                            {app.description}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 );
               })}
             </div>

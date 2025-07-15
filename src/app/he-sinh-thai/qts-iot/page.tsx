@@ -1,6 +1,4 @@
 import { IoTHero } from "@/components/IoTHero";
-import { SystemArchitectureFlowchart } from "@/components/SystemArchitectureFlowchart";
-import { ConnectionModelFlowchart } from "@/components/ConnectionModelFlowchart";
 
 const IoTPage = () => {
   return (

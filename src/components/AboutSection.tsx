@@ -2,7 +2,7 @@
 import { motion, easeInOut } from 'motion/react';
 import { Award, Star as LucideStar } from 'lucide-react';
 import Image from 'next/image';
-
+        
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeInOut } },

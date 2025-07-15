@@ -12,7 +12,7 @@ const Team = () => {
       name: "Trần Thị Minh",
       position: "Trưởng phòng Phát triển Lãnh đạo",
       description: "Chuyên gia đào tạo lãnh đạo được chứng nhận bởi FranklinCovey.",
-      image: "https://images.unsplash.com/photo-1494790108755-2616b612b977?w=150&h=150&fit=crop&crop=face"
+      image: "https://images.unsplash.com/photo-1736321846342-79d0b17d5d85?w=150&h=150&fit=crop&crop=face"
     },
     {
       name: "Lê Hoàng Nam",

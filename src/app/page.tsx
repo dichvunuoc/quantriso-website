@@ -2,7 +2,6 @@
 import Hero from '../components/Hero';
 import AppGallery from '../components/AppGallery';
 import FeaturesGrid from '../components/FeaturesGrid';
-import ServicesGrid from '../components/ServicesGrid';
 import AboutSection from '../components/AboutSection';
 import IndustrySection from '../components/IndustrySection';
 import TestimonialSection from '../components/TestimonialSection';

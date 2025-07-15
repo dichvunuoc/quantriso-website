@@ -36,8 +36,8 @@ const Partners = () => {
         <div className="mt-12 text-center">
           <div className="bg-white/10 rounded-lg p-6 max-w-4xl mx-auto">
             <p className="text-lg leading-relaxed">
-              "Những giải pháp tư vấn của QTS Consulting là sự kết tinh giữa tinh hoa quản trị thế giới 
-              vốn đã được chuẩn hóa trên phạm vi toàn cầu với sự am tường về môi trường kinh doanh đặc thù ở Việt Nam"
+              Những giải pháp tư vấn của QTS Consulting là sự kết tinh giữa tinh hoa quản trị thế giới 
+              vốn đã được chuẩn hóa trên phạm vi toàn cầu với sự am tường về môi trường kinh doanh đặc thù ở Việt Nam
             </p>
           </div>
         </div>

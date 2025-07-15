@@ -6,7 +6,7 @@ const features = [
 	{
 		id: 1,
 		image:
-			'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+			'https://images.unsplash.com/photo-1737644467636-6b0053476bb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
 		title: 'Công nghệ AI tiên tiến',
 		description:
 			'Ứng dụng trí tuệ nhân tạo để tối ưu hóa quy trình làm việc, dự đoán xu hướng và nâng cao hiệu suất doanh nghiệp một cách thông minh.',
@@ -15,7 +15,7 @@ const features = [
 	{
 		id: 2,
 		image:
-			'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+			'https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
 		title: 'Bảo mật tuyệt đối',
 		description:
 			'Hệ thống bảo mật đa lớp với mã hóa end-to-end, đảm bảo an toàn tuyệt đối cho dữ liệu doanh nghiệp và tuân thủ các tiêu chuẩn quốc tế.',
@@ -24,7 +24,7 @@ const features = [
 	{
 		id: 3,
 		image:
-			'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+			'https://images.unsplash.com/photo-1604869515882-4d10fa4b0492?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
 		title: 'Tích hợp dễ dàng',
 		description:
 			'API mở và hỗ trợ đa nền tảng, dễ dàng tích hợp với các hệ thống ERP, CRM hiện có mà không gián đoạn hoạt động kinh doanh.',
@@ -33,7 +33,7 @@ const features = [
 	{
 		id: 4,
 		image:
-			'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+			'https://images.unsplash.com/photo-1709715357479-591f9971fb05?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
 		title: 'Hỗ trợ 24/7',
 		description:
 			'Đội ngũ chuyên gia tận tâm với kinh nghiệm sâu rộng, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi thông qua nhiều kênh liên lạc khác nhau.',

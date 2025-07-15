@@ -27,13 +27,6 @@ const HeroSection = () => {
               </button>
             </div>
           </div>
-          <div className="relative">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="aspect-video bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                <Play className="h-16 w-16 text-white/80" />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

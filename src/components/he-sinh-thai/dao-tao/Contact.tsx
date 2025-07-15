@@ -7,19 +7,19 @@ export const Contact = () => {
     {
       icon: MapPin,
       title: "Địa chỉ",
-      content: "123 Đường Lê Lợi, Quận 1, TP. Hồ Chí Minh",
+      content: "Tòa C+ Office, tổ 28 P. Thành Thái, Dịch Vọng, Cầu Giấy, Hà Nội 100000",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Phone,
       title: "Điện thoại",
-      content: "(028) 3822 5678",
+      content: "+84 981 325 335",
       color: "from-green-500 to-green-600"
     },
     {
       icon: Mail,
       title: "Email",
-      content: "info@hpm.edu.vn",
+      content: "info@quantriso.vn",
       color: "from-purple-500 to-purple-600"
     },
     {
@@ -39,7 +39,7 @@ export const Contact = () => {
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Hãy để lại thông tin để được tư vấn về các chương trình đào tạo 
-            và cơ hội học tập tại HPM Education.
+            và cơ hội học tập tại QTS Education.
           </p>
         </div>
 
@@ -107,9 +107,9 @@ export const Contact = () => {
                     </label>
                     <select className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                       <option>Chọn chương trình</option>
-                      <option>Cử nhân Dược học</option>
-                      <option>Thạc sĩ Quản lý Dược</option>
-                      <option>Tiến sĩ Dược học</option>
+                      <option>Quản lý Doanh nghiệp số</option>
+                      <option>Kỹ năng Lãnh đạo hiện đại</option>
+                      <option>Kỹ năng mềm cho Quản lý</option>
                     </select>
                   </div>
                 </div>

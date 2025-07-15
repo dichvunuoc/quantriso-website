@@ -48,19 +48,19 @@ const About = () => {
 
   const team = [
     {
-      name: "Nguyễn Văn A",
+      name: "Đặng Bình Tân",
       position: "CEO & Founder",
       image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face",
       description: "15+ năm kinh nghiệm trong lĩnh vực công nghệ và quản lý"
     },
     {
-      name: "Trần Thị B",
+      name: "Trần Thị Diễm Quỳnh",
       position: "CTO",
-      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face",
+      image: "https://images.unsplash.com/photo-1736321846342-79d0b17d5d85?w=300&h=300&fit=crop&crop=face",
       description: "Chuyên gia về kiến trúc hệ thống và phát triển phần mềm"
     },
     {
-      name: "Lê Văn C",
+      name: "Lê Trọng Hữu",
       position: "Head of Product",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
       description: "Dẫn dắt phát triển sản phẩm và trải nghiệm người dùng"
@@ -236,15 +236,15 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div className="flex items-center justify-center space-x-3">
               <Mail className="h-6 w-6" />
-              <span>contact@quantriso.vn</span>
+              <span>info@quantriso.vn</span>
             </div>
             <div className="flex items-center justify-center space-x-3">
               <Phone className="h-6 w-6" />
-              <span>(+84) 28 1234 5678</span>
+              <span>+84 981 325 335</span>
             </div>
             <div className="flex items-center justify-center space-x-3">
               <MapPin className="h-6 w-6" />
-              <span>TP. Hồ Chí Minh</span>
+              <span>TP. Hà Nội</span>
             </div>
           </div>
           

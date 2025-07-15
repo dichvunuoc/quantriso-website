@@ -1,28 +1,29 @@
 "use client";
-import { Star, ArrowRight } from 'lucide-react';
-import { motion, easeInOut, AnimatePresence } from 'motion/react';
+
+import { Star } from 'lucide-react';
+import { motion, easeInOut, AnimatePresence } from 'framer-motion';
 
 const testimonials = [
 	{
 		id: 1,
 		name: 'Nguyễn Minh Hoàng',
-		position: 'CEO, ABC Manufacturing',
-		company: 'Công ty TNHH ABC',
+		position: 'CEO, Minh Hoàng Manufacturing',
+		company: 'Công ty TNHH Minh Hoàng',
 		content:
 			'Quản trị số đã giúp chúng tôi tối ưu hóa toàn bộ quy trình sản xuất. Hiệu quả tăng 40% chỉ trong 6 tháng đầu triển khai.',
 		avatar:
-			'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+			'https://images.unsplash.com/photo-1720501827999-43d3fb5075f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
 		rating: 5,
 	},
 	{
 		id: 2,
 		name: 'Trần Thị Mai',
-		position: 'Hiệu trưởng, Trường THPT XYZ',
-		company: 'Trường THPT XYZ',
+		position: 'Hiệu trưởng, Trường THPT',
+		company: 'Trường THPT',
 		content:
 			'Hệ thống quản lý giáo dục rất trực quan và dễ sử dụng. Giáo viên và phụ huynh đều hài lòng với tính năng theo dõi học tập.',
 		avatar:
-			'https://images.unsplash.com/photo-1494790108755-2616b332c1b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+			'https://images.unsplash.com/photo-1591186542978-780dcaff2834?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
 		rating: 5,
 	},
 	{
@@ -33,7 +34,7 @@ const testimonials = [
 		content:
 			'Giải pháp bán lẻ đa kênh giúp chúng tôi đồng bộ hóa toàn bộ hệ thống từ online đến các cửa hàng truyền thống.',
 		avatar:
-			'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+			'https://images.unsplash.com/photo-1736939711575-1b159278e051?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
 		rating: 5,
 	},
 ];
@@ -121,7 +122,7 @@ const TestimonialSection = () => {
 								</motion.div>
 								{/* Content */}
 								<motion.blockquote className="text-gray-700 mb-8 leading-relaxed text-lg" variants={contentVariants} initial="hidden" animate="visible">
-									"{testimonial.content}"
+									{testimonial.content}
 								</motion.blockquote>
 								{/* Author */}
 								<motion.div className="flex items-center" variants={authorVariants} initial="hidden" animate="visible">
@@ -154,7 +155,7 @@ const TestimonialSection = () => {
 				<div className="grid md:grid-cols-4 gap-8 text-center">
 					{[
 						{ value: '1000+', label: 'Khách hàng tin tưởng' },
-						{ value: '50+', label: 'Ứng dụng tích hợp' },
+						{ value: '30+', label: 'Ứng dụng tích hợp' },
 						{ value: '99.9%', label: 'Thời gian hoạt động' },
 						{ value: '24/7', label: 'Hỗ trợ khách hàng' },
 					].map((stat, i) => (

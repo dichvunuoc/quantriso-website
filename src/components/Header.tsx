@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown, Search } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import Link from 'next/link';
 import {
   NavigationMenu,
@@ -29,7 +29,7 @@ const headerNav: NavItem[] = [
       { label: 'Tư vấn', href: 'tu-van' },
       { label: 'Đào tạo', href: 'dao-tao' },
       { label: 'AI Agent', href: 'ai-agent' },
-      { label: 'Công nghệ Giáo dục', href: 'cong-nghe-giao-duc' },
+      // { label: 'Công nghệ Giáo dục', href: 'cong-nghe-giao-duc' },
       { label: 'QTS iOT', href: 'qts-iot' },
     ],
   },
@@ -39,9 +39,9 @@ const headerNav: NavItem[] = [
     submenu: [
       { label: 'Sản xuất', href: 'san-xuat' },
       { label: 'Giáo dục', href: 'giao-duc' },
-      { label: 'Dịch vụ', href: 'dich-vu' },
-      { label: 'Bán lẻ & eCommerce', href: 'ban-le-ecommerce' },
-      { label: 'Xây dựng', href: 'xay-dung' },
+      // { label: 'Dịch vụ', href: 'dich-vu' },
+      // { label: 'Bán lẻ & eCommerce', href: 'ban-le-ecommerce' },
+      // { label: 'Xây dựng', href: 'xay-dung' },
     ],
   },
   { label: 'Tin tức', href: 'news' },
@@ -58,6 +58,7 @@ const headerRouteConfig: Record<string, { transparent?: boolean; transparentColo
   '/news': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
   '/ve-chung-toi': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
   '/giai-phap/san-xuat': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/giai-phap/giao-duc': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
 };
 
 const getHeaderClass = (isTop: boolean, transparent?: boolean) => {
@@ -98,10 +99,12 @@ const Header = () => {
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${getHeaderClass(isTop, config.transparent)}`}>
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <Logo width={28} color1={getLogoColor(isTop, config.transparent)} />
-            <p className={`text-2xl font-bold ${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>Quản trị số</p>
-          </div>
+          <Link href={"/"}>
+            <div className="flex items-center space-x-3">
+              <Logo width={28} color1={getLogoColor(isTop, config.transparent)} />
+              <p className={`text-2xl font-bold ${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>Quản trị số</p>
+            </div>
+          </Link>
           {/* Desktop Navigation */}
           <NavigationMenu className="hidden lg:flex">
             <NavigationMenuList className="space-x-6">
@@ -111,11 +114,9 @@ const Header = () => {
                   <NavigationMenuItem key={item.label}>
                     {item.submenu ? (
                       <>
-                        <Link href={navRoute} className={`font-medium`}>
-                          <NavigationMenuTrigger asChild>
-                            <span className={`${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>{item.label}</span>
-                          </NavigationMenuTrigger>
-                        </Link>
+                        <NavigationMenuTrigger asChild>
+                          <span className={`${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>{item.label}</span>
+                        </NavigationMenuTrigger>
                         <NavigationMenuContent className='bg-white'>
                           <div className="grid w-[400px] gap-3 p-4">
                             {item.submenu.map((sub) => {
@@ -178,7 +179,7 @@ const Header = () => {
                 const navRoute = `/${item.href}`;
                 return item.submenu ? (
                   <div key={item.label}>
-                    <Link href={navRoute} onClick={() => setIsMenuOpen(false)} className={`font-medium mb-2 block text-black hover:text-blue-600 transition-colors`}>{item.label}</Link>
+                    <div onClick={() => setIsMenuOpen(false)} className={`font-medium mb-2 block text-black hover:text-blue-600 transition-colors`}>{item.label}</div>
                     <div className="pl-4 space-y-2">
                       {item.submenu.map((sub) => {
                         const subRoute = `/${item.href}/${sub.href}`;
