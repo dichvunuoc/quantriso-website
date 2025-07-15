@@ -1,20 +1,10 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-
-interface AppData {
-  id: number;
-  name: string;
-  description: string;
-  icon: any;
-  color: string;
-  content: string;
-  features: string;
-  images: string[];
-}
+import { MiniApp } from "@/data/appsData";
 
 interface AppContentProps {
-  appData: AppData;
+  appData: MiniApp;
 }
 
 const AppContent = ({ appData }: AppContentProps) => {

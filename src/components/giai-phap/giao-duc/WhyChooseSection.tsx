@@ -4,23 +4,23 @@ const WhyChooseSection = () => {
   const reasons = [
     {
       icon: Users,
-      title: "Giải pháp chuyên biệt cho sản xuất",
-      description: "Quản trị số tập trung vào ERP ngành sản xuất với kinh nghiệm thực tiễn và phương pháp triển khai tối ưu."
+      title: "Giải pháp chuyên biệt cho giáo dục",
+      description: "Education ERP được xây dựng riêng cho ngành giáo dục, cập nhật theo quy định mới nhất."
     },
     {
       icon: CheckCircle,
-      title: "Tùy chỉnh linh hoạt, hiệu quả vượt trội",
-      description: "Giải pháp được thiết kế theo nhu cầu doanh nghiệp, đảm bảo tối ưu chi phí và hiệu quả vận hành."
+      title: "Triển khai nhanh, giao diện thân thiện",
+      description: "Dễ sử dụng cho mọi đối tượng, triển khai nhanh chóng, hỗ trợ đào tạo tận nơi."
     },
     {
       icon: Lightbulb,
-      title: "Hiểu sâu ngành sản xuất Việt Nam",
-      description: "Đội ngũ chuyên gia nhiều năm kinh nghiệm, am hiểu đặc thù và thách thức của doanh nghiệp sản xuất."
+      title: "Kết nối dữ liệu liên thông",
+      description: "Hỗ trợ kết nối, đồng bộ dữ liệu với các hệ thống quản lý khác của nhà trường."
     },
     {
       icon: Headphones,
-      title: "Hỗ trợ tận nơi, đồng hành dài hạn",
-      description: "Quản trị số cam kết hỗ trợ xuyên suốt quá trình chuyển đổi số và phát triển bền vững."
+      title: "Bảo mật cao, hỗ trợ 24/7",
+      description: "Cam kết bảo mật dữ liệu, hỗ trợ kỹ thuật liên tục, nâng cấp phần mềm định kỳ."
     }
   ];
 
@@ -29,7 +29,7 @@ const WhyChooseSection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            VÌ SAO CHỌN <span className="text-blue-600">QUẢN TRỊ SỐ</span> CHO ERP NGÀNH SẢN XUẤT?
+            VÌ SAO CHỌN <span className="text-blue-600">QUẢN TRỊ SỐ</span> CHO CHO NGÀNH GIÁO DỤC?
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
             Nâng cao năng lực cạnh tranh và phát triển bền vững với giải pháp ERP toàn diện từ Quản trị số.

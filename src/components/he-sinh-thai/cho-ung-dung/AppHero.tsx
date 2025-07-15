@@ -1,8 +1,7 @@
-
+"use client";
 import { Button } from "@/components/ui/button";
 import { MiniApp } from "@/data/appsData";
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 
 
 interface AppHeroProps {
@@ -15,12 +14,10 @@ const AppHero = ({ appData }: AppHeroProps) => {
   return (
     <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
       <div className="flex items-center gap-4 mb-6">
-        <Link href="/he-sinh-thai/cho-ung-dung">
-          <Button variant="ghost" size="sm" className="text-gray-600">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Quay lại
-          </Button>
-        </Link>
+        <Button variant="ghost" size="sm" className="text-gray-600 cursor-pointer" onClick={() => window.history.back()}>
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Quay lại
+        </Button>
       </div>
       <div className="flex flex-row justify-between items-center px-4">
         <div className="flex items-start gap-6">

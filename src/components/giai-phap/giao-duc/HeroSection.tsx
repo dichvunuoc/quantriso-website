@@ -10,10 +10,10 @@ const HeroSection = () => {
             <div className="space-y-6">
               <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
                 GIẢI PHÁP ERP CHO
-                <span className="text-blue-300"> NGÀNH SẢN XUẤT</span>
+                <span className="text-blue-300"> NGÀNH GIÁO DỤC</span>
               </h1>
               <p className="text-xl text-blue-100 leading-relaxed max-w-lg">
-                Quản trị số giúp doanh nghiệp chuyển đổi từ hệ thống cũ sang ERP hiện đại, tối ưu hóa quy trình sản xuất và quản lý toàn diện. Đội ngũ chuyên gia ERP luôn sẵn sàng đồng hành cùng bạn.
+                Quản trị số giáo dục (Education ERP) giúp số hóa toàn diện quản lý trường học: đào tạo, học sinh, giáo viên, tài chính, thiết bị và kết nối phụ huynh. Đội ngũ chuyên gia ERP giáo dục luôn đồng hành cùng nhà trường.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -25,13 +25,6 @@ const HeroSection = () => {
                 <Play className="h-5 w-5" />
                 Xem demo
               </button>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="aspect-video bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                <Play className="h-16 w-16 text-white/80" />
-              </div>
             </div>
           </div>
         </div>

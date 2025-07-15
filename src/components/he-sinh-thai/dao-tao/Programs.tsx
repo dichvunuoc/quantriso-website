@@ -11,7 +11,7 @@ export const Programs = () => {
       description: "Đào tạo toàn diện về quản lý doanh nghiệp và chuyển đổi số",
       highlights: ["Quản lý chiến lược", "Công nghệ trong quản lý", "Phân tích dữ liệu"],
       color: "from-blue-500 to-blue-600",
-      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1707157281599-d155d1da5b4c?auto=format&fit=crop&w=600&q=80"
     },
     {
       title: "Kỹ năng Lãnh đạo hiện đại",
@@ -21,7 +21,7 @@ export const Programs = () => {
       description: "Phát triển kỹ năng lãnh đạo và quản lý nhóm trong môi trường số",
       highlights: ["Leadership 4.0", "Team management", "Communication skills"],
       color: "from-indigo-500 to-indigo-600",
-      image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80"
     },
     {
       title: "Kỹ năng mềm cho Quản lý",
@@ -31,7 +31,7 @@ export const Programs = () => {
       description: "Phát triển kỹ năng mềm cần thiết cho nhà quản lý hiện đại",
       highlights: ["Giao tiếp hiệu quả", "Tư duy sáng tạo", "Quản lý thời gian"],
       color: "from-purple-500 to-purple-600",
-      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+      image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80"
     }
   ];
 

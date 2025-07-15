@@ -4,28 +4,28 @@ const FeaturesSection = () => {
   const features = [
     {
       icon: Shield,
-      title: "Quản lý lệnh sản xuất",
-      description: "Tự động hóa quy trình sản xuất, theo dõi tiến độ theo thời gian thực, tối ưu hiệu suất vận hành."
+      title: "Quản lý hồ sơ học sinh, giáo viên, lớp học",
+      description: "Số hóa toàn bộ hồ sơ, thông tin cá nhân, kết quả học tập, rèn luyện, phân lớp, chuyển lớp dễ dàng."
     },
     {
       icon: Zap,
-      title: "Kiểm soát chất lượng",
-      description: "Đảm bảo chất lượng đồng nhất trên mọi dây chuyền với hệ thống kiểm soát tự động."
+      title: "Quản lý điểm số, học bạ, kết quả học tập",
+      description: "Tự động tổng hợp điểm, học bạ, xuất báo cáo, phân tích tiến bộ học sinh."
     },
     {
       icon: Users,
-      title: "Kết nối hệ thống linh hoạt",
-      description: "Tích hợp mọi phần mềm doanh nghiệp, đồng bộ dữ liệu, tăng khả năng kiểm soát tổng thể."
+      title: "Kết nối phụ huynh, gửi thông báo tự động",
+      description: "Phụ huynh nhận thông báo, trao đổi với giáo viên, theo dõi kết quả học tập của con mọi lúc mọi nơi."
     },
     {
       icon: BarChart3,
-      title: "Quản lý BOM linh hoạt",
-      description: "Quản lý định mức nguyên vật liệu linh hoạt, đáp ứng thay đổi sản xuất nhanh chóng."
+      title: "Quản lý tài sản, thiết bị, phòng học",
+      description: "Theo dõi, kiểm kê, bảo trì tài sản, thiết bị, phòng học, thư viện."
     },
     {
       icon: Cog,
-      title: "Chuẩn hóa chất lượng toàn cầu",
-      description: "Áp dụng tiêu chuẩn chất lượng đồng nhất cho nhiều nhà máy, nhiều địa điểm."
+      title: "Quản lý học phí, tài chính minh bạch",
+      description: "Tự động hóa thu chi, quản lý học phí, báo cáo tài chính rõ ràng, minh bạch."
     },
     {
       icon: Globe,
@@ -40,7 +40,7 @@ const FeaturesSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-8">
-              TÍNH NĂNG NỔI BẬT CỦA <span className="text-blue-600">QUẢN TRỊ SỐ</span> NGÀNH SẢN XUẤT
+              TÍNH NĂNG NỔI BẬT CỦA <span className="text-blue-600">QUẢN TRỊ SỐ</span> CHO GIÁO DỤC
             </h2>
             <div className="grid sm:grid-cols-2 gap-6">
               {features.map((feature, index) => (

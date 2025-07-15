@@ -1,6 +1,5 @@
 import { Calendar, ArrowRight, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import newsImage from "@/assets/news-tech.jpg";
 
 export const News = () => {
   const news = [
@@ -52,7 +51,7 @@ export const News = () => {
           <div className="lg:row-span-2">
             <div className="bg-white rounded-2xl shadow-xl overflow-hidden h-full">
               <img 
-                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" 
+                src="https://images.unsplash.com/photo-1594122230689-45899d9e6f69?auto=format&fit=crop&w=600&q=80" 
                 alt="Technology and digital displays"
                 className="w-full h-64 object-cover"
               />

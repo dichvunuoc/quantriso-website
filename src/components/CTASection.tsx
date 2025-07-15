@@ -1,5 +1,6 @@
 "use client";
 import { motion, easeInOut } from 'framer-motion';
+import Link from 'next/link';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -48,23 +49,27 @@ const CTASection = () => {
           </motion.div>
           {/* CTA Buttons */}
           <motion.div className="flex flex-col sm:flex-row gap-4 justify-center items-center" variants={fadeIn} initial="hidden" animate="visible">
-            <motion.button className="group bg-white text-blue-600 px-10 py-4 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center space-x-2" variants={scaleIn} initial="hidden" animate="visible">
-              <span>Dùng thử miễn phí</span>
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </motion.button>
-            <motion.button className="bg-transparent border-2 border-white/30 backdrop-blur-sm text-white px-10 py-4 rounded-xl text-lg font-semibold hover:bg-white/10 hover:border-white/50 transition-all duration-300 hover:scale-105" variants={scaleIn} initial="hidden" animate="visible">
-              Đặt lịch tư vấn
-            </motion.button>
+            <Link href={"/he-sinh-thai/cho-ung-dung"}>
+              <motion.button className="group bg-white text-blue-600 px-10 py-4 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center space-x-2" variants={scaleIn} initial="hidden" animate="visible">
+                <span>Khởi hành ngay</span>
+                <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </motion.button>
+            </Link>
+            <Link href={"/contact"}>
+              <motion.button className="bg-transparent border-2 border-white/30 backdrop-blur-sm text-white px-10 py-4 rounded-xl text-lg font-semibold hover:bg-white/10 hover:border-white/50 transition-all duration-300 hover:scale-105" variants={scaleIn} initial="hidden" animate="visible">
+                Đặt lịch tư vấn
+              </motion.button>
+            </Link>
           </motion.div>
           {/* Trust indicators */}
           <motion.div className="flex flex-wrap justify-center items-center gap-8 text-blue-100 pt-8" variants={fadeIn} initial="hidden" animate="visible">
             {[
-              { label: 'Miễn phí 14 ngày' },
-              { label: 'Không cần thẻ tín dụng' },
+              { label: 'Công nghệ quản trị hiện đại' },
+              { label: 'Bảo mật tuyệt đối' },
               { label: 'Hỗ trợ 24/7' },
-              { label: 'Triển khai nhanh' },
+              { label: 'Tích hợp Trí tuệ Nhân tạo' },
             ].map((item, i) => (
               <motion.div key={item.label} className="flex items-center space-x-2" variants={scaleIn} initial="hidden" animate="visible" custom={i}>
                 <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">

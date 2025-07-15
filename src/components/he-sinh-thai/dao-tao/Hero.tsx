@@ -1,5 +1,5 @@
 
-import { ArrowRight, Play, Award, Users, BookOpen } from "lucide-react";
+import { ArrowRight, Play, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Hero = () => {

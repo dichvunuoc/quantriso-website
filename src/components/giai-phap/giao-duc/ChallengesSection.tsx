@@ -4,18 +4,18 @@ const ChallengesSection = () => {
   const challenges = [
     {
       icon: TrendingUp,
-      title: "Khó mở rộng quy mô",
-      description: "Hệ thống cũ kỹ khiến doanh nghiệp khó đáp ứng nhu cầu tăng trưởng, dữ liệu phân tán, hiệu suất vận hành bị giới hạn."
+      title: "Quản lý thủ công, thiếu đồng bộ",
+      description: "Hồ sơ học sinh, giáo viên, điểm số, học phí quản lý rời rạc, dễ nhầm lẫn, khó tổng hợp."
     },
     {
       icon: Settings,
-      title: "Tích hợp phức tạp",
-      description: "Các phần mềm rời rạc tạo ra các silo dữ liệu, quy trình rời rạc, khó có cái nhìn tổng thể và tối ưu vận hành."
+      title: "Thiếu kết nối thông tin",
+      description: "Nhà trường, giáo viên, học sinh, phụ huynh thiếu kênh trao đổi hiệu quả, thông tin không xuyên suốt."
     },
     {
       icon: AlertTriangle,
-      title: "Tuân thủ & Chất lượng",
-      description: "Đáp ứng quy định pháp lý và duy trì chất lượng là thách thức lớn khi quy trình còn thủ công, thiếu tự động hóa."
+      title: "Báo cáo, phân tích hạn chế",
+      description: "Thiếu công cụ tổng hợp, phân tích dữ liệu phục vụ quản trị, ra quyết định và cải tiến chất lượng giáo dục."
     }
   ];
 
@@ -25,7 +25,7 @@ const ChallengesSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
             THÁCH THỨC NGÀNH<br />
-            <span className="text-blue-600">SẢN XUẤT</span>
+            <span className="text-blue-600">GIÁO DỤC</span>
           </h2>
         </div>
 

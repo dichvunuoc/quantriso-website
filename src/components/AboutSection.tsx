@@ -1,6 +1,6 @@
 "use client";
-import { motion, easeInOut, AnimatePresence } from 'framer-motion';
-import { Award, Star as LucideStar, Lightbulb } from 'lucide-react';
+import { motion, easeInOut } from 'framer-motion';
+import { Award, Star as LucideStar } from 'lucide-react';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },

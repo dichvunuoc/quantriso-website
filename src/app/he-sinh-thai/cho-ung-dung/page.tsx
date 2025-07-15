@@ -18,13 +18,13 @@ const categories = [
       key === 'manufacturing' ? 'Sản xuất' :
       key === 'education' ? 'Giáo dục' :
       key,
-    count: (value as any[]).length
+    count: (value as MiniApp[]).length
   }))
 ];
 
 // Featured MINI_APPS: take the first app from each category (except 'all')
 const featuredApps: MiniApp[] = Object.entries(MINI_APPS)
-  .map(([key, value]) => (value as any[])[0])
+  .map(([, value]) => (value as MiniApp[])[0])
   .filter(Boolean);
 
 const AppGalleryPage = () => {
@@ -37,7 +37,7 @@ const AppGalleryPage = () => {
 
   const getFilteredApps = () => {
     const allApps = activeCategory === 'all' ? getAllApps() : MINI_APPS[activeCategory] || [];
-    return allApps.filter((app: any) => 
+    return allApps.filter((app: MiniApp) => 
       app.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       app.description.toLowerCase().includes(searchTerm.toLowerCase())
     );
@@ -153,7 +153,7 @@ const AppGalleryPage = () => {
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {getFilteredApps().map((app: any, index: number) => {
+              {getFilteredApps().map((app: MiniApp, index: number) => {
                 const LucideIcon = app.icon;
                 return (
                   <Link href={`/he-sinh-thai/cho-ung-dung/${app.id}`} key={app.id}>

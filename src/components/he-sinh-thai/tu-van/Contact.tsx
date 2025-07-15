@@ -22,9 +22,7 @@ const Contact = () => {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-1">Địa chỉ</h3>
                 <p className="text-gray-600">
-                  Tầng 15, Tòa nhà Bitexco Financial Tower
-                  <br />
-                  2 Hải Triều, Quận 1, TP. Hồ Chí Minh
+                  Tòa C+ Office, tổ 28 P. Thành Thái <br/> Dịch Vọng, Cầu Giấy, Hà Nội 100000
                 </p>
               </div>
             </div>
@@ -34,9 +32,9 @@ const Contact = () => {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-1">Điện thoại</h3>
                 <p className="text-gray-600">
-                  Hotline: (028) 3825-6888
+                  Hotline: +84 981 325 335
                   <br />
-                  Fax: (028) 3825-6889
+                  Fax: +84 981 325 335
                 </p>
               </div>
             </div>
@@ -46,9 +44,9 @@ const Contact = () => {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                 <p className="text-gray-600">
-                  Tư vấn chung: info@qts-consulting.vn
+                  Tư vấn chung: info@quantriso.vn
                   <br />
-                  Hợp tác kinh doanh: business@qts-consulting.vn
+                  Hợp tác kinh doanh: business@quantriso.vn
                 </p>
               </div>
             </div>

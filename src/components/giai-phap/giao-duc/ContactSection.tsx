@@ -7,11 +7,11 @@ const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-white">
             <h2 className="text-4xl font-bold mb-6">
-              LIÊN HỆ VỚI QUẢN TRỊ SỐ<br />
-              ĐỂ NHẬN TƯ VẤN CHUYỂN ĐỔI SỐ
+              LIÊN HỆ TƯ VẤN EDUCATION ERP<br />
+              CHO NHÀ TRƯỜNG
             </h2>
             <p className="text-blue-100 mb-8 leading-relaxed">
-              Tìm hiểu cách Quản trị số ứng dụng AI và phân tích dữ liệu để xây dựng chuỗi cung ứng hiệu quả, linh hoạt cho doanh nghiệp Việt Nam.
+              Đội ngũ chuyên gia Quản trị số sẵn sàng hỗ trợ nhà trường chuyển đổi số giáo dục hiệu quả, an toàn và tiết kiệm.
             </p>
             <div className="space-y-4">
               <div className="flex items-center gap-3">

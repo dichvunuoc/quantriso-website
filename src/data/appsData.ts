@@ -4,6 +4,7 @@ export interface MiniApp {
   id: number;
   name: string;
   description: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   icon: any;
   color: string;
   content: string;
@@ -82,7 +83,7 @@ KHÔNG CẦN CÀI ĐẶT, chỉ 02 phút đăng ký là sử dụng được nga
     },
     {
       id: 4,
-      name: 'Công thanh toán',
+      name: 'Cổng thanh toán',
       description: 'Giải pháp tự động hóa nhà...',
       icon: DollarSign,
       color: 'bg-teal-500',
