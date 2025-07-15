@@ -1,6 +1,7 @@
 "use client";
 import { Rocket, PlayCircle } from 'lucide-react';
-import { easeInOut, motion } from "motion/react"
+import { easeInOut, motion } from "motion/react";
+import Image from "next/image";
 import Link from 'next/link';
 
 const textVariants = {
@@ -84,7 +85,7 @@ const Hero = () => {
             variants={imageVariants}
           >
             <div className="relative rounded-2xl shadow-2xl">
-              <img 
+              <Image 
                 src="/images/business.jpg"
                 alt="Quản trị số Platform"
                 className="rounded-xl w-full h-auto"

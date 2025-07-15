@@ -1,5 +1,6 @@
 import { Clock, Users, Award, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 export const Programs = () => {
   const programs = [
@@ -51,7 +52,7 @@ export const Programs = () => {
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {programs.map((program, index) => (
             <div key={index} className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
-              <img 
+              <Image 
                 src={program.image} 
                 alt={program.title}
                 className="w-full h-48 object-cover"

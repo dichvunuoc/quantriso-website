@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import Image from "next/image";
 
 const services = [
 	{
@@ -74,7 +75,7 @@ const ServicesGrid = () => {
 							className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1"
 						>
 							<div className="aspect-video overflow-hidden">
-								<img
+								<Image
 									src={service.image}
 									alt={service.title}
 									className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

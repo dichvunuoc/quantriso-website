@@ -8,6 +8,7 @@ import { use, useState } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import React from "react";
+import Image from "next/image";
 
 const NewsDetail = ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = use(params); 
@@ -102,7 +103,7 @@ const NewsDetail = ({ params }: { params: Promise<{ id: string }> }) => {
           </div>
           {/* Featured Image */}
           <div className="aspect-video mb-12 rounded-lg overflow-hidden">
-            <img
+            <Image
               src={article.image}
               alt={article.title}
               className="w-full h-full object-cover"
@@ -143,7 +144,7 @@ const NewsDetail = ({ params }: { params: Promise<{ id: string }> }) => {
                 className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow"
               >
                 <div className="aspect-video">
-                  <img
+                  <Image
                     src={relatedArticle.image}
                     alt={relatedArticle.title}
                     className="w-full h-full object-cover"

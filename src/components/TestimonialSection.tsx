@@ -1,4 +1,5 @@
 "use client";
+
 import { Star } from 'lucide-react';
 import { motion, easeInOut, AnimatePresence } from 'framer-motion';
 

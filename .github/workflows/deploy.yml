@@ -1,0 +1,74 @@
+# .github/workflows/deploy.yml
+
+name: Deploy Next.js to Server
+
+# Kích hoạt workflow khi có push lên nhánh 'product'
+on:
+  push:
+    branches:
+      - product
+
+jobs:
+  build-and-deploy:
+    # Sử dụng môi trường Ubuntu mới nhất để chạy job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Bước 1: Checkout code từ repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Bước 2: Thiết lập QEMU (cần cho build đa nền tảng, thực hành tốt)
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+
+      # Bước 3: Thiết lập Docker Buildx (công cụ build mạnh mẽ)
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      # Bước 4: Đăng nhập vào Docker Hub
+      - name: Login to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Bước 5: Build và đẩy image lên Docker Hub
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: . # Sử dụng thư mục gốc của repo làm context
+          push: true # Đẩy image sau khi build xong
+          tags: | # Gắn thẻ cho image
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ secrets.DOCKERHUB_REPO }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ secrets.DOCKERHUB_REPO }}:${{ github.sha }}
+          cache-from: type=gha # Sử dụng cache của GitHub Actions để tăng tốc build
+          cache-to: type=gha,mode=max
+
+      # Bước 6: SSH vào server và thực hiện deploy
+      - name: SSH into server and deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22 # Cổng SSH, mặc định là 22
+          script: |
+            # Đặt tên cho container để dễ quản lý
+            CONTAINER_NAME=${{ secrets.DOCKERHUB_REPO }}-container
+            IMAGE_NAME=${{ secrets.DOCKERHUB_USERNAME }}/${{ secrets.DOCKERHUB_REPO }}:latest
+
+            # Kéo image mới nhất từ Docker Hub
+            docker pull $IMAGE_NAME
+
+            # Dừng và xóa container cũ nếu nó đang chạy
+            # "|| true" để lệnh không báo lỗi nếu container không tồn tại
+            docker stop $CONTAINER_NAME || true
+            docker rm $CONTAINER_NAME || true
+
+            # Chạy container mới từ image vừa kéo về
+            # -d: chạy ở chế độ nền (detached)
+            # -p ${{ secrets.PUBLIC_PORT }}:3000: map cổng 3000 của server vào cổng 3000 của container
+            # --name: đặt tên cho container
+            # --restart always: tự động khởi động lại container khi server reboot
+            docker run -d -p ${{ secrets.PUBLIC_PORT }}:3000 --name $CONTAINER_NAME --restart always $IMAGE_NAME

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 const sectionStyle = "bg-gray-900 text-white rounded-lg p-6 shadow-lg";
 const logoGridStyle = "grid grid-cols-4 gap-6 items-center justify-center";
@@ -27,7 +28,7 @@ export const ConnectionModelFlowchart = () => {
           <h3 className="text-xl font-semibold mb-4">Thiết bị đầu</h3>
           <div className={logoGridStyle}>
             {logos.map((logo, idx) => (
-              <img key={idx} src={logo.src} alt={logo.alt} className="max-h-12 mx-auto" />
+              <Image key={idx} src={logo.src} alt={logo.alt} className="max-h-12 mx-auto" />
             ))}
           </div>
         </div>
@@ -36,22 +37,22 @@ export const ConnectionModelFlowchart = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className={`${sectionStyle} text-center`}>
             <h4 className="font-semibold mb-4">Thiết bị truyền thông</h4>
-            <img src="/images/icons/data-logger.svg" alt="Data logger" className="mx-auto mb-2" />
+            <Image src="/images/icons/data-logger.svg" alt="Data logger" className="mx-auto mb-2" />
             <p>Data logger</p>
           </div>
           <div className={`${sectionStyle} text-center`}>
             <h4 className="font-semibold mb-4">Camera</h4>
-            <img src="/images/icons/camera.svg" alt="Camera" className="mx-auto mb-2" />
+            <Image src="/images/icons/camera.svg" alt="Camera" className="mx-auto mb-2" />
             <p>Camera</p>
           </div>
           <div className={`${sectionStyle} text-center`}>
             <h4 className="font-semibold mb-4">Máy chủ</h4>
-            <img src="/images/icons/on-premise.svg" alt="On-premise" className="mx-auto mb-2" />
+            <Image src="/images/icons/on-premise.svg" alt="On-premise" className="mx-auto mb-2" />
             <p>On-premise</p>
           </div>
           <div className={`${sectionStyle} text-center`}>
             <h4 className="font-semibold mb-4">Cloud</h4>
-            <img src="/images/icons/cloud.svg" alt="Cloud" className="mx-auto mb-2" />
+            <Image src="/images/icons/cloud.svg" alt="Cloud" className="mx-auto mb-2" />
             <p>Cloud</p>
           </div>
         </div>
@@ -59,27 +60,27 @@ export const ConnectionModelFlowchart = () => {
         {/* Applications */}
         <div className={`${sectionStyle} grid grid-cols-3 md:grid-cols-6 gap-6 text-center`}>
           <div>
-            <img src="/images/icons/data-collection.svg" alt="Thu thập dữ liệu" className="mx-auto mb-2" />
+            <Image src="/images/icons/data-collection.svg" alt="Thu thập dữ liệu" className="mx-auto mb-2" />
             <p>Thu thập dữ liệu</p>
           </div>
           <div>
-            <img src="/images/icons/camera-check.svg" alt="Kiểm tra Camera" className="mx-auto mb-2" />
+            <Image src="/images/icons/camera-check.svg" alt="Kiểm tra Camera" className="mx-auto mb-2" />
             <p>Kiểm tra Camera</p>
           </div>
           <div>
-            <img src="/images/icons/remote-control.svg" alt="Điều khiển từ xa" className="mx-auto mb-2" />
+            <Image src="/images/icons/remote-control.svg" alt="Điều khiển từ xa" className="mx-auto mb-2" />
             <p>Điều khiển từ xa</p>
           </div>
           <div>
-            <img src="/images/icons/report.svg" alt="Báo cáo" className="mx-auto mb-2" />
+            <Image src="/images/icons/report.svg" alt="Báo cáo" className="mx-auto mb-2" />
             <p>Báo cáo</p>
           </div>
           <div>
-            <img src="/images/icons/interaction.svg" alt="Phân tích & Tương tác" className="mx-auto mb-2" />
+            <Image src="/images/icons/interaction.svg" alt="Phân tích & Tương tác" className="mx-auto mb-2" />
             <p>Phân tích & Tương tác</p>
           </div>
           <div>
-            <img src="/images/icons/utility.svg" alt="Tiện ích" className="mx-auto mb-2" />
+            <Image src="/images/icons/utility.svg" alt="Tiện ích" className="mx-auto mb-2" />
             <p>Tiện ích</p>
           </div>
         </div>
