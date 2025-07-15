@@ -1,23 +1,32 @@
 import About from "@/components/he-sinh-thai/tu-van/About";
-import ContactForm from "@/components/he-sinh-thai/tu-van/ContactForm";
-import CustomerSuccess from "@/components/he-sinh-thai/tu-van/CustomerSuccess";
+import Awards from "@/components/he-sinh-thai/tu-van/Awards";
+import Contact from "@/components/he-sinh-thai/tu-van/Contact";
+import Credentials from "@/components/he-sinh-thai/tu-van/Credentials";
 import Hero from "@/components/he-sinh-thai/tu-van/Hero";
 import Partners from "@/components/he-sinh-thai/tu-van/Partners";
+import ProcessDiagram from "@/components/he-sinh-thai/tu-van/ProcessDiagram";
+import Publications from "@/components/he-sinh-thai/tu-van/Publications";
 import Services from "@/components/he-sinh-thai/tu-van/Services";
-import WhyChooseUs from "@/components/he-sinh-thai/tu-van/WhyChooseUs";
+import Statistics from "@/components/he-sinh-thai/tu-van/Statistics";
+import Team from "@/components/he-sinh-thai/tu-van/Team";
 
-const Home = () => {
+
+const Index = () => {
   return (
     <div className="min-h-screen">
       <Hero />
       <About />
       <Services />
-      <WhyChooseUs />
+      <ProcessDiagram />
+      <Credentials />
+      <Statistics />
+      <Team />
+      <Awards />
       <Partners />
-      <CustomerSuccess />
-      <ContactForm />
+      <Publications />
+      <Contact />
     </div>
   );
 };
 
-export default Home;
+export default Index;

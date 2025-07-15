@@ -54,6 +54,10 @@ const headerRouteConfig: Record<string, { transparent?: boolean; transparentColo
   '/he-sinh-thai/cho-ung-dung': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
   '/he-sinh-thai/qts-iot': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
   '/he-sinh-thai/dao-tao': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/he-sinh-thai/tu-van': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/news': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/ve-chung-toi': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/giai-phap/san-xuat': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
 };
 
 const getHeaderClass = (isTop: boolean, transparent?: boolean) => {

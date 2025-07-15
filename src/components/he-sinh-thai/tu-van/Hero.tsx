@@ -1,28 +1,27 @@
+
 const Hero = () => {
   return (
-<section className="relative h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=1200&q=80)` }}
-      />
-      <div className="absolute inset-0 bg-gradient-hero" />
-      
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center" style={{color: "rgb(255 255 255)"}}>
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-          QTS Consulting là đơn vị tư vấn chuyên sâu về
+    <section id="home" className="relative bg-gradient-to-r from-blue-900 to-blue-700 text-white pb-20 pt-[140px]">
+      <div className="absolute inset-0 bg-black opacity-20"></div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 className="text-4xl md:text-6xl font-bold mb-6">
+          Giải pháp tư vấn quản lý
+          <br />
+          cho doanh nghiệp Việt Nam
         </h1>
-        <div className="text-xl md:text-2xl lg:text-3xl space-y-2 max-w-5xl mx-auto leading-relaxed">
-          <p>"Tái tạo doanh nghiệp toàn diện", "Kiến tạo văn hóa doanh nghiệp",</p>
-          <p>"Đánh giá nhân sự", "Kế hoạch đào tạo", "Xây dựng tư duy năng lực",</p>
-          <p>"Xây dựng hệ thống quản lý", "Xây dựng hệ thống vận hành tối ưu" và</p>
-          <p>"Xây dựng hệ thống Quản trị sản xuất & Chuỗi cung ứng"</p>
+        <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
+          QTS Consulting - Đơn vị thành viên của Quantriso, kết hợp tinh hoa quản trị thế giới 
+          với sự am hiểu sâu sắc về môi trường kinh doanh Việt Nam
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <button className="bg-white text-blue-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+            Tìm hiểu dịch vụ
+          </button>
+          <button className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-800 transition-colors">
+            Liên hệ tư vấn
+          </button>
         </div>
       </div>
-
-      {/* Decorative elements */}
-      <div className="absolute bottom-0 left-0 w-full h-32" style={{background: "linear-gradient(to top, rgb(255 255 255), transparent)", opacity: 0.6}} />
     </section>
   );
 };

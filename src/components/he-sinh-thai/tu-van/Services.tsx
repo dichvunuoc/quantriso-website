@@ -1,65 +1,55 @@
-import { Card } from "@/components/ui/card";
+
+import { Users, TrendingUp, Target, BookOpen } from "lucide-react";
 
 const Services = () => {
   const services = [
     {
-      title: "Tái tạo doanh nghiệp toàn diện",
-      description: "Hỗ trợ doanh nghiệp thực hiện chuyển đổi toàn diện về cấu trúc, quy trình và văn hóa tổ chức.",
-      icon: "🏢"
+      icon: <Users className="w-12 h-12 text-blue-600" />,
+      title: "Phát triển Lãnh đạo",
+      description: "Chương trình đào tạo lãnh đạo dựa trên phương pháp FranklinCovey được công nhận toàn cầu"
     },
     {
-      title: "Kiến tạo văn hóa doanh nghiệp",
-      description: "Xây dựng và phát triển văn hóa doanh nghiệp phù hợp với định hướng chiến lược.",
-      icon: "🎯"
+      icon: <Target className="w-12 h-12 text-blue-600" />,
+      title: "Balanced Scorecard",
+      description: "Triển khai hệ thống đo lường hiệu quả hoạt động doanh nghiệp với BSV"
     },
     {
-      title: "Đánh giá nhân sự",
-      description: "Áp dụng các công cụ đánh giá nhân sự tiên tiến từ Hogan Assessments và SHRM.",
-      icon: "👥"
+      icon: <TrendingUp className="w-12 h-12 text-blue-600" />,
+      title: "Đánh giá Nhân tài",
+      description: "Dịch vụ đánh giá và phát triển nhân tài với công cụ Hogan Assessments"
     },
     {
-      title: "Kế hoạch đào tạo",
-      description: "Thiết kế và triển khai các chương trình đào tạo phát triển năng lực nhân sự.",
-      icon: "📚"
-    },
-    {
-      title: "Xây dựng tư duy năng lực",
-      description: "Phát triển tư duy và kỹ năng lãnh đạo dựa trên phương pháp FranklinCovey.",
-      icon: "🧠"
-    },
-    {
-      title: "Hệ thống quản lý",
-      description: "Thiết kế và tối ưu hóa hệ thống quản lý doanh nghiệp hiệu quả.",
-      icon: "⚙️"
+      icon: <BookOpen className="w-12 h-12 text-blue-600" />,
+      title: "Quản trị Nhân sự",
+      description: "Giải pháp quản lý nguồn nhân lực theo chuẩn SHRM quốc tế"
     }
   ];
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            GIẢI PHÁP TƯ VẤN CHUYÊN SÂU
+    <section id="services" className="py-16 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Dịch vụ tư vấn
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            QTS Consulting cung cấp các giải pháp tư vấn toàn diện, kết hợp tinh hoa quản trị thế giới 
-            với hiểu biết sâu sắc về thị trường Việt Nam
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Chúng tôi cung cấp các giải pháp tư vấn quản lý toàn diện với sự hỗ trợ từ các đối tác toàn cầu hàng đầu
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, index) => (
-            <Card key={index} className="p-6 hover:shadow-elegant transition-all duration-300 group">
-              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
+            <div key={index} className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+              <div className="flex justify-center mb-4">
                 {service.icon}
               </div>
-              <h3 className="font-bold text-xl mb-3 text-foreground">
+              <h3 className="text-xl font-semibold text-gray-900 mb-3 text-center">
                 {service.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-gray-600 text-center">
                 {service.description}
               </p>
-            </Card>
+            </div>
           ))}
         </div>
       </div>

@@ -1,57 +1,44 @@
-import { Card } from "@/components/ui/card";
 
 const Partners = () => {
   const partners = [
-    {
-      name: "FranklinCovey",
-      description: "FranklinCovey là Tổ chức toàn cầu hàng đầu trong lĩnh vực đào tạo và phát triển lãnh đạo",
-      color: "bg-blue-600"
-    },
-    {
-      name: "Balanced Scorecard Vietnam",
-      description: "Balanced Scorecard và KPI là công cụ quản lý chiến lược hàng đầu",
-      color: "bg-teal-600"
-    },
-    {
-      name: "SHRM",
-      description: "SHRM nhận là tổ chức lớn nhất và uy tín nhất thế giới chuyên về nguồn nhân lực",
-      color: "bg-indigo-600"
-    },
-    {
-      name: "Hogan Assessments",
-      description: "Hogan Assessments là tổ chức hàng đầu thế giới về Đánh giá tâm lý học",
-      color: "bg-slate-700"
-    }
+    { name: "FranklinCovey", logo: "https://via.placeholder.com/150x60/0066cc/ffffff?text=FranklinCovey" },
+    { name: "Balanced Scorecard Vietnam", logo: "https://via.placeholder.com/150x60/2d5aa0/ffffff?text=BSV" },
+    { name: "Hogan Assessments", logo: "https://via.placeholder.com/150x60/dc2626/ffffff?text=Hogan" },
+    { name: "SHRM", logo: "https://via.placeholder.com/150x60/1a472a/ffffff?text=SHRM" },
+    { name: "Quantriso", logo: "https://via.placeholder.com/150x60/7c3aed/ffffff?text=Quantriso" }
   ];
 
   return (
-<section style={{paddingTop: "5rem", paddingBottom: "5rem", backgroundColor: "hsl(0 0% 98%)"}}>
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 style={{fontSize: "1.875rem", fontWeight: "700", color: "hsl(222.2 47.4% 11.2%)", marginBottom: "1rem"}}>
-            ĐỐI TÁC TOÀN CẦU VỀ CHUYÊN MÔN
+    <section className="py-16 bg-blue-800 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Đối tác toàn cầu
           </h2>
-          <p style={{fontSize: "1.25rem", fontWeight: "600", color: "hsl(222.2 47.4% 11.2%)"}}>
-            ĐỒNG HÀNH CÙNG QTS CONSULTING
+          <p className="text-lg opacity-90">
+            Hợp tác với các tổ chức hàng đầu thế giới để mang đến giải pháp tối ưu cho doanh nghiệp Việt Nam
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {partners.map((partner, index) => (
-            <Card key={index} className="p-6 text-center hover:shadow-elegant transition-all duration-300 group">
-              <div className={`w-20 h-20 ${partner.color} rounded-lg mx-auto mb-4 flex items-center justify-center group-hover:scale-105 transition-transform duration-300`}>
-                <div className="w-16 h-16 bg-white rounded flex items-center justify-center">
-                  <span style={{fontSize: "0.75rem", fontWeight: "700", color: "hsl( slate-700)"}}>{partner.name.split(' ')[0]}</span>
-                </div>
-              </div>
-              <h3 style={{fontWeight: "700", fontSize: "1.125rem", marginBottom: "0.75rem", color: "hsl(222.2 84% 4.9%)"}}>
-                {partner.name}
-              </h3>
-              <p style={{fontSize: "0.875rem", color: "hsl(215.4 16.3% 46.9%)", lineHeight: "1.5"}}>
-                {partner.description}
-              </p>
-            </Card>
+            <div key={index} className="bg-white rounded-lg p-6 flex items-center justify-center hover:shadow-lg transition-shadow">
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                className="max-h-12 object-contain"
+              />
+            </div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <div className="bg-white/10 rounded-lg p-6 max-w-4xl mx-auto">
+            <p className="text-lg leading-relaxed">
+              "Những giải pháp tư vấn của QTS Consulting là sự kết tinh giữa tinh hoa quản trị thế giới 
+              vốn đã được chuẩn hóa trên phạm vi toàn cầu với sự am tường về môi trường kinh doanh đặc thù ở Việt Nam"
+            </p>
+          </div>
         </div>
       </div>
     </section>
