@@ -32,6 +32,8 @@ const News = () => {
               <Card key={article.id} className="hover:shadow-lg transition-shadow duration-300 overflow-hidden border-0">
                 <div className="aspect-video overflow-hidden">
                   <Image
+                    width={1200}
+                    height={800}
                     src={article.image}
                     alt={article.title}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"

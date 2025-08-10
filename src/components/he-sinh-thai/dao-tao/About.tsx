@@ -76,7 +76,9 @@ export const About = () => {
           </div>
           
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
-            <Image 
+            <Image
+              width={1200}
+              height={800}
               src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80"
               alt="Professional team working"
               className="w-full h-48 object-cover"

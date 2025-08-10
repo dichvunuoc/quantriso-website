@@ -15,7 +15,7 @@ const features = [
 	{
 		id: 2,
 		image:
-			'https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+			'https://images.unsplash.com/photo-1667984390535-6d03cff0b11a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
 		title: 'Bảo mật tuyệt đối',
 		description:
 			'Hệ thống bảo mật đa lớp với mã hóa end-to-end, đảm bảo an toàn tuyệt đối cho dữ liệu doanh nghiệp và tuân thủ các tiêu chuẩn quốc tế.',
@@ -24,7 +24,7 @@ const features = [
 	{
 		id: 3,
 		image:
-			'https://images.unsplash.com/photo-1604869515882-4d10fa4b0492?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+			'https://images.unsplash.com/photo-1597733336794-12d05021d510?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
 		title: 'Tích hợp dễ dàng',
 		description:
 			'API mở và hỗ trợ đa nền tảng, dễ dàng tích hợp với các hệ thống ERP, CRM hiện có mà không gián đoạn hoạt động kinh doanh.',
@@ -123,6 +123,8 @@ const FeaturesGrid = () => {
 									<motion.div className="flex-shrink-0" variants={imageVariants} initial="hidden" animate="visible">
 										<div className="size-40 rounded-2xl overflow-hidden shadow-lg group-hover:shadow-xl transition-all duration-300">
 											<Image
+												width={1200}
+              									height={800}
 												src={feature.image}
 												alt={feature.title}
 												className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

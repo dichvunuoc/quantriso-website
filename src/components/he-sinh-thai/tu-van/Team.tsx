@@ -57,6 +57,8 @@ const Team = () => {
             <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <div className="p-6 text-center">
                 <Image
+                  width={1200}
+                  height={800}
                   src={member.image}
                   alt={member.name}
                   className="w-24 h-24 rounded-full mx-auto mb-4 object-cover"

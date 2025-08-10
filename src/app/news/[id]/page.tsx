@@ -104,6 +104,8 @@ const NewsDetail = ({ params }: { params: Promise<{ id: string }> }) => {
           {/* Featured Image */}
           <div className="aspect-video mb-12 rounded-lg overflow-hidden">
             <Image
+              width={1200}
+              height={800}
               src={article.image}
               alt={article.title}
               className="w-full h-full object-cover"
@@ -145,6 +147,8 @@ const NewsDetail = ({ params }: { params: Promise<{ id: string }> }) => {
               >
                 <div className="aspect-video">
                   <Image
+                    width={1200}
+                    height={800}
                     src={relatedArticle.image}
                     alt={relatedArticle.title}
                     className="w-full h-full object-cover"

@@ -76,6 +76,8 @@ const ServicesGrid = () => {
 						>
 							<div className="aspect-video overflow-hidden">
 								<Image
+									width={1200}
+                					height={800}
 									src={service.image}
 									alt={service.title}
 									className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

@@ -2,35 +2,23 @@
 import { useState } from 'react';
 import { MINI_APPS, MiniApp } from "@/data/appsData";
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 
 // Flatten MINI_APPS to a single array with category info
-
-const categoryColorGradients: Record<string, string> = {
-  finance: 'from-blue-500 to-blue-600',
-  business: 'from-green-500 to-green-600',
-  logistics: 'from-orange-500 to-orange-600',
-  productivity: 'from-red-500 to-red-600',
-  analytics: 'from-teal-500 to-teal-600',
-  manufacturing: 'from-indigo-500 to-indigo-600',
-  education: 'from-cyan-500 to-cyan-600',
-};
 
 const apps: (MiniApp & { category: string; color: string })[] = Object.entries(MINI_APPS).flatMap(([category, apps]) =>
   apps.map(app => ({
     ...app,
     category,
-    color: categoryColorGradients[category] || app.color || 'from-gray-500 to-gray-600',
   }))
 );
 
 const categoryNames: Record<string, string> = {
-  finance: 'Tài chính',
-  business: 'Kinh doanh',
-  hr: 'Nhân sự',
-  office: 'Văn phòng số',
-  manufacturing: 'Sản xuất',
-  education: 'Giáo dục',
+  localGovernment: 'Chính quyền địa phương',
+  aiForLocalGovernment: 'AI Cho chính quyền địa phương',
+  schools: 'Cho Trường học',
+  enterprise: 'Cho Doanh nghiệp',
 };
 
 const categories = [
@@ -120,8 +108,9 @@ const AppGallery = () => {
         <div className="text-center mt-16">
           <p className="text-gray-600 mb-6">Không tìm thấy ứng dụng phù hợp? Chúng tôi có thể phát triển riêng cho bạn.</p>
           <Link href={"/contact"}>
-            <button className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+            <button className="bg-blue-600 text-white px-8 py-3 rounded-2xl font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
               Yêu cầu phát triển ứng dụng
+              <ArrowRight size={20} className="ml-2 inline-block" />
             </button>
           </Link>
         </div>

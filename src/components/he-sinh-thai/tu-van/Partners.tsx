@@ -25,6 +25,8 @@ const Partners = () => {
           {partners.map((partner, index) => (
             <div key={index} className="bg-white rounded-lg p-6 flex items-center justify-center hover:shadow-lg transition-shadow">
               <Image
+                width={1200}
+                height={800}
                 src={partner.logo}
                 alt={partner.name}
                 className="max-h-12 object-contain"
