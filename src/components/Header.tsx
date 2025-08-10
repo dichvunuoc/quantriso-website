@@ -114,7 +114,7 @@ const Header = () => {
                   <NavigationMenuItem key={item.label}>
                     {item.submenu ? (
                       <>
-                        <NavigationMenuTrigger asChild>
+                        <NavigationMenuTrigger asChild className={`${getTextColor(isTop, config.transparent)} transition-colors duration-200 cursor-pointer`}>
                           <span className={`${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>{item.label}</span>
                         </NavigationMenuTrigger>
                         <NavigationMenuContent className='bg-white'>

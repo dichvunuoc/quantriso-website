@@ -66,6 +66,8 @@ export const Hero = () => {
             <div className="bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl shadow-2xl">
               <div className="bg-white rounded-xl overflow-hidden shadow-lg">
                 <Image 
+                  width={1200}
+                  height={800}
                   src="https://images.unsplash.com/photo-1626105985445-6430a31f6f96?auto=format&fit=crop&w=600&q=80"
                   alt="Business meeting with laptops"
                   className="object-cover"

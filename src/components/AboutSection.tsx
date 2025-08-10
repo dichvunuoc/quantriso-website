@@ -117,6 +117,8 @@ const AboutSection = () => {
               {/* Main image */}
               <div className="rounded-3xl overflow-hidden shadow-2xl">
                 <Image 
+                  width={1200}
+                  height={800}
                   src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                   alt="Về Quản trị số"
                   className="w-full h-full object-cover rounded-2xl"

@@ -108,11 +108,15 @@ const About = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <Image
+                width={1200}
+                height={800}
                 src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
                 alt="Team working"
                 className="rounded-lg"
               />
               <Image
+                width={1200}
+                height={800}
                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop"
                 alt="Modern office"
                 className="rounded-lg mt-8"
@@ -202,6 +206,8 @@ const About = () => {
                 <CardContent className="p-6">
                   <div className="w-32 h-32 rounded-full overflow-hidden mx-auto mb-4">
                     <Image
+                      width={1200}
+                      height={800}
                       src={member.image}
                       alt={member.name}
                       className="w-full h-full object-cover"

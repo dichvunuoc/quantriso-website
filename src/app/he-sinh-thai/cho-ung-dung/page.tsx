@@ -11,12 +11,10 @@ const categories = [
   ...Object.entries(MINI_APPS).map(([key, value]) => ({
     id: key,
     name:
-      key === 'finance' ? 'Tài chính' :
-      key === 'business' ? 'Kinh doanh' :
-      key === 'hr' ? 'Nhân sự' :
-      key === 'office' ? 'Văn phòng số' :
-      key === 'manufacturing' ? 'Sản xuất' :
-      key === 'education' ? 'Giáo dục' :
+      key === 'localGovernment' ? 'Chính quyền địa phương' :
+      key === 'aiForLocalGovernment' ? 'AI Cho chính quyền địa phương' :
+      key === 'schools' ? 'Cho Trường học' :
+      key === 'enterprise' ? 'Cho Doanh nghiệp' :
       key,
     count: (value as MiniApp[]).length
   }))

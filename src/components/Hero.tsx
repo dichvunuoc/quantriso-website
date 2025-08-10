@@ -85,7 +85,9 @@ const Hero = () => {
             variants={imageVariants}
           >
             <div className="relative rounded-2xl shadow-2xl">
-              <Image 
+              <Image
+                width={1200}
+                height={800}
                 src="/images/business.jpg"
                 alt="Quản trị số Platform"
                 className="rounded-xl w-full h-auto"
