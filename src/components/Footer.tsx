@@ -57,8 +57,9 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4 text-blue-400">Giải pháp</h3>
             <ul className="space-y-2 text-gray-300">
-              <li><Link href="/giai-phap/san-xuat" className="hover:text-blue-400 transition-colors">Sản xuất</Link></li>
-              <li><Link href="/giai-phap/giao-duc" className="hover:text-blue-400 transition-colors">Giáo dục</Link></li>
+              <li><Link href="/giai-phap/chinh-quyen-dia-phuong" className="hover:text-blue-400 transition-colors">Chính quyền địa phương</Link></li>
+              <li><Link href="/giai-phap/truong-hoc" className="hover:text-blue-400 transition-colors">Trường học</Link></li>
+              <li><Link href="/giai-phap/doanh-nghiệp" className="hover:text-blue-400 transition-colors">Doanh nghiệp</Link></li>
               {/* <li><Link href="/giai-phap/dich-vu" className="hover:text-blue-400 transition-colors">Dịch vụ</Link></li>
               <li><Link href="/giai-phap/ban-le-ecommerce" className="hover:text-blue-400 transition-colors">Bán lẻ & eCommerce</Link></li>
               <li><Link href="/giai-phap/xay-dung" className="hover:text-blue-400 transition-colors">Xây dựng</Link></li> */}
