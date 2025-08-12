@@ -37,8 +37,9 @@ const headerNav: NavItem[] = [
     label: 'Giải pháp',
     href: 'giai-phap',
     submenu: [
-      { label: 'Sản xuất', href: 'san-xuat' },
-      { label: 'Giáo dục', href: 'giao-duc' },
+      { label: 'Chính quyền địa phương', href: 'chinh-quyen-dia-phuong' },
+      { label: 'Trường học', href: 'truong-hoc' },
+      { label: 'Doanh nghiệp', href: 'doanh-nghiep' },
       // { label: 'Dịch vụ', href: 'dich-vu' },
       // { label: 'Bán lẻ & eCommerce', href: 'ban-le-ecommerce' },
       // { label: 'Xây dựng', href: 'xay-dung' },
@@ -57,8 +58,9 @@ const headerRouteConfig: Record<string, { transparent?: boolean; transparentColo
   '/he-sinh-thai/tu-van': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
   '/news': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
   '/ve-chung-toi': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
-  '/giai-phap/san-xuat': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
-  '/giai-phap/giao-duc': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/giai-phap/doanh-nghiep': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/giai-phap/truong-hoc': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
+  '/giai-phap/chinh-quyen-dia-phuong': { transparent: true, transparentColor: 'text-white', logoColor: '#ffffff' },
 };
 
 const getHeaderClass = (isTop: boolean, transparent?: boolean) => {

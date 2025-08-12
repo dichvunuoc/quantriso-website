@@ -1,4 +1,4 @@
-import { Calculator, BarChart3, FileText, DollarSign, Building, TrendingUp, Users, Star, ShoppingCart, Search, User, Briefcase, Target, Clock, Shield, Settings, Building2, Calendar, Video, Link, CheckSquare, Repeat, Package, Globe, Image, Book, Bell, Leaf } from "lucide-react";
+import { BarChart3, FileText, TrendingUp, Users, ShoppingCart, Search, User, Shield, Settings, Video, Package, Globe, Image, Book, Bell, Leaf } from "lucide-react";
 
 export interface MiniApp {
   id: number;
