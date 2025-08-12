@@ -14,7 +14,6 @@ const TimelineStep = ({ icon, title, description, number, isLast = false }: Time
       {/* Step Number & Icon */}
       <div className="flex flex-col items-center">
         <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#5baaff] to-[#3386e6] flex items-center justify-center text-white font-bold text-lg shadow-lg">
-          <span className="absolute text-xs">{number}</span>
           <div className="mt-1">{icon}</div>
         </div>
         {!isLast && <div className="w-0.5 h-16 bg-gradient-to-b from-primary to-transparent mt-4"></div>}

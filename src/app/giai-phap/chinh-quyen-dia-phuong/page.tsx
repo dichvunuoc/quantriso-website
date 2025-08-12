@@ -3,6 +3,7 @@ import CTASection from '@/components/giai-phap/CTASection';
 import FeatureCard from '@/components/giai-phap/FeatureCard';
 import HeroSection from '@/components/giai-phap/HeroSection';
 import TimelineStep from '@/components/giai-phap/TimelineStep';
+import { Button } from '@/components/ui/button';
 import { 
   MapPin, 
   FileText, 
@@ -166,12 +167,17 @@ const Government = () => {
       <section className="py-20 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 flex items-center justify-center w-full">
+            <div className="order-2 flex flex-col items-center justify-center w-full">
               <img 
                 src={"/images/mockup.png"} 
                 alt="Mobile App Mockup" 
                 className=""
               />
+              <a target='_blank' href="https://cudanso.net/">
+                <Button size="lg" className="mt-[32px] text-lg px-8 py-4 bg-[#1ca7ec] text-[#fafafa] hover:bg-[#1ca7ec]">
+                  Tìm hiểu thêm
+                </Button>
+              </a>
             </div>
             <div className="order-1">
               <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-foreground">
