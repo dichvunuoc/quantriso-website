@@ -21,11 +21,11 @@
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.523.0",
     "motion": "^12.23.0",
-    "next": "15.3.4",
+    "next": "15.3.6",
     "postcss": "^8.5.6",
-    "react": "^19.0.0",
+    "react": "^19.0.1",
     "react-chartjs-2": "^5.3.0",
-    "react-dom": "^19.0.0",
+    "react-dom": "^19.0.1",
     "recharts": "^3.0.2",
     "tailwind-merge": "^3.3.1"
   },
@@ -37,8 +37,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.4",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "15.3.6",
     "tailwindcss": "^4.1.11",
     "typescript": "^5"
   }
