@@ -91,10 +91,27 @@ const AppContent = ({ appData }: AppContentProps) => {
         )}
 
         {activeTab === "images" && (
-          <div className="text-center py-12">
-            <div className="text-gray-500">
-              Chưa có hình ảnh sản phẩm
-            </div>
+          <div className="py-6">
+            {appData.images && appData.images.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {appData.images.map((img, index) => (
+                  <div key={index} className="rounded-lg overflow-hidden border border-gray-100 shadow-sm">
+                    <img 
+                      src={img} 
+                      alt={`${appData.name} - hình ảnh ${index + 1}`} 
+                      className="w-full h-auto object-contain" 
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="text-gray-500">
+                  Chưa có hình ảnh sản phẩm
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

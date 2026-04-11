@@ -10,6 +10,8 @@ export interface MiniApp {
   content: string;
   features: string;
   images: string[];
+  buyLink?: string;
+  trialLink?: string;
 }
 
 export const MINI_APPS: Record<string, MiniApp[]> = {
@@ -19,7 +21,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Phản ánh hiện trường',
       description:
         'Cho phép người dân gửi hình ảnh, video về các vấn đề bất cập trong đời sống (môi trường, hạ tầng, trật tự...) trực tiếp đến cơ quan chức năng.',
-    icon: Image,
+      icon: Image,
       color: 'bg-blue-500',
       content:
         'Người dân thấy một nắp cống bị vỡ gây nguy hiểm, liền mở app, chụp ảnh, ghi chú địa chỉ và gửi đi. Phản ánh này sẽ được chuyển đến công ty quản lý hạ tầng đô thị để xử lý.',
@@ -39,11 +41,11 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Dịch vụ công trực tuyến',
       description:
         'Tích hợp Cổng Dịch vụ công, giúp người dân nộp hồ sơ, theo dõi tiến độ và nhận kết quả các thủ tục hành chính ngay trên điện thoại.',
-    icon: FileText,
+      icon: FileText,
       color: 'bg-green-500',
       content:
         'Một cặp vợ chồng muốn làm giấy khai sinh cho con, họ mở app, chọn thủ tục "Đăng ký khai sinh", điền thông tin, tải lên ảnh chụp giấy khai sinh và gửi hồ sơ đi mà không cần phải lên UBND phường.',
-      features:`
+      features: `
         1. Danh mục thủ tục có thể nộp trực tuyến với hướng dẫn từng bước và checklist giấy tờ cần thiết.
         2. Điền form trực tiếp trên điện thoại, upload tài liệu (ảnh, PDF) và ký số/điện tử khi cần.
         3. Theo dõi tiến độ xử lý hồ sơ thời gian thực với thông báo trạng thái và lịch hẹn.
@@ -58,11 +60,11 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Giao thông thông minh',
       description:
         'Cung cấp thông tin giao thông theo thời gian thực để giúp người dân di chuyển thuận lợi hơn.',
-    icon: BarChart3,
+      icon: BarChart3,
       color: 'bg-purple-500',
       content:
         'Trước khi đi làm, một người dân ở địa phương xem camera tại tuyến đường mình sắp đi để biết có bị ngập lụt hay không.',
-      features:`
+      features: `
         1. Xem camera giao thông trực tuyến ở nhiều tuyến đường và điểm đen tai nạn.
         2. Cập nhật tình trạng kẹt xe, ngập lụt, tai nạn, thi công theo thời gian thực.
         3. Gợi ý lộ trình thay thế tối ưu dựa trên dữ liệu lưu lượng và bản đồ.
@@ -77,7 +79,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Y tế số',
       description:
         'Quản lý thông tin sức khỏe cá nhân và kết nối với các dịch vụ y tế như đặt lịch khám, tra cứu nhà thuốc.',
-    icon: Shield,
+      icon: Shield,
       color: 'bg-red-500',
       content:
         'Người dân sử dụng Sổ sức khỏe điện tử trên app để xem lại lịch sử các lần khám bệnh, các loại thuốc đã dùng và lịch tiêm chủng của con mình.',
@@ -96,7 +98,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Giáo dục',
       description:
         'Cung cấp các tiện ích liên quan đến học tập cho phụ huynh và học sinh như tra cứu tuyển sinh, xem điểm, sổ liên lạc điện tử.',
-    icon: Book,
+      icon: Book,
       color: 'bg-yellow-500',
       content:
         'Phụ huynh vào app để tra cứu thông tin tuyển sinh đầu cấp cho con, xem điểm thi hoặc nhận thông báo từ nhà trường về lịch nghỉ học đột xuất.',
@@ -115,7 +117,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Tin tức & Thông báo',
       description:
         'Là kênh thông tin chính thống, nhanh chóng và đáng tin cậy từ chính quyền địa phương, thay thế hoặc bổ sung cho loa phát thanh.',
-    icon: Bell,
+      icon: Bell,
       color: 'bg-blue-500',
       content:
         'UBND Xã ra thông báo về lịch phun thuốc diệt muỗi. Thông báo này sẽ được đẩy trực tiếp đến điện thoại của tất cả người dân trong phường qua app.',
@@ -134,7 +136,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Thương mại điện tử địa phương',
       description:
         'Tạo một "khu chợ online" cho các sản phẩm, đặc sản của địa phương, kết nối người sản xuất với người tiêu dùng.',
-    icon: ShoppingCart,
+      icon: ShoppingCart,
       color: 'bg-green-500',
       content:
         'Một du khách đến Xã, mở app, vào mục "Chợ số" và đặt mua đặc sản từ một cơ sở sản xuất uy tín, sau đó được giao hàng đến tận nơi.',
@@ -156,7 +158,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'AI Camera Giám sát Thông minh',
       description:
         'Tự động phân tích hình ảnh từ hệ thống camera an ninh của xã để phát hiện các sự kiện bất thường như: tụ tập đông người, đổ rác sai quy định, vi phạm giao thông, vật thể bị bỏ quên... Hệ thống sẽ ngay lập tức gửi cảnh báo đến cán bộ phụ trách.',
-    icon: Video,
+      icon: Video,
       color: 'bg-purple-500',
       content:
         'Môi trường sống an toàn hơn, các vấn đề về an ninh trật tự, vệ sinh môi trường được phát hiện và xử lý kịp thời mà không cần chờ người dân phản ánh.',
@@ -175,7 +177,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Trợ lý ảo (Chatbot) 24/7',
       description:
         'Xây dựng một chatbot thông minh trên App Cư dân và Cổng thông tin của xã, có khả năng trả lời tự động và chính xác 90% các câu hỏi thường gặp của người dân về thủ tục hành chính, giờ làm việc, các loại giấy tờ cần thiết...',
-    icon: User,
+      icon: User,
       color: 'bg-red-500',
       content:
         'Được giải đáp thắc mắc về thủ tục hành chính ngay lập tức vào bất kỳ thời điểm nào (kể cả ngoài giờ hành chính), không cần gọi điện hay đến trực tiếp UBND xã.',
@@ -194,7 +196,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'AI Phân tích Phản ánh',
       description:
         'Tự động "đọc" và phân loại hàng trăm phản ánh của người dân gửi về mỗi ngày, nhận diện các vấn đề khẩn cấp, xác định các khu vực có nhiều vấn đề nhức nhối và tổng hợp thành báo cáo trực quan cho lãnh đạo.',
-    icon: TrendingUp,
+      icon: TrendingUp,
       color: 'bg-yellow-500',
       content:
         'Các phản ánh, đặc biệt là các vấn đề khẩn cấp, được hệ thống nhận diện và chuyển đến đúng cán bộ xử lý nhanh hơn, giúp vấn đề được giải quyết hiệu quả hơn.',
@@ -213,7 +215,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'AI Dự báo Rủi ro',
       description:
         'Phân tích dữ liệu về thời tiết, môi trường, y tế... trong quá khứ để đưa ra các mô hình dự báo sớm về nguy cơ (ví dụ: nguy cơ ngập úng tại một số khu vực khi có mưa lớn, nguy cơ bùng phát dịch sốt xuất huyết...).',
-    icon: Globe,
+      icon: Globe,
       color: 'bg-blue-500',
       content:
         'Nhận được các cảnh báo sớm và khuyến nghị cụ thể để chủ động phòng, chống thiên tai, dịch bệnh, bảo vệ an toàn cho bản thân và gia đình.',
@@ -232,7 +234,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'AI cho Nông nghiệp',
       description:
         'Phân tích hình ảnh cây trồng do người dân gửi lên qua app để nhận diện sớm sâu bệnh, từ đó đưa ra các khuyến nghị về phương pháp điều trị, giúp cán bộ nông nghiệp hỗ trợ người dân hiệu quả hơn.',
-    icon: Leaf,
+      icon: Leaf,
       color: 'bg-green-500',
       content:
         'Nông dân được hỗ trợ kỹ thuật nhanh chóng, chính xác, giúp tăng năng suất cây trồng, giảm thiểu thiệt hại do sâu bệnh và cải thiện thu nhập.',
@@ -253,7 +255,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       id: 13,
       name: 'iClass Studio',
       description: 'Công cụ tạo bài giảng tương tác offline qua ứng dụng web và desktop.',
-    icon: Video,
+      icon: Video,
       color: 'bg-blue-500',
       content: 'Cung cấp công cụ soạn bài giảng tương tác, có thể xuất sang nhiều định dạng và chạy offline.',
       features: `
@@ -270,7 +272,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       id: 14,
       name: 'iClass Lesson Plan',
       description: 'Công cụ tạo kế hoạch bài dạy và xuất ra file Word.',
-    icon: FileText,
+      icon: FileText,
       color: 'bg-green-500',
       content: 'Hỗ trợ giáo viên thiết kế kế hoạch giảng dạy tuần/tháng và xuất file Word theo chuẩn trường.',
       features: `
@@ -288,7 +290,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'iClass Smart Room',
       description:
         'Tổ chức học tập trên máy tính bảng và tương tác với bảng thông minh. Giao và chấm bài tập tự động cho cả lớp. Hỗ trợ làm việc nhóm, thống kê thi đua.',
-    icon: Users,
+      icon: Users,
       color: 'bg-purple-500',
       content: 'Quản lý lớp học số, điều phối nội dung lên bảng thông minh và tương tác theo thời gian thực.',
       features: `
@@ -306,7 +308,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'iClass LMS',
       description:
         'Quản lý ngân hàng câu hỏi, bài thi, bài tập. Giao bài tập về nhà, chấm bài tự động và thủ công. Chia sẻ học liệu và lưu trữ dữ liệu trên cloud.',
-    icon: BarChart3,
+      icon: BarChart3,
       color: 'bg-red-500',
       content: 'Nền tảng LMS cho trường học quản lý bài kiểm tra, ngân hàng câu hỏi và kho học liệu.',
       features: `
@@ -323,7 +325,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       id: 17,
       name: 'iClass Student',
       description: 'Làm bài tập về nhà, truy cập học liệu và tham gia các hoạt động "thách đấu".',
-    icon: User,
+      icon: User,
       color: 'bg-yellow-500',
       content: 'Ứng dụng dành cho học sinh: làm bài, xem điểm, nhận phản hồi và cạnh tranh lành mạnh.',
       features: `
@@ -341,7 +343,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'iClass Parent',
       description:
         'Kết nối phụ huynh với giáo viên và nhà trường. Nhận thông báo hàng ngày về kết quả học tập của con.',
-    icon: Users,
+      icon: Users,
       color: 'bg-blue-500',
       content:
         'Ứng dụng cho phụ huynh theo dõi tình hình học tập, nhận thông báo và trao đổi với giáo viên chủ nhiệm.',
@@ -360,7 +362,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'iClass Control',
       description:
         'Kiểm soát ứng dụng và thông tin truy cập internet trên máy tính bảng của học sinh.',
-    icon: Settings,
+      icon: Settings,
       color: 'bg-green-500',
       content:
         'Công cụ quản trị cho nhà trường để kiểm soát quyền truy cập, ứng dụng và nội dung trên thiết bị học sinh.',
@@ -382,7 +384,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       name: 'Sáng tạo nội dung tự động (QTS AI)',
       description:
         'QTS AI có khả năng tạo ra các loại nội dung đa dạng như bài viết chuẩn SEO, nội dung quảng cáo, kịch bản video, bài đăng trên mạng xã hội, và nhiều hơn nữa. Nền tảng này được tích hợp các mô hình ngôn ngữ tiên tiến và được tinh chỉnh để phù hợp với tiếng Việt.',
-    icon: FileText,
+      icon: FileText,
       color: 'bg-blue-500',
       content:
         'Nền tảng hỗ trợ doanh nghiệp tạo nội dung nhanh, đa dạng và tối ưu cho từng kênh truyền thông.',
@@ -395,13 +397,14 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
         6. Tích hợp API để tự động hoá việc tạo nội dung từ hệ thống nội bộ.
       `,
       images: [],
+      trialLink: '/he-sinh-thai/cho-ung-dung/20/demo',
     },
     {
       id: 21,
       name: 'Xây dựng Trợ lý ảo (AI Agent)',
       description:
         'Khả năng tạo ra các trợ lý ảo thông minh. Các AI Agent này có thể được "huấn luyện" từ dữ liệu riêng của doanh nghiệp để thực hiện các nhiệm vụ chuyên biệt như tư vấn bán hàng, chăm sóc khách hàng tự động, hoặc trả lời các câu hỏi về chính sách nội bộ.',
-    icon: User,
+      icon: User,
       color: 'bg-green-500',
       content:
         'Tạo trợ lý ảo chuyên biệt cho phòng ban: sale, CSKH, HR, tài chính... tích hợp dữ liệu nội bộ.',
@@ -413,64 +416,7 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
         5. Theo dõi KPI: tỷ lệ trả lời tự động, tỉ lệ chuyển cho nhân viên, thời gian giải quyết.
         6. Bảo mật dữ liệu và phân quyền truy cập theo vai trò doanh nghiệp.
       `,
-      images: [],
-    },
-    {
-      id: 22,
-      name: 'Tối ưu hóa cho SEO',
-      description:
-        'Nền tảng cung cấp các công cụ giúp người dùng tạo ra nội dung không chỉ sáng tạo mà còn được tối ưu hóa cho các công cụ tìm kiếm, giúp cải thiện thứ hạng website.',
-    icon: Search,
-      color: 'bg-purple-500',
-      content:
-        'Bộ công cụ SEO giúp phân tích từ khoá, tối ưu nội dung và theo dõi hiệu suất tìm kiếm.',
-      features: `
-        1. Phân tích từ khoá: đề xuất từ khoá chính/phụ, volume và độ khó cạnh tranh.
-        2. Kiểm tra on-page SEO: thẻ title, meta description, heading, tối ưu mật độ từ khoá.
-        3. Gợi ý cấu trúc nội dung thân thiện với SEO (outline, heading, internal link).
-        4. Tích hợp với analytics để theo dõi traffic, CTR và thứ hạng từ khoá theo thời gian.
-        5. Tự động tối ưu tiêu đề và meta cho nhiều trang cùng lúc (bulk actions).
-        6. Báo cáo SEO định kỳ và cảnh báo khi có sự sụt giảm thứ hạng.
-      `,
-      images: [],
-    },
-    {
-      id: 23,
-      name: 'Cá nhân hóa và tích hợp',
-      description:
-        'Doanh nghiệp có thể dễ dàng tùy chỉnh giao diện và chức năng của AI để phù hợp với nhận diện thương hiệu và nhu cầu cụ thể.',
-    icon: Settings,
-      color: 'bg-red-500',
-      content:
-        'Khả năng tích hợp sâu và cá nhân hóa giúp doanh nghiệp dùng AI như một phần của hệ sinh thái nội bộ.',
-      features: `
-        1. Tùy chỉnh giao diện, tone-of-voice và kịch bản tương tác theo thương hiệu.
-        2. API/SDK để tích hợp chức năng AI vào website, app và hệ thống nội bộ.
-        3. Đồng bộ dữ liệu CRM, ERP để agent có thể trả lời dựa trên thông tin khách hàng thực tế.
-        4. Quản lý phiên bản và cấu hình deployment cho các môi trường (test/production).
-        5. Hỗ trợ plugin/connector cho hệ thống phổ biến (Slack, Zendesk, Salesforce...).
-        6. Báo cáo hiệu suất tích hợp và phân tích hành vi người dùng sau khi áp dụng cá nhân hóa.
-      `,
-      images: [],
-    },
-    {
-      id: 24,
-      name: 'Kho ứng dụng Quản trị hợp nhất (Tổng quan)',
-      description:
-        'Mô hình "Kho mini app" quản trị hợp nhất cho phép doanh nghiệp bắt đầu với vài ứng dụng thiết yếu và mở rộng khi có nhu cầu.',
-    icon: Package,
-      color: 'bg-yellow-500',
-      content:
-        'Nền tảng kho mini-app giúp tập trung quản trị, chia sẻ dữ liệu và mở rộng tính năng cho doanh nghiệp.',
-      features: `
-        1. Quản lý tập trung các mini-app: cài đặt, phân quyền và điều phối cập nhật.
-        2. Dữ liệu liên thông giữa phòng ban, cho phép chia sẻ user, dữ liệu và báo cáo.
-        3. Dashboard tổng quan: KPI, báo cáo đa chiều và cảnh báo nghiệp vụ quan trọng.
-        4. Nền tảng mở, hỗ trợ tích hợp bên thứ ba qua API và webhook.
-        5. Triển khai mô-đun theo nhu cầu: bắt đầu nhỏ và mở rộng từng bước.
-        6. Hỗ trợ di động (iOS/Android) và web, với quản trị người dùng và bảo mật doanh nghiệp.
-      `,
-      images: [],
-    },
+      images: ["/images/miniapp/SCR-20260411-nruo.png"],
+    }
   ],
 };

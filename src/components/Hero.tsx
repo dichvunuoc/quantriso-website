@@ -88,7 +88,7 @@ const Hero = () => {
               <Image
                 width={1200}
                 height={800}
-                src="/images/business.jpg"
+                src="/images/doanh-nghiep-hero.png"
                 alt="Quản trị số Platform"
                 className="rounded-xl w-full h-auto"
               />

@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { MiniApp } from "@/data/appsData";
 import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 
 interface AppHeroProps {
@@ -35,12 +36,16 @@ const AppHero = ({ appData }: AppHeroProps) => {
           </div>
         </div>
         <div className="flex flex-col items-center gap-2 ">
-          <Button className="bg-blue-500 hover:bg-blue-600 text-white w-[150px]">
-            Mua ngay
-          </Button>
-          <Button variant="outline" className="border-gray-300 w-[150px]">
-            Dùng thử
-          </Button>
+          <Link href={appData.buyLink || "/contact"}>
+            <Button className="bg-blue-500 hover:bg-blue-600 text-white w-[150px]">
+              Mua ngay
+            </Button>
+          </Link>
+          <Link href={appData.trialLink || "/contact"}>
+            <Button variant="outline" className="border-gray-300 w-[150px]">
+              Dùng thử
+            </Button>
+          </Link>
         </div>
       </div>
       

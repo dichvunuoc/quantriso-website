@@ -182,7 +182,7 @@ const Business = () => {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection
-        backgroundImage={"/images/business1.jpg"}
+        backgroundImage={"/images/doanh-nghiep-hero.png"}
         title="Giải pháp số hóa toàn diện cho Doanh nghiệp"
         description="Đồng hành cùng doanh nghiệp chuyển đổi số, tối ưu hóa vận hành và tăng trưởng bền vững với công nghệ AI tiên tiến"
         ctaText="Khám phá ngay"

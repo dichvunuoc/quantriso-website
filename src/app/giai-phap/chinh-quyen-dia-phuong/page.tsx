@@ -157,7 +157,7 @@ const Government = () => {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection
-        backgroundImage={"/images/business1.jpg"}
+        backgroundImage={"/images/chinh-quyen-hero.png"}
         title="Giải pháp Chuyển đổi số toàn diện cho Chính quyền địa phương"
         description="Nền tảng công nghệ tiên tiến giúp chính quyền địa phương hiện đại hóa hoạt động, nâng cao chất lượng dịch vụ công và tương tác hiệu quả với người dân"
         ctaText="Khám phá ngay"
