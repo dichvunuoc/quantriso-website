@@ -5,6 +5,12 @@ PROJECT_NAME="quantriso-website"
 
 echo "🚀 Starting deployment for $PROJECT_NAME..."
 
+# npm_default is the Docker network used by Nginx Proxy Manager
+if ! docker network inspect npm_default >/dev/null 2>&1; then
+    echo "🔗 Creating npm_default network (required by Nginx Proxy Manager)..."
+    docker network create npm_default
+fi
+
 echo "📦 Building and starting containers..."
 if docker compose up -d --build; then
     echo "✅ Containers started successfully."
