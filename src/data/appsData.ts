@@ -1,4 +1,4 @@
-import { BarChart3, FileText, TrendingUp, Users, ShoppingCart, Search, User, Shield, Settings, Video, Package, Globe, Image, Book, Bell, Leaf } from "lucide-react";
+import { BarChart3, Calculator, FileText, GraduationCap, Lightbulb, Users, ShoppingCart, User, Shield, Settings, Video, Image, Book, Bell } from "lucide-react";
 
 export interface MiniApp {
   id: number;
@@ -147,104 +147,6 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
         4. Hệ thống đánh giá, bình luận và chứng thực nguồn gốc đặc sản địa phương.
         5. Chương trình khuyến mại, mã giảm giá và gói combo hỗ trợ quảng bá sản phẩm.
         6. Báo cáo bán hàng, quản lý tồn kho cơ bản cho người bán.
-      `,
-      images: [],
-    },
-  ],
-
-  aiForLocalGovernment: [
-    {
-      id: 8,
-      name: 'AI Camera Giám sát Thông minh',
-      description:
-        'Tự động phân tích hình ảnh từ hệ thống camera an ninh của xã để phát hiện các sự kiện bất thường như: tụ tập đông người, đổ rác sai quy định, vi phạm giao thông, vật thể bị bỏ quên... Hệ thống sẽ ngay lập tức gửi cảnh báo đến cán bộ phụ trách.',
-      icon: Video,
-      color: 'bg-purple-500',
-      content:
-        'Môi trường sống an toàn hơn, các vấn đề về an ninh trật tự, vệ sinh môi trường được phát hiện và xử lý kịp thời mà không cần chờ người dân phản ánh.',
-      features: `
-        1. Phân tích video theo thời gian thực để phát hiện hành vi bất thường (tập trung đông người, đổ rác...).
-        2. Cảnh báo tự động gửi đến cán bộ phụ trách kèm ảnh/chữ ký thời gian và vị trí camera.
-        3. Lưu trữ sự kiện đã phát hiện theo lịch sử để tra cứu bằng bộ lọc (ngày, loại sự kiện).
-        4. Tùy chỉnh ngưỡng cảnh báo, vùng quan tâm (ROI) và chế độ ban đêm.
-        5. Hỗ trợ xuất báo cáo định kỳ và tích hợp với hệ thống quản lý sự cố.
-        6. Bảo mật dữ liệu: mã hóa lưu trữ và quyền truy cập theo vai trò.
-      `,
-      images: [],
-    },
-    {
-      id: 9,
-      name: 'Trợ lý ảo (Chatbot) 24/7',
-      description:
-        'Xây dựng một chatbot thông minh trên App Cư dân và Cổng thông tin của xã, có khả năng trả lời tự động và chính xác 90% các câu hỏi thường gặp của người dân về thủ tục hành chính, giờ làm việc, các loại giấy tờ cần thiết...',
-      icon: User,
-      color: 'bg-red-500',
-      content:
-        'Được giải đáp thắc mắc về thủ tục hành chính ngay lập tức vào bất kỳ thời điểm nào (kể cả ngoài giờ hành chính), không cần gọi điện hay đến trực tiếp UBND xã.',
-      features: `
-        1. Trả lời tự động các câu hỏi thường gặp về thủ tục, giấy tờ, giờ làm việc và địa điểm.
-        2. Chuyển cuộc hội thoại đến cán bộ phụ trách khi cần hỗ trợ chuyên sâu hoặc xử lý hồ sơ.
-        3. Hỗ trợ nhiều kịch bản: hướng dẫn nộp hồ sơ, tra cứu kết quả, đặt lịch hẹn.
-        4. Học liên tục từ dữ liệu thực tế để cải thiện độ chính xác trả lời.
-        5. Giao diện chat đa nền tảng: app di động, web portal và tích hợp trên Zalo/Facebook nếu cần.
-        6. Báo cáo thống kê câu hỏi phổ biến để cơ quan điều chỉnh chính sách thông tin.
-      `,
-      images: [],
-    },
-    {
-      id: 10,
-      name: 'AI Phân tích Phản ánh',
-      description:
-        'Tự động "đọc" và phân loại hàng trăm phản ánh của người dân gửi về mỗi ngày, nhận diện các vấn đề khẩn cấp, xác định các khu vực có nhiều vấn đề nhức nhối và tổng hợp thành báo cáo trực quan cho lãnh đạo.',
-      icon: TrendingUp,
-      color: 'bg-yellow-500',
-      content:
-        'Các phản ánh, đặc biệt là các vấn đề khẩn cấp, được hệ thống nhận diện và chuyển đến đúng cán bộ xử lý nhanh hơn, giúp vấn đề được giải quyết hiệu quả hơn.',
-      features: `
-        1. Phân tích ngôn ngữ tự nhiên (NLP) để trích xuất chủ đề, địa điểm và mức độ khẩn cấp từ nội dung phản ánh.
-        2. Tự động phân loại và gán thẻ phản ánh theo loại nghiệp vụ và đơn vị xử lý.
-        3. Ưu tiên và cảnh báo phản ánh khẩn cấp (ví dụ: sự cố an toàn, thiên tai).
-        4. Tổng hợp báo cáo trực quan: heatmap khu vực, biểu đồ xu hướng theo thời gian.
-        5. Tích hợp API cho hệ thống quản lý nội bộ để chuyển giao công việc tự động.
-        6. Hệ thống học từ phản hồi để tăng độ chính xác phân loại theo thời gian.
-      `,
-      images: [],
-    },
-    {
-      id: 11,
-      name: 'AI Dự báo Rủi ro',
-      description:
-        'Phân tích dữ liệu về thời tiết, môi trường, y tế... trong quá khứ để đưa ra các mô hình dự báo sớm về nguy cơ (ví dụ: nguy cơ ngập úng tại một số khu vực khi có mưa lớn, nguy cơ bùng phát dịch sốt xuất huyết...).',
-      icon: Globe,
-      color: 'bg-blue-500',
-      content:
-        'Nhận được các cảnh báo sớm và khuyến nghị cụ thể để chủ động phòng, chống thiên tai, dịch bệnh, bảo vệ an toàn cho bản thân và gia đình.',
-      features: `
-        1. Thu thập và hợp nhất dữ liệu: thời tiết, mực nước, lịch sử sự cố, dữ liệu y tế địa phương.
-        2. Mô hình dự báo rủi ro theo khu vực (ngập lụt, dịch bệnh, cháy rừng...) với mức xác suất.
-        3. Gửi cảnh báo sớm và khuyến nghị hành động cho chính quyền và người dân.
-        4. Bảng điều khiển trực quan cho lãnh đạo: bản đồ rủi ro, kịch bản ứng phó theo mức độ.
-        5. Hỗ trợ kịch bản lập kế hoạch phòng chống (tăng cường kiểm soát dịch, phân bổ nguồn lực).
-        6. Khả năng tinh chỉnh mô hình dựa trên dữ liệu thực tế sau mỗi sự kiện.
-      `,
-      images: [],
-    },
-    {
-      id: 12,
-      name: 'AI cho Nông nghiệp',
-      description:
-        'Phân tích hình ảnh cây trồng do người dân gửi lên qua app để nhận diện sớm sâu bệnh, từ đó đưa ra các khuyến nghị về phương pháp điều trị, giúp cán bộ nông nghiệp hỗ trợ người dân hiệu quả hơn.',
-      icon: Leaf,
-      color: 'bg-green-500',
-      content:
-        'Nông dân được hỗ trợ kỹ thuật nhanh chóng, chính xác, giúp tăng năng suất cây trồng, giảm thiểu thiệt hại do sâu bệnh và cải thiện thu nhập.',
-      features: `
-        1. Nhận diện sâu bệnh, thiếu dinh dưỡng và stress trên cây trồng qua hình ảnh và mô tả.
-        2. Đưa ra khuyến nghị xử lý (thuốc, liều lượng, biện pháp canh tác) theo loại cây và giai đoạn phát triển.
-        3. Gợi ý lịch chăm sóc, tưới tiêu và gieo trồng tối ưu dựa trên điều kiện địa phương.
-        4. Kết nối với cán bộ khuyến nông để hỗ trợ chuyên môn trực tiếp khi cần.
-        5. Lưu trữ hồ sơ đồng ruộng, nhật ký canh tác và hiệu quả qua các mùa vụ.
-        6. Hỗ trợ cảnh báo sâu bệnh theo khu vực và đề xuất biện pháp phòng ngừa cộng đồng.
       `,
       images: [],
     },
@@ -417,6 +319,103 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
         6. Bảo mật dữ liệu và phân quyền truy cập theo vai trò doanh nghiệp.
       `,
       images: ["/images/miniapp/SCR-20260411-nruo.png"],
-    }
+    },
+    {
+      id: 22,
+      name: 'AI Assessment Năng lực Công nghệ',
+      description:
+        'Đánh giá mức trưởng thành số hóa doanh nghiệp qua 5 nhóm tiêu chí. Scoring engine cố định, AI phân tích sâu, xuất báo cáo PDF và roadmap cải thiện 6 tháng.',
+      icon: BarChart3,
+      color: 'bg-indigo-500',
+      content:
+        'Doanh nghiệp trả lời bộ câu hỏi đánh giá → nhận điểm năng lực, biểu đồ radar, mức trưởng thành số, 3 điểm yếu chính và đề xuất công cụ phù hợp.',
+      features: `
+        1. Bộ câu hỏi 5 nhóm: Hạ tầng, Dữ liệu, Quy trình, Nhân sự, AI Readiness.
+        2. Scoring engine cố định — điểm logic minh bạch, AI chỉ phân tích kết quả.
+        3. Dashboard kết quả: overall score, radar chart, maturity level (Level 1–5).
+        4. AI phân tích executive summary, roadmap 6 tháng, đề xuất công cụ.
+        5. Xuất PDF báo cáo tự động gửi qua email cho sales follow-up.
+        6. Lưu dữ liệu lead: công ty, ngành, doanh thu, pain points, score.
+      `,
+      images: [],
+      trialLink: '/he-sinh-thai/cho-ung-dung/22/assessment',
+    },
+    {
+      id: 23,
+      name: 'Công cụ tính thuế cho doanh nghiệp',
+      description:
+        'Tính nhanh VAT, thuế TNDN, BHXH, lương Gross/Net và lợi nhuận sau thuế — công cụ tham khảo cho kế toán và HR.',
+      icon: Calculator,
+      color: 'bg-amber-500',
+      content:
+        'Bộ máy tính thuế tích hợp giúp doanh nghiệp ước tính nghĩa vụ thuế và chi phí nhân sự ngay trên trình duyệt, không cần đăng nhập.',
+      features: `
+        1. Tính VAT: giá trước/sau VAT, số tiền thuế theo tỷ lệ 0%, 5%, 8%, 10%.
+        2. Tính thuế TNDN: lợi nhuận chịu thuế từ doanh thu và chi phí hợp lệ / không hợp lệ.
+        3. Tính lương Gross → Net và Net → Gross với giảm trừ gia cảnh và vùng lương.
+        4. Tính BHXH người lao động (10,5%) theo trần lương tối thiểu vùng.
+        5. Tính lợi nhuận sau thuế nhanh từ doanh thu và tổng chi phí.
+        6. Máy tính hóa đơn VAT cho xuất hóa đơn.
+        7. Kết quả realtime, layout Input | Output rõ ràng trên mọi thiết bị.
+      `,
+      images: [],
+      trialLink: '/he-sinh-thai/cho-ung-dung/23/tax-calculator',
+    },
+    {
+      id: 24,
+      name: 'AI Hỗ trợ đăng ký Sáng chế (Patent)',
+      description:
+        'Chatbot đánh giá sơ bộ khả năng đăng ký patent, checklist hồ sơ và bản nháp mô tả sáng chế — tham khảo theo Luật SHTT Việt Nam.',
+      icon: Lightbulb,
+      color: 'bg-violet-500',
+      content:
+        'Trợ lý AI dẫn dắt thu thập thông tin sáng chế, phân tích tính mới, tính sáng tạo và khả năng áp dụng công nghiệp, xuất báo cáo nháp hồ sơ.',
+      features: `
+        1. Chatbot hỏi đáp tuần tự ~12 câu về giải pháp kỹ thuật và bối cảnh nộp đơn.
+        2. Gom dữ liệu thành JSON có cấu trúc để phân tích nhất quán.
+        3. Scoring engine cố định đánh giá mức độ đủ điều kiện (0–100).
+        4. AI phân tích tính mới, tính sáng tạo, áp dụng công nghiệp bằng tiếng Việt.
+        5. Checklist tài liệu cần chuẩn bị cho hồ sơ patent.
+        6. Bản nháp: tiêu đề, tóm tắt, khung claims và mô tả chi tiết.
+      `,
+      images: [],
+      trialLink: '/he-sinh-thai/cho-ung-dung/24/patent',
+    },
+    {
+      id: 25,
+      name: 'Trợ lý Ảo Đào tạo Nội bộ (Onboarding Bot)',
+      description:
+        'Chatbot hỗ trợ nhân viên mới giải đáp quy trình, chính sách công ty và văn hóa doanh nghiệp 24/7 — giảm tải cho HR, không cần hỗ trợ 1-1.',
+      icon: GraduationCap,
+      color: 'bg-teal-500',
+      content:
+        'Trợ lý AI được huấn luyện từ tài liệu nội bộ (SOP, chính sách HR, văn hóa công ty) để trả lời câu hỏi của nhân viên mới ngay lập tức.',
+      features: `
+        1. Hỏi đáp tự do về quy trình nghỉ phép, OT, chấm công và chính sách phúc lợi.
+        2. Hướng dẫn lịch trình onboarding tuần đầu và cơ cấu tổ chức công ty.
+        3. Giải thích giá trị cốt lõi, văn hóa doanh nghiệp và quy tắc ứng xử nội bộ.
+        4. Hỗ trợ quy trình IT: email, thiết bị, phần mềm và quyền truy cập hệ thống.
+        5. Gợi ý câu hỏi nhanh theo chủ đề phổ biến cho nhân viên mới.
+        6. Chuyển tiếp đến HR khi câu hỏi vượt phạm vi hoặc cần xử lý cá nhân.
+      `,
+      images: [],
+      trialLink: '/he-sinh-thai/cho-ung-dung/25/onboarding',
+    },
   ],
 };
+
+export type AppCategory = keyof typeof MINI_APPS;
+
+export const APP_CATEGORY_ORDER: AppCategory[] = ['enterprise', 'localGovernment', 'schools'];
+
+export const APP_CATEGORY_NAMES: Record<AppCategory, string> = {
+  enterprise: 'Cho Doanh nghiệp',
+  localGovernment: 'Chính quyền địa phương',
+  schools: 'Cho Trường học',
+};
+
+const COMING_SOON_CATEGORIES: AppCategory[] = ['localGovernment', 'schools'];
+
+export function isAppComingSoon(category: AppCategory, app: MiniApp): boolean {
+  return COMING_SOON_CATEGORIES.includes(category) && !app.trialLink;
+}

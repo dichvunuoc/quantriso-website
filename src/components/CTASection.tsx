@@ -1,5 +1,5 @@
 "use client";
-import { motion, easeInOut } from 'framer-motion';
+import { motion, easeInOut } from 'motion/react';
 import Link from 'next/link';
 
 const fadeInUp = {

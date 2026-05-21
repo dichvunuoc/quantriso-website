@@ -1,2 +1,11 @@
 import PlaceholderPage from '@/components/PlaceholderPage';
-export default PlaceholderPage;
+
+export default function Page() {
+  return (
+    <PlaceholderPage
+      title="Hệ sinh thái"
+      backHref="/"
+      backLabel="Về trang chủ"
+    />
+  );
+}

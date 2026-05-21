@@ -2,42 +2,46 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { MINI_APPS, MiniApp } from '@/data/appsData';
-import Link from 'next/link';
+import { AppCategory, APP_CATEGORY_NAMES, APP_CATEGORY_ORDER, MINI_APPS, MiniApp } from '@/data/appsData';
+import { AppCard } from '@/components/he-sinh-thai/cho-ung-dung/AppCard';
 
-// Dynamically generate categories from apps object
 const categories = [
   { id: 'all', name: 'Tất cả', count: Object.values(MINI_APPS).flat().length },
-  ...Object.entries(MINI_APPS).map(([key, value]) => ({
+  ...APP_CATEGORY_ORDER.map((key) => ({
     id: key,
-    name:
-      key === 'localGovernment' ? 'Chính quyền địa phương' :
-      key === 'aiForLocalGovernment' ? 'AI Cho chính quyền địa phương' :
-      key === 'schools' ? 'Cho Trường học' :
-      key === 'enterprise' ? 'Cho Doanh nghiệp' :
-      key,
-    count: (value as MiniApp[]).length
-  }))
+    name: APP_CATEGORY_NAMES[key],
+    count: MINI_APPS[key].length,
+  })),
 ];
 
-// Featured MINI_APPS: take the first app from each category (except 'all')
-const featuredApps: MiniApp[] = Object.entries(MINI_APPS)
-  .map(([, value]) => (value as MiniApp[])[0])
-  .filter(Boolean);
+// Featured MINI_APPS: take the first app from each category
+const featuredApps: (MiniApp & { category: AppCategory })[] = APP_CATEGORY_ORDER.map((category) => ({
+  ...MINI_APPS[category][0],
+  category,
+}));
 
 const AppGalleryPage = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const getAllApps = () => {
-    return Object.values(MINI_APPS).flat();
+  const getAllApps = (): (MiniApp & { category: AppCategory })[] => {
+    return APP_CATEGORY_ORDER.flatMap((category) =>
+      MINI_APPS[category].map((app) => ({ ...app, category }))
+    );
   };
 
-  const getFilteredApps = () => {
-    const allApps = activeCategory === 'all' ? getAllApps() : MINI_APPS[activeCategory] || [];
-    return allApps.filter((app: MiniApp) => 
-      app.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      app.description.toLowerCase().includes(searchTerm.toLowerCase())
+  const getFilteredApps = (): (MiniApp & { category: AppCategory })[] => {
+    const allApps =
+      activeCategory === 'all'
+        ? getAllApps()
+        : (MINI_APPS[activeCategory as AppCategory] || []).map((app) => ({
+            ...app,
+            category: activeCategory as AppCategory,
+          }));
+    return allApps.filter(
+      (app) =>
+        app.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        app.description.toLowerCase().includes(searchTerm.toLowerCase())
     );
   };
 
@@ -74,33 +78,11 @@ const AppGalleryPage = () => {
             <h3 className="text-2xl font-semibold text-white mb-6">Ứng dụng nổi bật</h3>
             <Carousel className="w-full">
               <CarouselContent className="-ml-2 md:-ml-4">
-                {featuredApps.map((app, index) => {
-                  const LucideIcon = app.icon;
-                  return (
+                {featuredApps.map((app, index) => (
                     <CarouselItem key={app.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4 py-2">
-                      <Link href={`/he-sinh-thai/cho-ung-dung/${app.id}`} key={app.id}>
-                        <div
-                          className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
-                          style={{ animationDelay: `${index * 0.1}s` }}
-                        >
-                          <div className="flex items-center justify-between gap-4">
-                            <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
-                              <LucideIcon size={32} />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate w-full text-left">
-                                {app.name}
-                              </h3>
-                              <p className="text-gray-600 text-sm leading-relaxed truncate text-left">
-                                {app.description}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </Link>
+                      <AppCard app={app} category={app.category} index={index} className="shadow-lg hover:shadow-xl" />
                     </CarouselItem>
-                  );
-                })}
+                  ))}
               </CarouselContent>
               <CarouselPrevious className="hidden md:flex text-white" />
               <CarouselNext className="hidden md:flex text-white" />
@@ -151,33 +133,9 @@ const AppGalleryPage = () => {
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {getFilteredApps().map((app: MiniApp, index: number) => {
-                const LucideIcon = app.icon;
-                return (
-                  <Link href={`/he-sinh-thai/cho-ung-dung/${app.id}`} key={app.id}>
-                    <div 
-                      key={app.id}
-                      className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
-                      style={{ animationDelay: `${index * 0.1}s` }}
-                    >
-                      {/* App Icon & Info Row */}
-                      <div className="flex items-center justify-between gap-4">
-                        <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
-                          <LucideIcon size={32} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate">
-                            {app.name}
-                          </h3>
-                          <p className="text-gray-600 text-sm leading-relaxed truncate">
-                            {app.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+              {getFilteredApps().map((app, index) => (
+                <AppCard key={app.id} app={app} category={app.category} index={index} />
+              ))}
             </div>
 
             {getFilteredApps().length === 0 && (

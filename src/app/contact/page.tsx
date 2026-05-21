@@ -149,7 +149,7 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        placeholder="your@company.com"
+                        placeholder="email@congty.vn"
                         className="h-12 border-gray-200 focus:border-blue-400 focus:ring-blue-100"
                       />
                     </div>

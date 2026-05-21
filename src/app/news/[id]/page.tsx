@@ -1,5 +1,4 @@
 "use client";
-import Header from "@/components/Header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { newsArticles } from "@/data/newsData";
@@ -24,8 +23,7 @@ const NewsDetail = ({ params }: { params: Promise<{ id: string }> }) => {
   const relatedArticles = newsArticles.filter((a) => a.id !== id).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-gray-50 mt-[80px]">
-      <Header />
+    <div className="min-h-screen bg-gray-50 pt-header">
       {/* Back Navigation */}
       <div className="bg-white border-b border-t border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

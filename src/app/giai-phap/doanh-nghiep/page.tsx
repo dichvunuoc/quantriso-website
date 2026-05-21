@@ -14,8 +14,12 @@ import {
   Database,
   Layers,
   Settings,
-  FileText
+  FileText,
+  ClipboardCheck,
+  Calculator,
+  GraduationCap
 } from 'lucide-react';
+import Link from 'next/link';
 import HeroSection from '@/components/giai-phap/HeroSection';
 import TimelineStep from '@/components/giai-phap/TimelineStep';
 import BenefitBox from '@/components/giai-phap/BenefitBox';
@@ -23,13 +27,6 @@ import CTASection from '@/components/giai-phap/CTASection';
 import FeatureCard from '@/components/giai-phap/FeatureCard';
 
 const Business = () => {
-  const menuItems = [
-    { name: 'Tư vấn số hóa', href: '/business' },
-    { name: 'Khóa học', href: '/business#training' },
-    { name: 'Kho ứng dụng', href: '/business#apps' },
-    { name: 'Bộ công cụ AI', href: '/business#ai-tools' }
-  ];
-
   const handleCTAClick = () => {
     console.log('CTA clicked');
   };
@@ -358,6 +355,68 @@ const Business = () => {
                 className="bg-gradient-to-br from-white to-blue-50"
               />
             ))}
+          </div>
+
+          <div className="mt-12 max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-8 text-white text-center shadow-xl">
+              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <ClipboardCheck size={32} />
+              </div>
+              <h3 className="text-2xl font-bold mb-3">
+                AI Assessment Năng lực Công nghệ
+              </h3>
+              <p className="text-blue-100 mb-6 leading-relaxed">
+                Đánh giá miễn phí mức trưởng thành số hóa doanh nghiệp. Nhận điểm số,
+                biểu đồ radar, roadmap 6 tháng và báo cáo PDF chi tiết.
+              </p>
+              <Link
+                href="/he-sinh-thai/cho-ung-dung/22/assessment"
+                className="inline-flex items-center gap-2 bg-white text-indigo-700 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 transition-colors"
+              >
+                <BarChart3 size={20} />
+                Bắt đầu đánh giá miễn phí
+              </Link>
+            </div>
+
+            <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-8 text-white text-center shadow-xl">
+              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Calculator size={32} />
+              </div>
+              <h3 className="text-2xl font-bold mb-3">
+                Công cụ tính thuế
+              </h3>
+              <p className="text-amber-100 mb-6 leading-relaxed">
+                Tính nhanh VAT, TNDN, BHXH, lương Gross/Net và lợi nhuận sau thuế —
+                công cụ tham khảo cho kế toán và HR.
+              </p>
+              <Link
+                href="/he-sinh-thai/cho-ung-dung/23/tax-calculator"
+                className="inline-flex items-center gap-2 bg-white text-amber-700 font-semibold px-8 py-3 rounded-xl hover:bg-amber-50 transition-colors"
+              >
+                <Calculator size={20} />
+                Mở máy tính thuế
+              </Link>
+            </div>
+
+            <div className="bg-gradient-to-br from-teal-600 to-emerald-700 rounded-2xl p-8 text-white text-center shadow-xl">
+              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <GraduationCap size={32} />
+              </div>
+              <h3 className="text-2xl font-bold mb-3">
+                Trợ lý Onboarding Nội bộ
+              </h3>
+              <p className="text-teal-100 mb-6 leading-relaxed">
+                Chatbot hỗ trợ nhân viên mới giải đáp quy trình, chính sách và văn hóa
+                công ty — giảm tải cho HR, không cần hỗ trợ 1-1.
+              </p>
+              <Link
+                href="/he-sinh-thai/cho-ung-dung/25/onboarding"
+                className="inline-flex items-center gap-2 bg-white text-teal-700 font-semibold px-8 py-3 rounded-xl hover:bg-teal-50 transition-colors"
+              >
+                <GraduationCap size={20} />
+                Dùng thử chatbot
+              </Link>
+            </div>
           </div>
         </div>
       </section>

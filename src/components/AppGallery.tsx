@@ -1,33 +1,28 @@
 "use client";
 import { useState } from 'react';
-import { MINI_APPS, MiniApp } from "@/data/appsData";
+import { APP_CATEGORY_NAMES, APP_CATEGORY_ORDER, AppCategory, MINI_APPS, MiniApp } from "@/data/appsData";
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AppCard } from '@/components/he-sinh-thai/cho-ung-dung/AppCard';
 
 
 // Flatten MINI_APPS to a single array with category info
 
-const apps: (MiniApp & { category: string; color: string })[] = Object.entries(MINI_APPS).flatMap(([category, apps]) =>
-  apps.map(app => ({
+const apps: (MiniApp & { category: AppCategory })[] = APP_CATEGORY_ORDER.flatMap((category) =>
+  MINI_APPS[category].map((app) => ({
     ...app,
     category,
   }))
 );
 
-const categoryNames: Record<string, string> = {
-  localGovernment: 'Chính quyền địa phương',
-  aiForLocalGovernment: 'AI Cho chính quyền địa phương',
-  schools: 'Cho Trường học',
-  enterprise: 'Cho Doanh nghiệp',
-};
-
 const categories = [
   { id: 'all', name: 'Tất cả', count: apps.length },
-  ...Object.keys(MINI_APPS).map(key => ({
+  ...APP_CATEGORY_ORDER.map((key) => ({
     id: key,
-    name: categoryNames[key] || key,
-    count: apps.filter(a => a.category === key).length
-  }))
+    name: APP_CATEGORY_NAMES[key],
+    count: apps.filter((a) => a.category === key).length,
+  })),
 ];
 
 const AppGallery = () => {
@@ -75,43 +70,19 @@ const AppGallery = () => {
 
         {/* Apps Grid - Monday.com inspired */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredApps.map((app, index) => {
-            const LucideIcon = app.icon;
-            return (
-              <div 
-                key={app.id}
-                className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-gray-100 hover:border-blue-200 transition-all duration-300 transform hover:-translate-y-1"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* App Icon & Info Row */}
-                <Link href={`/he-sinh-thai/cho-ung-dung/${app.id}`} key={app.id}>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className={`w-14 h-14 bg-gradient-to-br ${app.color} rounded-xl flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200`}>
-                      <LucideIcon size={32} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate">
-                        {app.name}
-                      </h3>
-                      <p className="text-gray-600 text-sm leading-relaxed truncate">
-                        {app.description}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            );
-          })}
+          {filteredApps.map((app, index) => (
+            <AppCard key={app.id} app={app} category={app.category} index={index} />
+          ))}
         </div>
 
         {/* Bottom CTA */}
         <div className="text-center mt-16">
           <p className="text-gray-600 mb-6">Không tìm thấy ứng dụng phù hợp? Chúng tôi có thể phát triển riêng cho bạn.</p>
-          <Link href={"/contact"}>
-            <button className="bg-blue-600 text-white px-8 py-3 rounded-2xl font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
+          <Link href="/contact">
+            <Button variant="brand" size="lg" className="rounded-2xl">
               Yêu cầu phát triển ứng dụng
-              <ArrowRight size={20} className="ml-2 inline-block" />
-            </button>
+              <ArrowRight size={20} />
+            </Button>
           </Link>
         </div>
       </div>

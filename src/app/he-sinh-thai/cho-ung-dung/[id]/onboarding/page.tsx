@@ -1,0 +1,29 @@
+'use client';
+
+import { use } from 'react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import OnboardingChat from '@/components/onboarding/OnboardingChat';
+
+export default function OnboardingPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = use(params);
+
+  if (id !== '25') {
+    return (
+      <div className="min-h-screen bg-gray-50 pt-header py-12 px-4 text-center">
+        <h2 className="text-2xl font-bold text-gray-800">
+          Trợ lý Onboarding không khả dụng cho ứng dụng này.
+        </h2>
+        <Button variant="brand" className="mt-4" asChild>
+          <Link href={`/he-sinh-thai/cho-ung-dung/${id}`}>Quay lại</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  return <OnboardingChat />;
+}
