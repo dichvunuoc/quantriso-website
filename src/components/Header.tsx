@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { Menu, X, Search, Sun, Moon } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import Link from 'next/link';
 import {
   NavigationMenu,
@@ -45,17 +45,17 @@ const headerNav: NavItem[] = [
   { label: 'Liên hệ', href: 'contact' },
 ];
 
-const headerRouteConfig: Record<string, { transparent?: boolean; transparentColor?: string, logoColor?: string}> = {
-  '/': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/he-sinh-thai/cho-ung-dung': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/he-sinh-thai/qts-iot': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/he-sinh-thai/dao-tao': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/he-sinh-thai/tu-van': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/news': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/ve-chung-toi': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/giai-phap/doanh-nghiep': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/giai-phap/truong-hoc': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
-  '/giai-phap/chinh-quyen-dia-phuong': { transparent: true, transparentColor: 'text-slate-950', logoColor: '#1251f9' },
+const headerRouteConfig: Record<string, { transparent?: boolean; transparentColor?: string; logoColor?: string }> = {
+  '/': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/he-sinh-thai/cho-ung-dung': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/he-sinh-thai/qts-iot': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/he-sinh-thai/dao-tao': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/he-sinh-thai/tu-van': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/news': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/ve-chung-toi': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/giai-phap/doanh-nghiep': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/giai-phap/truong-hoc': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
+  '/giai-phap/chinh-quyen-dia-phuong': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
 };
 
 const getHeaderClass = (isTop: boolean, transparent?: boolean) => {
@@ -69,7 +69,6 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [isTop, setIsTop] = useState(true);
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const pathname = usePathname();
 
   useEffect(() => {
@@ -80,42 +79,16 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Sync React state with document class on mount
-    const isDark = document.documentElement.classList.contains('dark');
-    setTheme(isDark ? 'dark' : 'light');
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  };
-
-  const config = headerRouteConfig[pathname] || { transparent: true, transparentColor: 'text-slate-950' };
+  const config = headerRouteConfig[pathname] || { transparent: true, transparentColor: 'text-slate-100' };
   
   const getTextColor = (isTop: boolean, transparent?: boolean) => {
     if (transparent) {
-      return isTop ? `${config.transparentColor} dark:text-slate-100` : 'text-slate-950 dark:text-slate-100';
+      return isTop ? (config.transparentColor ?? 'text-slate-100') : 'text-slate-100';
     }
-    return 'text-slate-950 dark:text-slate-100';
-  }
+    return 'text-slate-100';
+  };
 
-  const getLogoColor = (isTop: boolean, transparent?: boolean) => {
-    if (theme === 'dark') {
-      return '#60a5fa'; // Light blue for brand color in dark mode
-    }
-    if (!transparent) {
-      return config.logoColor ?? "#1251f9";
-    }
-    return isTop ? config.logoColor : "#1251f9";
-  }
+  const getLogoColor = () => '#60a5fa';
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${getHeaderClass(isTop, config.transparent)}`}>
@@ -123,7 +96,7 @@ const Header = () => {
         <div className="flex items-center justify-between">
           <Link href={"/"}>
             <div className="flex items-center space-x-3">
-              <Logo width={28} color1={getLogoColor(isTop, config.transparent)} />
+              <Logo width={28} color1={getLogoColor()} />
               <p className={`text-2xl font-bold ${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>Quản trị số</p>
             </div>
           </Link>
@@ -177,21 +150,8 @@ const Header = () => {
               <Search size={20} />
             </button>
 
-            {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              className={`p-2 rounded-xl border border-slate-200/50 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/50 ${getTextColor(isTop, config.transparent)} hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 cursor-pointer hover:scale-105 active:scale-95`}
-              aria-label="Chuyển đổi giao diện"
-            >
-              {theme === 'dark' ? <Sun size={19} className="text-amber-400" /> : <Moon size={19} className="text-slate-700 dark:text-slate-300" />}
-            </button>
-            
             <Link href="/contact" className="hidden sm:inline-block">
-              <button className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 transform active:scale-95 cursor-pointer ${
-                isTop && config.transparent
-                  ? 'bg-white text-blue-600 hover:bg-blue-50 shadow-md hover:shadow-lg dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700'
-                  : 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm hover:shadow-md hover:-translate-y-0.5'
-              }`}>
+              <button className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 transform active:scale-95 cursor-pointer bg-blue-600 text-white hover:bg-blue-700 shadow-sm hover:shadow-md hover:-translate-y-0.5">
                 Yêu cầu demo
               </button>
             </Link>
