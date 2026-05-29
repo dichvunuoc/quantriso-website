@@ -12,7 +12,7 @@ import CTASection from '@/components/CTASection';
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-[#0A0F1E]">
+    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950">
       <Hero />
       <PartnersBar />
       <AppGallery />

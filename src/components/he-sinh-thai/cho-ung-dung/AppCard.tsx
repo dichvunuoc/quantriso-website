@@ -25,35 +25,35 @@ const ACCENT_FROM_COLOR: Record<string, string> = {
 
 const iconStyles: Record<string, { wrap: string; icon: string }> = {
   blue: {
-    wrap: "bg-blue-500/10 border-blue-400/25 text-blue-500 dark:bg-blue-500/15 dark:border-blue-400/30 dark:text-blue-400",
+    wrap: "bg-blue-50 border-blue-200 text-blue-600 dark:bg-slate-900 dark:border-blue-800/50 dark:text-blue-400",
     icon: "group-hover:bg-blue-500 group-hover:border-blue-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.45)]",
   },
   emerald: {
-    wrap: "bg-emerald-500/10 border-emerald-400/25 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-400",
+    wrap: "bg-emerald-50 border-emerald-200 text-emerald-600 dark:bg-slate-900 dark:border-emerald-800/50 dark:text-emerald-400",
     icon: "group-hover:bg-emerald-500 group-hover:border-emerald-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(16,185,129,0.45)]",
   },
   purple: {
-    wrap: "bg-purple-500/10 border-purple-400/25 text-purple-600 dark:bg-purple-500/15 dark:border-purple-400/30 dark:text-purple-400",
+    wrap: "bg-purple-50 border-purple-200 text-purple-600 dark:bg-slate-900 dark:border-purple-800/50 dark:text-purple-400",
     icon: "group-hover:bg-purple-500 group-hover:border-purple-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(168,85,247,0.45)]",
   },
   rose: {
-    wrap: "bg-rose-500/10 border-rose-400/25 text-rose-600 dark:bg-rose-500/15 dark:border-rose-400/30 dark:text-rose-400",
+    wrap: "bg-rose-50 border-rose-200 text-rose-600 dark:bg-slate-900 dark:border-rose-800/50 dark:text-rose-400",
     icon: "group-hover:bg-rose-500 group-hover:border-rose-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(244,63,94,0.45)]",
   },
   amber: {
-    wrap: "bg-amber-500/10 border-amber-400/25 text-amber-600 dark:bg-amber-500/15 dark:border-amber-400/30 dark:text-amber-400",
+    wrap: "bg-amber-50 border-amber-200 text-amber-600 dark:bg-slate-900 dark:border-amber-800/50 dark:text-amber-400",
     icon: "group-hover:bg-amber-500 group-hover:border-amber-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(245,158,11,0.45)]",
   },
   indigo: {
-    wrap: "bg-indigo-500/10 border-indigo-400/25 text-indigo-600 dark:bg-indigo-500/15 dark:border-indigo-400/30 dark:text-indigo-400",
+    wrap: "bg-indigo-50 border-indigo-200 text-indigo-600 dark:bg-slate-900 dark:border-indigo-800/50 dark:text-indigo-400",
     icon: "group-hover:bg-indigo-500 group-hover:border-indigo-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(99,102,241,0.45)]",
   },
   violet: {
-    wrap: "bg-violet-500/10 border-violet-400/25 text-violet-600 dark:bg-violet-500/15 dark:border-violet-400/30 dark:text-violet-400",
+    wrap: "bg-violet-50 border-violet-200 text-violet-600 dark:bg-slate-900 dark:border-violet-800/50 dark:text-violet-400",
     icon: "group-hover:bg-violet-500 group-hover:border-violet-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(139,92,246,0.45)]",
   },
   teal: {
-    wrap: "bg-teal-500/10 border-teal-400/25 text-teal-600 dark:bg-teal-500/15 dark:border-teal-400/30 dark:text-teal-400",
+    wrap: "bg-teal-50 border-teal-200 text-teal-600 dark:bg-slate-900 dark:border-teal-800/50 dark:text-teal-400",
     icon: "group-hover:bg-teal-500 group-hover:border-teal-400 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(20,184,166,0.45)]",
   },
 };
@@ -76,17 +76,16 @@ export function AppCard({ app, category, index = 0, className }: AppCardProps) {
       )}
       style={{ animationDelay: `${index * 0.08}s` }}
     >
-      {/* Tech surface layers */}
-      <div className="app-menu-card__grid pointer-events-none" aria-hidden />
+      {/* Accent glow */}
       <div className="app-menu-card__glow pointer-events-none" aria-hidden />
 
       <div className="relative z-10 space-y-5">
         <div className="flex items-center justify-between">
           <div
             className={cn(
-              "flex h-12 w-12 items-center justify-center rounded-xl border backdrop-blur-sm transition-all duration-300",
+              "relative z-20 flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-300",
               comingSoon
-                ? "border-slate-300/50 bg-slate-100/80 text-slate-500 dark:border-slate-600/40 dark:bg-slate-800/50 dark:text-slate-400"
+                ? "border-slate-300 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
                 : cn(iconStyle.wrap, "group-hover:scale-105", iconStyle.icon)
             )}
           >

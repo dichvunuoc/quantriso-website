@@ -44,9 +44,7 @@ const statsData = [
 
 const TestimonialSection = () => {
   return (
-    <section className="py-24 bg-[#0A0F1E] relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-enterprise opacity-40 pointer-events-none" />
-
+    <section className="py-24 bg-slate-50/40 dark:bg-slate-900/20 border-y border-slate-100 dark:border-slate-800/60 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-14 space-y-4"
@@ -56,18 +54,17 @@ const TestimonialSection = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="section-label mx-auto w-fit">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
             Chứng thực thực tế
           </div>
-          <h2 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
             Được kiểm chứng bởi các nhà điều hành
           </h2>
-          <p className="text-base text-[#8BA3C7] max-w-2xl mx-auto font-medium">
+          <p className="text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium">
             Hàng nghìn doanh nghiệp thuộc mọi quy mô tại Việt Nam đã chuyển đổi số thành công cùng Quản trị số.
           </p>
         </motion.div>
 
-        {/* Testimonials Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-16">
           {testimonials.map((t, index) => (
             <motion.div
@@ -80,9 +77,8 @@ const TestimonialSection = () => {
               whileHover={{ y: -4 }}
             >
               <div>
-                {/* Tag + Stars */}
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-[10px] font-bold text-[#4A6080] bg-[#0A0F1E] border border-[#1E2D4A] px-2.5 py-1 rounded-full tracking-wider uppercase">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60 px-2.5 py-1 rounded-full tracking-wider uppercase">
                     {t.tag}
                   </span>
                   <div className="flex gap-0.5">
@@ -92,29 +88,26 @@ const TestimonialSection = () => {
                   </div>
                 </div>
 
-                {/* Quote */}
-                <blockquote className="text-[#8BA3C7] leading-relaxed text-sm font-medium italic mb-6">
+                <blockquote className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm font-medium italic mb-6">
                   "{t.content}"
                 </blockquote>
               </div>
 
-              {/* Author */}
-              <div className="flex items-center gap-3 pt-5 border-t border-[#1E2D4A]">
+              <div className="flex items-center gap-3 pt-5 border-t border-slate-100 dark:border-slate-800/60">
                 <img
                   src={t.avatar}
                   alt={t.name}
-                  className="w-10 h-10 rounded-full object-cover border border-[#2E4A7A]"
+                  className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-700"
                 />
                 <div>
-                  <div className="font-bold text-sm text-white">{t.name}</div>
-                  <div className="text-[11px] text-[#4A6080] mt-0.5">{t.position} · <span className="text-blue-400">{t.company}</span></div>
+                  <div className="font-bold text-sm text-slate-900 dark:text-slate-100">{t.name}</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">{t.position} · <span className="text-blue-600 dark:text-blue-400">{t.company}</span></div>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Stats Bar */}
         <motion.div
           className="grid grid-cols-2 lg:grid-cols-4 gap-4"
           initial={{ opacity: 0, y: 20 }}
@@ -127,8 +120,8 @@ const TestimonialSection = () => {
               key={i}
               className="enterprise-card py-6 px-4 text-center border-t-2 border-t-blue-500/40"
             >
-              <div className="text-2xl lg:text-3xl font-extrabold text-blue-400 mb-1">{stat.value}</div>
-              <div className="text-xs font-semibold text-[#4A6080]">{stat.label}</div>
+              <div className="text-2xl lg:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-1">{stat.value}</div>
+              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">{stat.label}</div>
             </div>
           ))}
         </motion.div>
