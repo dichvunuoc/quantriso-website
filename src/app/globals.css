@@ -41,10 +41,15 @@
   --sidebar-border: 220 13% 91%;
   --sidebar-ring: 217.2 91.2% 59.8%;
 
-  /* Brand */
-  --brand-blue: #1251f9;
-  --brand-blue-light: #448dff;
-  --brand-blue-dark: #0037bc;
+  /* Brand — Sapphire Enterprise Palette */
+  --brand-blue: #0F52BA;
+  --brand-blue-light: #3B82F6;
+  --brand-blue-dark: #0D47A1;
+  --brand-accent: #00B4D8;
+  --brand-surface: #0A0F1E;
+  --brand-card: #0D1526;
+  --brand-border: #1E2D4A;
+  --brand-border-hover: #2E4A7A;
 
   /* School vertical */
   --school-navy: #233a5e;
@@ -53,7 +58,7 @@
   --school-light: #fafafa;
 
   /* Layout */
-  --header-height: 85px;
+  --header-height: 72px;
 }
 
 .dark {
@@ -93,6 +98,12 @@
   --sidebar-accent-foreground: 240 4.8% 95.9%;
   --sidebar-border: 240 3.7% 15.9%;
   --sidebar-ring: 217.2 91.2% 59.8%;
+
+  /* Brand dark overrides */
+  --brand-blue: #3B82F6;
+  --brand-blue-light: #60A5FA;
+  --brand-blue-dark: #1D4ED8;
+  --brand-accent: #22D3EE;
 
   /* School vertical */
   --school-navy: #0f172a;
@@ -599,4 +610,199 @@ body {
   }
 }
 
+/* ========================================
+   ENTERPRISE UI ENHANCEMENTS
+   ======================================== */
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--scroll-progress, 0%);
+  height: 2px;
+  background: linear-gradient(90deg, #0F52BA, #3B82F6, #22D3EE);
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* Section Label — uppercase tracking tag */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(15, 82, 186, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #60A5FA;
+}
+
+/* Enterprise card — dark surface with top accent */
+.enterprise-card {
+  background: rgba(13, 21, 38, 0.85);
+  border: 1px solid #1E2D4A;
+  border-radius: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.enterprise-card:hover {
+  border-color: #2E4A7A;
+  box-shadow: 0 20px 60px rgba(15, 82, 186, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Marquee animation for partners */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Comparison table stripes */
+.comparison-row-highlight {
+  background: rgba(15, 82, 186, 0.06);
+  border-radius: 0.5rem;
+}
+
+/* Text gradient — sapphire enterprise */
+.text-gradient-sapphire {
+  background-image: linear-gradient(135deg, #60A5FA 0%, #3B82F6 40%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Refined grid pattern — tighter and more subtle */
+.bg-grid-enterprise {
+  background-size: 3rem 3rem;
+  background-image:
+    linear-gradient(to right, rgba(30, 45, 74, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 45, 74, 0.5) 1px, transparent 1px);
+}
+
+/* Top accent border on cards */
+.card-accent-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(90deg, transparent, #3B82F6 40%, #22D3EE 60%, transparent);
+}
+
+/* Header underline nav link animation */
+.nav-link-animated {
+  position: relative;
+}
+.nav-link-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #3B82F6, #22D3EE);
+  border-radius: 1px;
+  transition: width 0.25s ease;
+}
+.nav-link-animated:hover::after,
+.nav-link-animated.active::after {
+  width: 100%;
+}
+
+/* Button gradient — enterprise primary */
+.btn-enterprise {
+  background: linear-gradient(135deg, #0F52BA 0%, #3B82F6 100%);
+  box-shadow: 0 4px 20px rgba(15, 82, 186, 0.35);
+  transition: all 0.25s ease;
+}
+.btn-enterprise:hover {
+  background: linear-gradient(135deg, #1D4ED8 0%, #60A5FA 100%);
+  box-shadow: 0 8px 28px rgba(15, 82, 186, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Stat card — numbers panel */
+.stat-card {
+  background: rgba(13, 21, 38, 0.9);
+  border: 1px solid #1E2D4A;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+/* Tech badge pill */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(13, 21, 38, 0.8);
+  border: 1px solid #1E2D4A;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8BA3C7;
+  transition: border-color 0.2s, color 0.2s;
+}
+.tech-badge:hover {
+  border-color: #3B82F6;
+  color: #60A5FA;
+}
+
+/* Updated glow orb colors to match new sapphire palette */
+.glow-orb-sapphire {
+  filter: blur(100px);
+  opacity: 0.2;
+  background: radial-gradient(circle, rgba(15, 82, 186, 0.6) 0%, rgba(59, 130, 246, 0.25) 60%, transparent 100%);
+}
+
+.glow-orb-cyan-v2 {
+  filter: blur(100px);
+  opacity: 0.18;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.5) 0%, rgba(15, 82, 186, 0.2) 60%, transparent 100%);
+}
+
+/* Improved header dropdown */
+.nav-dropdown {
+  background: rgba(10, 15, 30, 0.97);
+  border: 1px solid #1E2D4A;
+  border-radius: 1rem;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.nav-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.625rem;
+  transition: background 0.2s;
+  color: #8BA3C7;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.nav-dropdown-item:hover {
+  background: rgba(30, 45, 74, 0.6);
+  color: #F0F6FF;
+}
 

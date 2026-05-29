@@ -1,227 +1,249 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { Menu, X, Search } from 'lucide-react';
+import { Menu, X, Search, ChevronDown, Store, MessageSquare, GraduationCap, Bot, Cpu, Building2, School, Briefcase } from 'lucide-react';
 import Link from 'next/link';
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from '@/components/ui/navigation-menu';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 
 interface NavItem {
   label: string;
   href: string;
-  submenu?: NavItem[];
+  submenu?: (NavItem & { description?: string; icon?: React.ElementType })[];
+  description?: string;
+  icon?: React.ElementType;
 }
 
 const headerNav: NavItem[] = [
-  { label: 'Home', href: '' },
+  { label: 'Trang chủ', href: '' },
   { label: 'Về chúng tôi', href: 've-chung-toi' },
   {
     label: 'Hệ sinh thái',
     href: 'he-sinh-thai',
     submenu: [
-      { label: 'Chợ Ứng dụng', href: 'cho-ung-dung' },
-      { label: 'Tư vấn', href: 'tu-van' },
-      { label: 'Đào tạo', href: 'dao-tao' },
-      { label: 'AI Agent', href: 'ai-agent' },
-      { label: 'QTS iOT', href: 'qts-iot' },
+      { label: 'Chợ Ứng dụng', href: 'cho-ung-dung', description: '30+ mini-app nghiệp vụ', icon: Store },
+      { label: 'Tư vấn', href: 'tu-van', description: 'Chuyên gia đồng hành', icon: MessageSquare },
+      { label: 'Đào tạo', href: 'dao-tao', description: 'Lộ trình học tập số', icon: GraduationCap },
+      { label: 'AI Agent', href: 'ai-agent', description: 'Trợ lý ảo thông minh', icon: Bot },
+      { label: 'QTS iOT', href: 'qts-iot', description: 'Kết nối thiết bị thực', icon: Cpu },
     ],
   },
   {
     label: 'Giải pháp',
     href: 'giai-phap',
     submenu: [
-      { label: 'Chính quyền địa phương', href: 'chinh-quyen-dia-phuong' },
-      { label: 'Trường học', href: 'truong-hoc' },
-      { label: 'Doanh nghiệp', href: 'doanh-nghiep' },
+      { label: 'Chính quyền địa phương', href: 'chinh-quyen-dia-phuong', description: 'Quản trị hành chính số', icon: Building2 },
+      { label: 'Trường học', href: 'truong-hoc', description: 'Giáo dục thông minh', icon: School },
+      { label: 'Doanh nghiệp', href: 'doanh-nghiep', description: 'Tự động hóa vận hành', icon: Briefcase },
     ],
   },
   { label: 'Tin tức', href: 'news' },
   { label: 'Liên hệ', href: 'contact' },
 ];
 
-const headerRouteConfig: Record<string, { transparent?: boolean; transparentColor?: string; logoColor?: string }> = {
-  '/': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/he-sinh-thai/cho-ung-dung': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/he-sinh-thai/qts-iot': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/he-sinh-thai/dao-tao': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/he-sinh-thai/tu-van': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/news': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/ve-chung-toi': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/giai-phap/doanh-nghiep': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/giai-phap/truong-hoc': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-  '/giai-phap/chinh-quyen-dia-phuong': { transparent: true, transparentColor: 'text-slate-100', logoColor: '#60a5fa' },
-};
-
-const getHeaderClass = (isTop: boolean, transparent?: boolean) => {
-  if (transparent === false) return 'bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-100/50 dark:border-slate-800/40 shadow-[0_2px_20px_rgba(15,23,42,0.02)]';
-  return isTop
-    ? 'bg-transparent backdrop-blur-none border-b border-transparent'
-    : 'bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-100/50 dark:border-slate-800/40 shadow-[0_4px_30px_rgba(15,23,42,0.03)]';
-}
-
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [isTop, setIsTop] = useState(true);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsTop(window.scrollY < 10);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsTop(window.scrollY < 12);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const config = headerRouteConfig[pathname] || { transparent: true, transparentColor: 'text-slate-100' };
-  
-  const getTextColor = (isTop: boolean, transparent?: boolean) => {
-    if (transparent) {
-      return isTop ? (config.transparentColor ?? 'text-slate-100') : 'text-slate-100';
-    }
-    return 'text-slate-100';
-  };
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
 
-  const getLogoColor = () => '#60a5fa';
+  const headerBg = isTop
+    ? 'bg-transparent border-transparent'
+    : 'bg-[#0A0F1E]/92 backdrop-blur-xl border-[#1E2D4A] shadow-[0_4px_30px_rgba(0,0,0,0.4)]';
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${getHeaderClass(isTop, config.transparent)}`}>
-      <div className="container mx-auto px-4 py-3">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-350 border-b ${headerBg}`}>
+      <div className="container mx-auto px-4 py-3.5">
         <div className="flex items-center justify-between">
-          <Link href={"/"}>
-            <div className="flex items-center space-x-3">
-              <Logo width={28} color1={getLogoColor()} />
-              <p className={`text-2xl font-bold ${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>Quản trị số</p>
-            </div>
+
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+            <Logo width={26} color1="#60a5fa" />
+            <span className="text-[1.25rem] font-bold text-white tracking-tight">Quản trị số</span>
           </Link>
+
           {/* Desktop Navigation */}
-          <NavigationMenu className="hidden lg:flex">
-            <NavigationMenuList className="space-x-6">
-              {headerNav.map((item) => {
-                const navRoute = `/${item.href}`;
+          <nav className="hidden lg:flex items-center gap-1">
+            {headerNav.map((item) => {
+              const navRoute = `/${item.href}`;
+              const isActive = pathname === navRoute || pathname.startsWith(`/${item.href}/`);
+
+              if (item.submenu) {
                 return (
-                  <NavigationMenuItem key={item.label}>
-                    {item.submenu ? (
-                      <>
-                        <NavigationMenuTrigger asChild className={`${getTextColor(isTop, config.transparent)} hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 cursor-pointer`}>
-                          <span className={`${getTextColor(isTop, config.transparent)} transition-colors duration-200`}>{item.label}</span>
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent className="bg-white dark:bg-slate-900 border dark:border-slate-800 shadow-xl rounded-2xl overflow-hidden">
-                          <div className="grid w-[400px] gap-3 p-4">
-                            {item.submenu.map((sub) => {
-                              const subRoute = `/${item.href}/${sub.href}`;
-                              return (
-                                <Link
-                                  key={sub.label}
-                                  href={subRoute}
-                                  className={`block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-slate-800/60 dark:hover:text-blue-400 text-slate-700 dark:text-slate-300`}
-                                >
-                                  <div className="text-sm font-semibold leading-none">{sub.label}</div>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </NavigationMenuContent>
-                      </>
-                    ) : (
-                      <Link href={navRoute} className={`font-semibold ${getTextColor(isTop, config.transparent)} hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200`}>
-                        {item.label}
-                      </Link>
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(item.label)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    <button
+                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 cursor-pointer ${
+                        isActive ? 'text-blue-400' : 'text-[#8BA3C7] hover:text-white'
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${openDropdown === item.label ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {/* Dropdown */}
+                    {openDropdown === item.label && (
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-64 z-50">
+                        <div className="nav-dropdown p-2 space-y-0.5">
+                          {item.submenu.map((sub) => {
+                            const subRoute = `/${item.href}/${sub.href}`;
+                            const SubIcon = sub.icon;
+                            return (
+                              <Link
+                                key={sub.label}
+                                href={subRoute}
+                                className="nav-dropdown-item"
+                              >
+                                {SubIcon && (
+                                  <div className="w-8 h-8 rounded-lg bg-[#1E2D4A] flex items-center justify-center flex-shrink-0">
+                                    <SubIcon className="w-4 h-4 text-blue-400" />
+                                  </div>
+                                )}
+                                <div>
+                                  <div className="font-semibold text-[#F0F6FF] text-sm leading-none mb-1">{sub.label}</div>
+                                  {sub.description && (
+                                    <div className="text-[11px] text-[#4A6080]">{sub.description}</div>
+                                  )}
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
                     )}
-                  </NavigationMenuItem>
+                  </div>
                 );
-              })}
-            </NavigationMenuList>
-          </NavigationMenu>
-          {/* Search, Theme Switcher, CTA Button, and Mobile Menu */}
-          <div className="flex items-center space-x-3.5">
-            {/* Search Toggle */}
-            <button 
+              }
+
+              return (
+                <Link
+                  key={item.label}
+                  href={navRoute}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 ${
+                    isActive ? 'text-blue-400' : 'text-[#8BA3C7] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5">
+            <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className={`p-2 ${getTextColor(isTop, config.transparent)} hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer`}
+              className="p-2 text-[#8BA3C7] hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-[#1E2D4A]"
               aria-label="Tìm kiếm"
             >
-              <Search size={20} />
+              <Search size={18} />
             </button>
 
-            <Link href="/contact" className="hidden sm:inline-block">
-              <button className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 transform active:scale-95 cursor-pointer bg-blue-600 text-white hover:bg-blue-700 shadow-sm hover:shadow-md hover:-translate-y-0.5">
+            <Link href="/contact" className="hidden sm:block">
+              <button className="btn-enterprise px-5 py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer">
                 Yêu cầu demo
               </button>
             </Link>
 
-            <button 
-              className={`lg:hidden p-2 z-20 cursor-pointer`}
+            <button
+              className="lg:hidden p-2 text-[#8BA3C7] hover:text-white transition-colors cursor-pointer"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Menu"
             >
-              {isMenuOpen ? <X size={24} className="text-slate-900 dark:text-slate-100" /> : <Menu size={24} className={`${getTextColor(isTop, config.transparent)}`} />}
+              {isMenuOpen ? <X size={22} className="text-white" /> : <Menu size={22} />}
             </button>
           </div>
         </div>
+
         {/* Search Bar */}
         {searchOpen && (
-          <div className="mt-4 pb-4 animate-fade-in">
+          <div className="mt-3 pb-3 animate-fade-in">
             <input
               type="text"
-              placeholder="Tìm kiếm..."
-              className="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Tìm kiếm sản phẩm, giải pháp..."
+              className="w-full px-4 py-2.5 rounded-xl bg-[#0D1526] border border-[#1E2D4A] text-[#F0F6FF] placeholder-[#4A6080] focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 text-sm"
+              autoFocus
             />
           </div>
         )}
       </div>
-       {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="absolute top-0 left-0 w-[100vw] h-[100vh] lg:hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 z-10 pt-20 animate-fade-in">
-            <div className="flex flex-col space-y-5 p-6">
-              {headerNav.map((item) => {
-                const navRoute = `/${item.href}`;
-                return item.submenu ? (
-                  <div key={item.label} className="space-y-2">
-                    <div className="font-bold text-slate-800 dark:text-slate-200">{item.label}</div>
-                    <div className="pl-4 space-y-3 border-l border-slate-200 dark:border-slate-800">
+
+      {/* Mobile Navigation */}
+      {isMenuOpen && (
+        <nav className="absolute top-0 left-0 w-full h-screen lg:hidden bg-[#0A0F1E] border-t border-[#1E2D4A] z-10 pt-20 animate-fade-in overflow-y-auto">
+          <div className="flex flex-col p-6 gap-2">
+            {headerNav.map((item) => {
+              const navRoute = `/${item.href}`;
+              return item.submenu ? (
+                <div key={item.label}>
+                  <button
+                    onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
+                    className="w-full flex items-center justify-between py-3 px-4 rounded-xl text-[#F0F6FF] font-semibold hover:bg-[#1E2D4A] transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                    <ChevronDown className={`w-4 h-4 text-[#8BA3C7] transition-transform ${mobileExpanded === item.label ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileExpanded === item.label && (
+                    <div className="pl-4 mt-1 space-y-1 border-l border-[#1E2D4A] ml-4">
                       {item.submenu.map((sub) => {
                         const subRoute = `/${item.href}/${sub.href}`;
+                        const SubIcon = sub.icon;
                         return (
-                          <Link 
-                            key={sub.label} 
-                            href={subRoute} 
-                            onClick={() => setIsMenuOpen(false)} 
-                            className="block text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-semibold transition-colors"
+                          <Link
+                            key={sub.label}
+                            href={subRoute}
+                            onClick={() => setIsMenuOpen(false)}
+                            className="flex items-center gap-3 py-2.5 px-3 rounded-lg text-[#8BA3C7] hover:text-white hover:bg-[#1E2D4A] transition-colors"
                           >
-                            {sub.label}
+                            {SubIcon && <SubIcon className="w-4 h-4 text-blue-400 flex-shrink-0" />}
+                            <div>
+                              <div className="text-sm font-semibold">{sub.label}</div>
+                              {sub.description && <div className="text-[11px] text-[#4A6080]">{sub.description}</div>}
+                            </div>
                           </Link>
                         );
                       })}
                     </div>
-                  </div>
-                ) : (
-                  <Link 
-                    key={item.label} 
-                    href={navRoute} 
-                    onClick={() => setIsMenuOpen(false)} 
-                    className="font-bold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <div className="pt-4">
-                <Link href="/contact" onClick={() => setIsMenuOpen(false)}>
-                  <button className="w-full py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors">
-                    Yêu cầu demo
-                  </button>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={navRoute}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="py-3 px-4 rounded-xl text-[#F0F6FF] font-semibold hover:bg-[#1E2D4A] transition-colors"
+                >
+                  {item.label}
                 </Link>
-              </div>
+              );
+            })}
+
+            <div className="pt-4 mt-2 border-t border-[#1E2D4A]">
+              <Link href="/contact" onClick={() => setIsMenuOpen(false)}>
+                <button className="w-full py-3.5 rounded-xl btn-enterprise text-white font-bold cursor-pointer text-sm">
+                  Yêu cầu demo miễn phí
+                </button>
+              </Link>
             </div>
-          </nav>
-        )}
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

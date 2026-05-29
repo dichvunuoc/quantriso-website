@@ -1,169 +1,139 @@
 "use client";
 import { Star } from 'lucide-react';
-import { motion, easeInOut } from 'motion/react';
+import { motion } from 'motion/react';
 
 const testimonials = [
   {
     id: 1,
     name: 'Nguyễn Thị Mai',
-    position: 'CFO, Minh Hoàng Manufacturing',
-    company: 'Công ty TNHH Minh Hoàng',
-    content:
-      '“Hệ thống tự động hóa đối soát hóa đơn VAT và máy tính lương của Quản trị số giúp bộ phận Tài chính - Kế toán tiết kiệm đến 3 ngày làm việc mỗi tháng, đồng thời loại bỏ hoàn toàn các sai sót đối chiếu.”',
-    avatar:
-      'https://images.unsplash.com/photo-1591186542978-780dcaff2834?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    position: 'CFO',
+    company: 'Minh Hoàng Manufacturing',
+    content: 'Hệ thống tự động hóa đối soát hóa đơn VAT và máy tính lương giúp bộ phận Tài chính – Kế toán tiết kiệm 3 ngày làm việc mỗi tháng, loại bỏ hoàn toàn sai sót đối chiếu.',
+    avatar: 'https://images.unsplash.com/photo-1591186542978-780dcaff2834?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     rating: 5,
+    tag: 'Tài chính – Kế toán',
   },
   {
     id: 2,
     name: 'Trần Mạnh Hùng',
-    position: 'COO, Tech Retail Chain',
+    position: 'COO',
     company: 'Tech Retail Group',
-    content:
-      '“Trợ lý ảo AI Agent huấn luyện từ dữ liệu nội bộ đã giải quyết tự động hơn 82% yêu cầu hỗ trợ của khách hàng trên Zalo OA, giúp giảm thời gian phản hồi từ 15 phút xuống dưới 10 giây.”',
-    avatar:
-      'https://images.unsplash.com/photo-1720501827999-43d3fb5075f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    content: 'Trợ lý ảo AI Agent giải quyết tự động hơn 82% yêu cầu hỗ trợ của khách hàng trên Zalo OA, giảm thời gian phản hồi từ 15 phút xuống dưới 10 giây.',
+    avatar: 'https://images.unsplash.com/photo-1720501827999-43d3fb5075f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     rating: 5,
+    tag: 'CSKH & AI Agent',
   },
   {
     id: 3,
     name: 'Lê Văn Đức',
-    position: 'Hiệu trưởng, Hệ thống liên cấp Quốc tế',
+    position: 'Hiệu trưởng',
     company: 'International Primary School',
-    content:
-      '“Giải pháp số hóa học liệu và sổ liên lạc điện tử iClass giúp nhà trường đồng bộ kết nối 100% giữa giáo viên, học sinh và phụ huynh một cách trực quan, bảo mật cao.”',
-    avatar:
-      'https://images.unsplash.com/photo-1736939711575-1b159278e051?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+    content: 'Giải pháp số hóa học liệu và sổ liên lạc điện tử iClass giúp nhà trường đồng bộ 100% giữa giáo viên, học sinh và phụ huynh một cách trực quan, bảo mật cao.',
+    avatar: 'https://images.unsplash.com/photo-1736939711575-1b159278e051?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
     rating: 5,
+    tag: 'Giáo dục số',
   },
 ];
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: easeInOut },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.98 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { delay: i * 0.1, duration: 0.6, ease: easeInOut },
-  }),
-};
-const starsVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: easeInOut } },
-};
-const statVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: (i: number) => ({ opacity: 1, scale: 1, transition: { delay: i * 0.1, duration: 0.5, ease: easeInOut } }),
-};
+const statsData = [
+  { value: '1,000+', label: 'Tổ chức & Doanh nghiệp' },
+  { value: '30+', label: 'Mini-app Tích hợp sẵn' },
+  { value: '99.99%', label: 'SLA Thời gian hoạt động' },
+  { value: '24/7', label: 'Hỗ trợ Kỹ thuật' },
+];
 
 const TestimonialSection = () => {
   return (
-    <motion.section
-      className="py-24 bg-gradient-to-b from-[#f5f8ff] via-white to-[#eff4ff] dark:from-[#030712] dark:via-slate-900/60 dark:to-[#030712] relative overflow-hidden"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={fadeInUp}
-    >
+    <section className="py-24 bg-[#0A0F1E] relative overflow-hidden">
+      <div className="absolute inset-0 bg-grid-enterprise opacity-40 pointer-events-none" />
+
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-20 space-y-4">
-          <div className="inline-flex items-center space-x-2 bg-slate-950 border border-blue-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-400 tracking-wider uppercase shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            <span>🛡 Chứng thực thực tế</span>
+        <motion.div
+          className="text-center mb-14 space-y-4"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="section-label mx-auto w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+            Chứng thực thực tế
           </div>
-          <h2 className="text-4xl lg:text-5xl font-extrabold text-slate-950 dark:text-slate-50 tracking-tight leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Được kiểm chứng bởi các nhà điều hành
           </h2>
-          <p className="text-lg text-slate-700 dark:text-slate-350 max-w-2xl mx-auto font-medium">
-            Hàng nghìn doanh nghiệp thuộc mọi quy mô tại Việt Nam đã chuyển đổi số thành công vượt trội cùng Quản trị số.
+          <p className="text-base text-[#8BA3C7] max-w-2xl mx-auto font-medium">
+            Hàng nghìn doanh nghiệp thuộc mọi quy mô tại Việt Nam đã chuyển đổi số thành công cùng Quản trị số.
           </p>
-        </div>
+        </motion.div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
-          {testimonials.map((testimonial, index) => (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-16">
+          {testimonials.map((t, index) => (
             <motion.div
-              key={testimonial.id}
-              className="bg-white dark:bg-slate-900/80 rounded-3xl p-8 shadow-[0_10px_35px_rgba(18,81,249,0.02)] hover:shadow-[0_20px_50px_rgba(18,81,249,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/50 transition-all duration-500 flex flex-col justify-between"
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
+              key={t.id}
+              className="enterprise-card p-7 flex flex-col justify-between"
+              initial={{ opacity: 0, y: 28, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
-              variants={cardVariants}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
               whileHover={{ y: -4 }}
             >
               <div>
-                {/* Rating */}
-                <motion.div className="flex mb-6" variants={starsVariants} initial="hidden" animate="visible">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-4 h-4 text-yellow-500 fill-yellow-500"
-                    />
-                  ))}
-                </motion.div>
-                {/* Content */}
-                <blockquote className="text-slate-800 dark:text-slate-200 mb-8 leading-relaxed text-sm font-bold italic">
-                  {testimonial.content}
+                {/* Tag + Stars */}
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-[10px] font-bold text-[#4A6080] bg-[#0A0F1E] border border-[#1E2D4A] px-2.5 py-1 rounded-full tracking-wider uppercase">
+                    {t.tag}
+                  </span>
+                  <div className="flex gap-0.5">
+                    {[...Array(t.rating)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Quote */}
+                <blockquote className="text-[#8BA3C7] leading-relaxed text-sm font-medium italic mb-6">
+                  "{t.content}"
                 </blockquote>
               </div>
-              
+
               {/* Author */}
-              <div className="flex items-center pt-6 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-3 pt-5 border-t border-[#1E2D4A]">
                 <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
-                  className="w-11 h-11 rounded-full mr-3.5 object-cover border border-slate-300 dark:border-slate-700"
+                  src={t.avatar}
+                  alt={t.name}
+                  className="w-10 h-10 rounded-full object-cover border border-[#2E4A7A]"
                 />
                 <div>
-                  <div className="font-extrabold text-sm text-slate-950 dark:text-slate-100">
-                    {testimonial.name}
-                  </div>
-                  <div className="text-[10px] font-bold text-slate-600 dark:text-slate-400 mt-0.5">
-                    {testimonial.position}
-                  </div>
-                  <div className="text-[10px] text-blue-600 dark:text-blue-450 font-extrabold mt-0.5">
-                    {testimonial.company}
-                  </div>
+                  <div className="font-bold text-sm text-white">{t.name}</div>
+                  <div className="text-[11px] text-[#4A6080] mt-0.5">{t.position} · <span className="text-blue-400">{t.company}</span></div>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Real Metrics Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          {[
-            { value: '1,000+', label: 'Tổ chức & Doanh nghiệp' },
-            { value: '30+', label: 'Mini-app Tích hợp sẵn' },
-            { value: '99.99%', label: 'SLA Thời gian hoạt động' },
-            { value: '24/7/365', label: 'Hỗ trợ Kỹ thuật Đồng hành' },
-          ].map((stat, i) => (
-            <motion.div
+        {/* Stats Bar */}
+        <motion.div
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          {statsData.map((stat, i) => (
+            <div
               key={i}
-              className="bg-white dark:bg-slate-900/80 border border-blue-100 dark:border-slate-800/80 shadow-[0_10px_35px_rgba(18,81,249,0.03)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.15)] hover:scale-[1.03] transition-all duration-300"
-              custom={i}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={statVariants}
+              className="enterprise-card py-6 px-4 text-center border-t-2 border-t-blue-500/40"
             >
-              <div className="text-2xl lg:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mb-1">{stat.value}</div>
-              <div className="text-[10px] lg:text-xs font-bold text-slate-600 dark:text-slate-400">{stat.label}</div>
-            </motion.div>
+              <div className="text-2xl lg:text-3xl font-extrabold text-blue-400 mb-1">{stat.value}</div>
+              <div className="text-xs font-semibold text-[#4A6080]">{stat.label}</div>
+            </div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

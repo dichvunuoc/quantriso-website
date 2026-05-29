@@ -17,8 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quản Trị Số - Nền Tảng Quản Trị Doanh Nghiệp Số",
-  description: "Nền tảng quản trị doanh nghiệp số toàn diện",
+  title: "Quản Trị Số — Nền Tảng Quản Trị Doanh Nghiệp Số Hàng Đầu Việt Nam",
+  description: "Tự động hóa 80% quy trình vận hành. Nền tảng SaaS quản trị doanh nghiệp số toàn diện, chuẩn VAS & Thông tư 200, triển khai trong 48 giờ.",
+  keywords: "quản trị số, phần mềm doanh nghiệp, ERP Việt Nam, SaaS Việt Nam, chuyển đổi số, kế toán VAS",
 };
 
 export default function RootLayout({

@@ -32,44 +32,44 @@ const AppGallery = () => {
     : apps.filter(app => app.category === activeCategory);
 
   return (
-    <section id="apps" className="py-24 bg-gradient-to-b from-[#f3f7fe] via-white to-[#f0f4ff] dark:from-[#030712] dark:via-slate-900/60 dark:to-[#030712] border-y border-blue-100 dark:border-slate-800/80 relative overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute top-1/4 left-0 w-[400px] h-[400px] glow-orb-cyan opacity-[0.22] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] glow-orb opacity-[0.22] rounded-full pointer-events-none" />
+    <section id="apps" className="py-24 bg-[#0D1526] border-y border-[#1E2D4A] relative overflow-hidden">
+      <div className="absolute inset-0 bg-grid-enterprise opacity-40 pointer-events-none" />
+      <div className="absolute top-1/4 left-0 w-[400px] h-[400px] glow-orb-sapphire rounded-full pointer-events-none opacity-20" />
+      <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] glow-orb-cyan-v2 rounded-full pointer-events-none opacity-15" />
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 bg-slate-950 border border-blue-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-400 tracking-wider uppercase shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            <span>🔌 Hệ sinh thái đa năng</span>
+        <div className="text-center mb-14 space-y-4">
+          <div className="section-label mx-auto w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+            Hệ sinh thái đa năng
           </div>
-          <h2 className="text-4xl lg:text-5xl font-extrabold text-slate-950 dark:text-slate-50 tracking-tight leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
             Chợ ứng dụng nghiệp vụ chuyên sâu
           </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium">
-            Không còn phần mềm cồng kềnh. Lựa chọn và tích hợp tức thì các mini-app theo đúng nhu cầu vận hành thực tế của tổ chức.
+          <p className="text-base text-[#8BA3C7] max-w-2xl mx-auto font-medium">
+            Không còn phần mềm cồng kềnh. Lựa chọn và tích hợp tức thì các mini-app theo đúng nhu cầu vận hành.
           </p>
         </div>
 
-        {/* Modern Filter Pill Tabs */}
-        <div className="flex flex-wrap justify-center items-center gap-3 mb-12">
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap justify-center items-center gap-2.5 mb-12">
           {categories.map(category => (
             <button
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
               className={cn(
-                "app-filter-pill relative flex cursor-pointer items-center space-x-2 rounded-xl border px-5 py-2.5 text-sm font-bold transition-all duration-300 hover:scale-[1.02]",
+                "app-filter-pill relative flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-all duration-250",
                 activeCategory === category.id
                   ? "app-filter-pill--active text-white"
-                  : "app-filter-pill--inactive bg-[#ffffff] text-slate-700 hover:bg-blue-50 hover:text-blue-700 border-slate-200 dark:text-slate-200"
+                  : "border-[#1E2D4A] bg-[#0A0F1E] text-[#4A6080] hover:border-[#2E4A7A] hover:text-[#8BA3C7]"
               )}
             >
               <span>{category.name}</span>
               <span className={cn(
-                "rounded-md px-2 py-0.5 text-[10px] font-extrabold transition-colors",
+                "rounded px-1.5 py-0.5 text-[10px] font-bold",
                 activeCategory === category.id
                   ? "bg-white/20 text-white"
-                  : "bg-slate-100 text-slate-600 dark:bg-slate-700/80 dark:text-slate-300"
+                  : "bg-[#1E2D4A] text-[#4A6080]"
               )}>
                 {category.count}
               </span>
@@ -84,19 +84,19 @@ const AppGallery = () => {
           ))}
         </div>
 
-        {/* Bottom Callout Card */}
-        <div className="mt-16 text-center bg-white dark:bg-slate-900/80 border border-blue-200/80 dark:border-slate-800/80 p-8 rounded-3xl max-w-3xl mx-auto shadow-[0_15px_40px_rgba(18,81,249,0.06)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.3)] hover:border-blue-400 dark:hover:border-blue-500/50 backdrop-blur-md relative overflow-hidden transition-all duration-300">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-xl pointer-events-none" />
-          <h4 className="text-slate-950 dark:text-slate-50 font-extrabold mb-2 text-base sm:text-lg">
+        {/* Bottom Callout */}
+        <div className="mt-14 enterprise-card p-8 rounded-2xl max-w-3xl mx-auto text-center relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+          <h4 className="text-white font-extrabold mb-2 text-base sm:text-lg">
             Doanh nghiệp có quy trình nghiệp vụ đặc thù?
           </h4>
-          <p className="text-slate-700 dark:text-slate-350 text-sm max-w-xl mx-auto mb-6 font-medium">
-            Đội ngũ chuyên gia của chúng tôi sẵn sàng đồng hành khảo sát, thiết kế và phát triển các mini-app tùy biến riêng biệt để tích hợp mượt mà vào hệ thống của bạn trong thời gian tối ưu nhất.
+          <p className="text-[#4A6080] text-sm max-w-xl mx-auto mb-6 font-medium">
+            Đội chuyên gia sẵn sàng khảo sát, thiết kế và phát triển mini-app tùy biến — tích hợp mượt mà vào hệ thống của bạn trong thời gian tối ưu.
           </p>
           <Link href="/contact">
-            <Button size="lg" className="rounded-xl shadow-md hover:shadow-lg bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer transition-all duration-300">
+            <Button size="lg" className="rounded-xl btn-enterprise border-0 text-white font-bold cursor-pointer">
               Liên hệ khảo sát nhu cầu
-              <ArrowRight size={18} className="ml-2" />
+              <ArrowRight size={16} className="ml-2" />
             </Button>
           </Link>
         </div>
