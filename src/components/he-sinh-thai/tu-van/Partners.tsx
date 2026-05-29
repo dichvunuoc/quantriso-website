@@ -23,7 +23,7 @@ const Partners = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {partners.map((partner, index) => (
-            <div key={index} className="bg-white rounded-lg p-6 flex items-center justify-center hover:shadow-lg transition-shadow">
+            <div key={index} className="bg-white dark:bg-slate-100 rounded-lg p-6 flex items-center justify-center hover:shadow-lg transition-shadow">
               <Image
                 width={1200}
                 height={800}

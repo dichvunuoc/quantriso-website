@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   images: {
-    domains: ['images.unsplash.com'],
+    domains: ['images.unsplash.com', 'via.placeholder.com'],
   },
 };
 

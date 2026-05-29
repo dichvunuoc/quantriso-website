@@ -17,23 +17,23 @@ export default function ResultRow({
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-4 py-2.5 border-b border-gray-100 last:border-0',
+        'flex items-center justify-between gap-4 py-2.5 border-b border-slate-150 dark:border-slate-800/80 last:border-0',
         highlight && 'py-3',
         muted && 'opacity-80'
       )}
     >
       <span
         className={cn(
-          'text-sm text-gray-600',
-          highlight && 'text-base font-semibold text-gray-800'
+          'text-sm text-slate-600 dark:text-slate-400 font-medium',
+          highlight && 'text-base font-bold text-slate-850 dark:text-slate-100'
         )}
       >
         {label}
       </span>
       <span
         className={cn(
-          'text-sm font-medium text-gray-900 tabular-nums text-right',
-          highlight && 'text-lg font-bold text-amber-700'
+          'text-sm font-semibold text-slate-900 dark:text-slate-200 tabular-nums text-right',
+          highlight && 'text-lg font-extrabold text-amber-700 dark:text-amber-400'
         )}
       >
         {formatVnd(value)}

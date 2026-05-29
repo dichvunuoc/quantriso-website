@@ -37,13 +37,13 @@ export const Programs = () => {
   ];
 
   return (
-    <section id="programs" className="py-24 bg-white">
+    <section id="programs" className="py-24 bg-white dark:bg-slate-950 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">
             Chương trình đào tạo
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-slate-400 max-w-3xl mx-auto">
             Đa dạng các chương trình đào tạo từ cơ bản đến nâng cao, phát triển toàn diện 
             kỹ năng quản lý và lãnh đạo cho thời đại số.
           </p>
@@ -51,7 +51,7 @@ export const Programs = () => {
 
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {programs.map((program, index) => (
-            <div key={index} className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
+            <div key={index} className="bg-white dark:bg-slate-900/40 dark:border dark:border-slate-800/60 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
               <Image
                 width={1200}
                 height={800}
@@ -72,11 +72,11 @@ export const Programs = () => {
               
               <div className="p-6">
                 <div className="flex justify-between items-center mb-6">
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-gray-600 dark:text-slate-400">
                     <Clock className="w-4 h-4 mr-2" />
                     <span className="text-sm">{program.duration}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-gray-600 dark:text-slate-400">
                     <Users className="w-4 h-4 mr-2" />
                     <span className="text-sm">{program.students} HV</span>
                   </div>
@@ -85,13 +85,13 @@ export const Programs = () => {
                 <div className="space-y-3 mb-6">
                   {program.highlights.map((highlight, idx) => (
                     <div key={idx} className="flex items-center">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                      <span className="text-gray-700 text-sm">{highlight}</span>
+                      <div className="w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full mr-3"></div>
+                      <span className="text-gray-700 dark:text-slate-300 text-sm">{highlight}</span>
                     </div>
                   ))}
                 </div>
                 
-                <Button className="w-full bg-gray-900 hover:bg-gray-800 text-white">
+                <Button className="w-full bg-gray-900 dark:bg-slate-100 hover:bg-gray-800 dark:hover:bg-white text-white dark:text-slate-900">
                   Tìm hiểu thêm
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
@@ -101,27 +101,27 @@ export const Programs = () => {
         </div>
 
         {/* Additional info */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-900/40 dark:to-slate-900/20 dark:border dark:border-slate-800/60 rounded-2xl p-8">
           <div className="text-center">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-4">
               Hỗ trợ tài chính & Học bổng
             </h3>
-            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+            <p className="text-gray-600 dark:text-slate-400 mb-6 max-w-2xl mx-auto">
               Quản trị số cung cấp nhiều chương trình học bổng và hỗ trợ tài chính 
               để giúp học viên có cơ hội tiếp cận các khóa đào tạo chất lượng cao.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 mb-2">70%</div>
-                <div className="text-gray-700">Học bổng toàn phần</div>
+                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-2">70%</div>
+                <div className="text-gray-700 dark:text-slate-300">Học bổng toàn phần</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 mb-2">50%</div>
-                <div className="text-gray-700">Học bổng bán phần</div>
+                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-2">50%</div>
+                <div className="text-gray-700 dark:text-slate-300">Học bổng bán phần</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 mb-2">0%</div>
-                <div className="text-gray-700">Lãi suất vay học</div>
+                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-2">0%</div>
+                <div className="text-gray-700 dark:text-slate-300">Lãi suất vay học</div>
               </div>
             </div>
           </div>

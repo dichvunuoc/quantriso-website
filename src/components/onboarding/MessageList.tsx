@@ -38,11 +38,11 @@ function MarkdownContent({ content }: { content: string }) {
         h3: ({ children }) => (
           <h5 className="font-semibold text-sm mb-1">{children}</h5>
         ),
-        hr: () => <hr className="my-2 border-gray-300" />,
+        hr: () => <hr className="my-3 border-slate-200 dark:border-slate-800" />,
         a: ({ href, children }) => (
           <a
             href={href}
-            className="text-teal-700 underline hover:text-teal-900"
+            className="text-teal-650 dark:text-teal-400 font-bold underline hover:text-teal-850 dark:hover:text-teal-300 transition-colors"
             target="_blank"
             rel="noopener noreferrer"
           >

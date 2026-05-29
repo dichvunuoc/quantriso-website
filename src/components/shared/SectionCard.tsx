@@ -17,10 +17,10 @@ export default function SectionCard({
   contentClassName,
 }: SectionCardProps) {
   return (
-    <Card className={cn('rounded-xl border-gray-200 shadow-sm', className)}>
+    <Card className={cn('rounded-xl border-gray-200 dark:border-slate-800/60 shadow-sm dark:bg-slate-900/40', className)}>
       {(title || icon) && (
         <div className="px-6 pt-6 pb-0">
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100 flex items-center gap-2">
             {icon}
             {title}
           </h3>

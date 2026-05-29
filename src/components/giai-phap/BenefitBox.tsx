@@ -13,9 +13,10 @@ interface BenefitBoxProps {
   className?: string;
 }
 
-const BenefitBox = ({ title, benefits, className = "" }: BenefitBoxProps) => {
+const BenefitBox = ({ title, benefits, className }: BenefitBoxProps) => {
+  const containerClass = className || "bg-gradient-to-br from-blue-50 to-white dark:from-slate-900 dark:to-slate-950/50 border-blue-200 dark:border-slate-800";
   return (
-    <Card className={`bg-gradient-to-br from-blue-50 to-white border-blue-200 ${className}`}>
+    <Card className={`${containerClass}`}>
       <CardHeader>
         <CardTitle className="text-center text-primary font-bold">{title}</CardTitle>
       </CardHeader>

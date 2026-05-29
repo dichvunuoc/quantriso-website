@@ -34,8 +34,8 @@ export default function ChatInput({
             disabled={disabled}
             onClick={() => onSubmit(option.value)}
             className={cn(
-              'w-full text-left px-4 py-3 rounded-xl border text-sm transition-all',
-              'border-gray-200 bg-white hover:bg-violet-50',
+              'w-full text-left px-4.5 py-3 rounded-xl border text-sm font-semibold transition-all duration-200 cursor-pointer',
+              'border-slate-200 bg-white hover:bg-violet-50/50 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:bg-violet-950/20 text-slate-850 dark:text-slate-200',
               accent.optionHover,
               disabled && 'opacity-50 cursor-not-allowed'
             )}

@@ -186,7 +186,7 @@ const Business = () => {
       />
 
       {/* Consulting Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-white">
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-white dark:from-slate-950 dark:to-slate-900/40">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-foreground">
@@ -214,22 +214,22 @@ const Business = () => {
             <BenefitBox
               title="Hiệu suất vận hành"
               benefits={efficiencyBenefits}
-              className="bg-gradient-to-br from-green-50 to-white border-green-200"
+              className="bg-gradient-to-br from-green-50 to-white dark:from-emerald-950/20 dark:to-slate-950/50 border-green-200 dark:border-emerald-900/30"
             />
             <BenefitBox
               title="Quản trị hiện đại"
               benefits={managementBenefits}
-              className="bg-gradient-to-br from-purple-50 to-white border-purple-200"
+              className="bg-gradient-to-br from-purple-50 to-white dark:from-purple-950/20 dark:to-slate-950/50 border-purple-200 dark:border-purple-900/30"
             />
             <BenefitBox
               title="Lợi thế cạnh tranh"
               benefits={competitiveBenefits}
-              className="bg-gradient-to-br from-orange-50 to-white border-orange-200"
+              className="bg-gradient-to-br from-orange-50 to-white dark:from-orange-950/20 dark:to-slate-950/50 border-orange-200 dark:border-orange-900/30"
             />
             <BenefitBox
               title="Chi phí & Doanh thu"
               benefits={financialBenefits}
-              className="bg-gradient-to-br from-red-50 to-white border-red-200"
+              className="bg-gradient-to-br from-red-50 to-white dark:from-red-950/20 dark:to-slate-950/50 border-red-200 dark:border-red-900/30"
             />
           </div>
         </div>
@@ -249,7 +249,7 @@ const Business = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {trainingCourses.map((course, index) => (
-              <div key={index} className="group card-elegant bg-white rounded-xl overflow-hidden">
+              <div key={index} className="group card-elegant bg-white dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/50 rounded-xl overflow-hidden">
                 <div className="p-6">
                   <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-[#5baaff] to-[#3386e6] flex items-center justify-center text-white">
                     {course.icon}
@@ -257,7 +257,7 @@ const Business = () => {
                   <h3 className="text-xl font-semibold mb-3 text-foreground text-center">{course.title}</h3>
                   <p className="text-muted-foreground text-center mb-4 leading-relaxed">{course.description}</p>
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="border-t pt-4">
+                    <div className="border-t border-slate-100 dark:border-slate-800/80 pt-4">
                       <p className="text-sm font-medium text-primary text-center">Đối tượng phù hợp:</p>
                       <p className="text-sm text-muted-foreground text-center">{course.target}</p>
                     </div>
@@ -270,7 +270,7 @@ const Business = () => {
       </section>
 
       {/* App Store Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-white" id="apps">
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-white dark:from-slate-950 dark:to-slate-900/40" id="apps">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-foreground">
@@ -283,7 +283,7 @@ const Business = () => {
 
           <div className="max-w-6xl mx-auto">
             {/* Mini-app Diagram */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl mb-12">
+            <div className="bg-white dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/50 rounded-3xl p-8 shadow-xl mb-12">
               <div className="grid md:grid-cols-3 gap-8 items-center">
                 <div className="text-center">
                   <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white mb-4 mx-auto">
@@ -352,7 +352,7 @@ const Business = () => {
                 icon={tool.icon}
                 title={tool.title}
                 description={tool.description}
-                className="bg-gradient-to-br from-white to-blue-50"
+                className="bg-gradient-to-br from-white to-blue-50 dark:from-slate-900 dark:to-slate-950 border border-blue-100/50 dark:border-slate-800/50"
               />
             ))}
           </div>
@@ -371,7 +371,7 @@ const Business = () => {
               </p>
               <Link
                 href="/he-sinh-thai/cho-ung-dung/22/assessment"
-                className="inline-flex items-center gap-2 bg-white text-indigo-700 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center gap-2 bg-white dark:bg-slate-100 text-indigo-700 dark:text-indigo-800 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-white transition-colors"
               >
                 <BarChart3 size={20} />
                 Bắt đầu đánh giá miễn phí
@@ -391,7 +391,7 @@ const Business = () => {
               </p>
               <Link
                 href="/he-sinh-thai/cho-ung-dung/23/tax-calculator"
-                className="inline-flex items-center gap-2 bg-white text-amber-700 font-semibold px-8 py-3 rounded-xl hover:bg-amber-50 transition-colors"
+                className="inline-flex items-center gap-2 bg-white dark:bg-slate-100 text-amber-700 dark:text-amber-800 font-semibold px-8 py-3 rounded-xl hover:bg-amber-50 dark:hover:bg-white transition-colors"
               >
                 <Calculator size={20} />
                 Mở máy tính thuế
@@ -411,7 +411,7 @@ const Business = () => {
               </p>
               <Link
                 href="/he-sinh-thai/cho-ung-dung/25/onboarding"
-                className="inline-flex items-center gap-2 bg-white text-teal-700 font-semibold px-8 py-3 rounded-xl hover:bg-teal-50 transition-colors"
+                className="inline-flex items-center gap-2 bg-white dark:bg-slate-100 text-teal-700 dark:text-teal-800 font-semibold px-8 py-3 rounded-xl hover:bg-teal-50 dark:hover:bg-white transition-colors"
               >
                 <GraduationCap size={20} />
                 Dùng thử chatbot

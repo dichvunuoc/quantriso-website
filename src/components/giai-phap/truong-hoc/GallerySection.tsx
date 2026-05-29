@@ -32,22 +32,22 @@ const GallerySection = () => {
   ];
 
   return (
-  <section id="demo" className="py-20 bg-[#f3f6fa]">
+    <section id="demo" className="py-20 bg-slate-50 dark:bg-slate-900/30 border-t border-slate-100 dark:border-slate-800/80">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#233a5e] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Hình ảnh & Video{" "}
-            <span className="text-[#233a5e]">Demo thực tế</span>
+            <span className="text-[#1ca7ec] dark:text-[#ff9c3a]">Demo thực tế</span>
           </h2>
-          <p className="text-xl text-[#7a8599] max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Khám phá môi trường học tập thông minh qua những hình ảnh và video thực tế
           </p>
         </div>
 
         {/* Video Demo Card */}
         <div className="mb-12 animate-fade-in">
-          <Card className="overflow-hidden shadow-[0_10px_30px_-10px_#233a5e33] hover:shadow-[0_0_40px_#33548c4d] transition-all duration-500 border-transparent">
+          <Card className="overflow-hidden shadow-[0_10px_30px_-10px_#233a5e33] dark:shadow-none bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 transition-all duration-500">
             <CardContent className="p-0">
               <div className="relative aspect-video bg-[url(/images/truong-hoc/demo.png)] flex items-center justify-center group cursor-pointer"
                    onClick={() => setShowVideo(true)}>
@@ -65,11 +65,11 @@ const GallerySection = () => {
         </div>
 
         {/* Gallery Grid */}
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {galleryImages.map((image, index) => (
             <Card 
               key={index}
-              className="group overflow-hidden shadow-[0_4px_20px_-2px_#233a5e1a] hover:shadow-[0_10px_30px_-10px_#233a5e33] transition-all duration-500 cursor-pointer animate-fade-in border-transparent"
+              className="group overflow-hidden shadow-[0_4px_20px_-2px_#233a5e1a] dark:shadow-none hover:shadow-[0_10px_30px_-10px_#233a5e33] dark:hover:shadow-[0_10px_30px_-10px_#020617] bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800/80 transition-all duration-500 cursor-pointer animate-fade-in"
               style={{ animationDelay: `${index * 0.1}s` }}
               onClick={() => setSelectedImage(image.src)}
             >
@@ -82,7 +82,7 @@ const GallerySection = () => {
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="w-12 h-12 bg-[#233a5e] rounded-full flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#233a5e] dark:bg-[#ff9c3a] rounded-full flex items-center justify-center">
                       <ZoomIn className="w-6 h-6 text-[#fafafa]" />
                     </div>
                   </div>

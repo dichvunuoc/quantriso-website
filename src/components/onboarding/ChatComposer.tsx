@@ -30,7 +30,7 @@ export default function ChatComposer({
   };
 
   return (
-    <div className="flex gap-2 items-end border-t border-gray-200 bg-white p-4 shrink-0">
+    <div className="flex gap-3 items-end border-t border-slate-150 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shrink-0 backdrop-blur-md">
       <Textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -38,12 +38,12 @@ export default function ChatComposer({
         disabled={disabled}
         rows={1}
         placeholder={placeholder}
-        className={`flex-1 resize-none rounded-xl min-h-[44px] max-h-32 ${accent.inputFocus}`}
+        className={`flex-1 resize-none rounded-xl min-h-[44px] max-h-32 focus-visible:ring-teal-500 dark:focus-visible:ring-teal-400 ${accent.inputFocus}`}
       />
       <Button
         onClick={onSend}
         disabled={disabled || !value.trim()}
-        className={`${accent.buttonPrimary} shrink-0 h-11 px-4`}
+        className={`${accent.buttonPrimary} shrink-0 h-11 px-4 rounded-xl transition-all duration-200 cursor-pointer`}
         aria-label="Gửi tin nhắn"
       >
         <Send className="w-4 h-4" />

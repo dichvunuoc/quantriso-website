@@ -56,10 +56,10 @@ export default function EmailReportForm({ assessmentId }: EmailReportFormProps) 
 
   if (sent && emailSent) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
-        <CheckCircle className="w-10 h-10 text-green-600 mx-auto mb-3" />
-        <p className="font-semibold text-green-800 mb-1">Yêu cầu đã được ghi nhận!</p>
-        <p className="text-sm text-green-700">{message}</p>
+      <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900/40 rounded-xl p-6 text-center">
+        <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400 mx-auto mb-3" />
+        <p className="font-semibold text-green-800 dark:text-green-300 mb-1">Yêu cầu đã được ghi nhận!</p>
+        <p className="text-sm text-green-700 dark:text-green-400">{message}</p>
       </div>
     );
   }
@@ -68,9 +68,9 @@ export default function EmailReportForm({ assessmentId }: EmailReportFormProps) 
     <div className={`${accent.bgLight} border ${accent.border} rounded-xl p-6`}>
       <div className="flex items-center gap-2 mb-4">
         <Mail className={`w-5 h-5 ${accent.icon}`} />
-        <h3 className="font-semibold text-gray-900">Nhận báo cáo PDF qua email</h3>
+        <h3 className="font-semibold text-gray-900 dark:text-slate-100">Nhận báo cáo PDF qua email</h3>
       </div>
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-gray-600 dark:text-slate-400 mb-4">
         Nhập email để nhận báo cáo chi tiết kèm roadmap và đề xuất công cụ.
       </p>
       <form onSubmit={handleSubmit} className="space-y-3">

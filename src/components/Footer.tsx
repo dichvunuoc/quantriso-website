@@ -87,21 +87,21 @@ const Footer = () => {
   return (
     <footer className="bg-slate-950 text-white">
       {/* CTA strip */}
-      <div className="border-b border-white/10 bg-gradient-to-r from-blue-950 via-slate-950 to-slate-950">
-        <div className="container mx-auto flex flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center">
+      <div className="border-y border-slate-900 bg-slate-950">
+        <div className="container mx-auto flex flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center">
           <div>
-            <p className="text-lg font-semibold text-white">
+            <p className="text-xl font-extrabold text-white">
               Sẵn sàng chuyển đổi số cùng Quản trị số?
             </p>
-            <p className="mt-1 text-sm text-slate-400">
-              Đội ngũ chuyên gia tư vấn miễn phí trong 24 giờ làm việc.
+            <p className="mt-1.5 text-sm text-slate-400 font-medium">
+              Đội ngũ chuyên gia của chúng tôi sẵn sàng đồng hành tư vấn lộ trình chi tiết.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-500"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/10 cursor-pointer"
           >
-            Liên hệ tư vấn
+            Liên hệ tư vấn miễn phí
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

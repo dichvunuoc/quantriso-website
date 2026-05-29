@@ -14,7 +14,7 @@ const Hero = () => {
           với sự am hiểu sâu sắc về môi trường kinh doanh Việt Nam
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="bg-white text-blue-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          <button className="bg-white text-blue-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-slate-100 transition-colors">
             Tìm hiểu dịch vụ
           </button>
           <button className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-800 transition-colors">

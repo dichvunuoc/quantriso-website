@@ -57,7 +57,7 @@ const ILabSection = () => {
   ];
 
   return (
-  <section id="ilab" className="py-20 bg-[#f3f6fa]">
+    <section id="ilab" className="py-20 bg-slate-50 dark:bg-slate-900/30 border-t border-slate-100 dark:border-slate-800/80">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
@@ -66,11 +66,11 @@ const ILabSection = () => {
               <Badge variant="default" className="bg-[#1ca7ec] text-[#fafafa]">
                 Giải pháp ngoại ngữ
               </Badge>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#233a5e]">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100">
                   iLab - Phòng thí nghiệm{" "}
-                  <span className="text-[#233a5e]">ngoại ngữ thông minh</span>
+                  <span className="text-[#1ca7ec] dark:text-[#ff9c3a]">ngoại ngữ thông minh</span>
                 </h2>
-                <p className="text-xl text-[#7a8599] leading-relaxed">
+                <p className="text-xl text-muted-foreground leading-relaxed">
                   Hệ thống học ngoại ngữ hiện đại với công nghệ AI, tạo môi trường học tập tương tác và hiệu quả cao.
                 </p>
             </div>
@@ -80,7 +80,7 @@ const ILabSection = () => {
               {features.map((feature, index) => (
                 <div 
                   key={feature.title}
-                  className="flex items-start space-x-3 p-4 bg-[#ffffff] rounded-lg border border-[#e6eaf3] hover:shadow-[0_4px_20px_-2px_#233a5e1a] transition-all duration-300 animate-fade-in"
+                  className="flex items-start space-x-3 p-4 bg-white dark:bg-slate-900/40 border border-[#e6eaf3] dark:border-slate-800/60 rounded-lg hover:shadow-[0_4px_20px_-2px_#233a5e1a] hover:bg-slate-50 dark:hover:bg-slate-900/80 transition-all duration-300 animate-fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className="flex-shrink-0">
@@ -89,10 +89,10 @@ const ILabSection = () => {
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-[#233a5e] text-sm mb-1">
+                    <h4 className="font-semibold text-slate-900 dark:text-slate-100 text-sm mb-1">
                       {feature.title}
                     </h4>
-                    <p className="text-[#7a8599] text-xs leading-relaxed">
+                    <p className="text-muted-foreground text-xs leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -116,7 +116,7 @@ const ILabSection = () => {
 
           {/* Right Column - Image */}
           <div className="relative animate-slide-in-right">
-            <Card className="overflow-hidden shadow-[0_10px_30px_-10px_#233a5e33] hover:shadow-[0_0_40px_#33548c4d] transition-all duration-500">
+            <Card className="overflow-hidden shadow-[0_10px_30px_-10px_#233a5e33] dark:shadow-none bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 transition-all duration-500">
               <CardContent className="p-0">
                 <div className="relative">
                   <img 
@@ -128,7 +128,7 @@ const ILabSection = () => {
                   
                   {/* Overlay badges */}
                   <div className="absolute top-4 left-4">
-                    <Badge variant="secondary" className="bg-[#ffffffcc] text-[#233a5e]">
+                    <Badge variant="secondary" className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm text-slate-900 dark:text-slate-100 border border-white/20 dark:border-slate-800/40">
                       iLab Dashboard
                     </Badge>
                   </div>
@@ -136,17 +136,17 @@ const ILabSection = () => {
                   {/* Feature highlights */}
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="grid grid-cols-3 gap-2">
-                      <div className="bg-[#ffffffcc] backdrop-blur-sm rounded p-2 text-center">
-                        <div className="text-2xl font-bold text-[#233a5e]">AI</div>
-                        <div className="text-xs text-[#7a8599]">Chấm điểm</div>
+                      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded p-2 text-center border border-white/20 dark:border-slate-800/40">
+                        <div className="text-2xl font-bold text-[#233a5e] dark:text-[#ff9c3a]">AI</div>
+                        <div className="text-xs text-muted-foreground">Chấm điểm</div>
                       </div>
-                      <div className="bg-[#ffffffcc] backdrop-blur-sm rounded p-2 text-center">
+                      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded p-2 text-center border border-white/20 dark:border-slate-800/40">
                         <div className="text-2xl font-bold text-[#1ca7ec]">2-Way</div>
-                        <div className="text-xs text-[#7a8599]">Tương tác</div>
+                        <div className="text-xs text-muted-foreground">Tương tác</div>
                       </div>
-                      <div className="bg-[#ffffffcc] backdrop-blur-sm rounded p-2 text-center">
+                      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded p-2 text-center border border-white/20 dark:border-slate-800/40">
                         <div className="text-2xl font-bold text-[#23d160]">Real-time</div>
-                        <div className="text-xs text-[#7a8599]">Theo dõi</div>
+                        <div className="text-xs text-muted-foreground">Theo dõi</div>
                       </div>
                     </div>
                   </div>

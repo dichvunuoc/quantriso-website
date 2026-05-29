@@ -31,15 +31,15 @@ const ProblemSolutionSection = () => {
   ];
 
   return (
-  <section className="py-20 bg-[#ffffff]">
+    <section className="py-20 bg-background border-t border-slate-100 dark:border-slate-800/80">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#233a5e] mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">
             Từ lớp học truyền thống đến{" "}
-            <span className="text-[#233a5e]">lớp học thông minh</span>
+            <span className="text-[#1ca7ec] dark:text-[#ff9c3a]">lớp học thông minh</span>
           </h2>
-          <p className="text-xl text-[#7a8599] max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Chúng tôi thay đổi cách giảng dạy và học tập với công nghệ tiên tiến
           </p>
         </div>
@@ -48,7 +48,7 @@ const ProblemSolutionSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Traditional Classroom */}
           <div className="relative group animate-fade-in">
-            <div className="relative rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_#233a5e1a] hover:shadow-[0_10px_30px_-10px_#233a5e33] transition-all duration-500">
+            <div className="relative rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_#233a5e1a] dark:shadow-none hover:shadow-[0_10px_30px_-10px_#233a5e33] dark:hover:shadow-[0_10px_30px_-10px_#020617] transition-all duration-500">
               <img 
                 src="/images/truong-hoc/traditional-classroom.jpg"
                 alt="Traditional Classroom"
@@ -71,7 +71,7 @@ const ProblemSolutionSection = () => {
 
           {/* Smart Classroom */}
           <div className="relative group animate-fade-in">
-            <div className="relative rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_#233a5e1a] hover:shadow-[0_10px_30px_-10px_#233a5e33] transition-all duration-500">
+            <div className="relative rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_#233a5e1a] dark:shadow-none hover:shadow-[0_10px_30px_-10px_#233a5e33] dark:hover:shadow-[0_10px_30px_-10px_#020617] transition-all duration-500">
               <img 
                 src="/images/truong-hoc/smart-classroom.jpg"
                 alt="Smart Classroom"
@@ -94,7 +94,7 @@ const ProblemSolutionSection = () => {
         </div>
 
         {/* Comparison Table */}
-  <Card className="shadow-[0_4px_20px_-2px_#233a5e1a] border-transparent">
+        <Card className="shadow-[0_4px_20px_-2px_#233a5e1a] dark:shadow-none bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/60">
           <CardContent className="p-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Traditional Column */}
@@ -108,18 +108,18 @@ const ProblemSolutionSection = () => {
                 {comparisons.map((item, index) => (
                   <div 
                     key={index} 
-                    className="p-4 bg-[#ff4d4f0d] border border-[#ff4d4f33] rounded-lg animate-fade-in"
+                    className="p-4 bg-rose-50/50 dark:bg-rose-950/10 border border-rose-100/50 dark:border-rose-900/30 rounded-lg animate-fade-in"
                     style={{ animationDelay: `${index * 0.1}s` }}
                   >
-                    <p className="text-sm text-[#233a5e]">{item.traditional}</p>
+                    <p className="text-sm text-rose-800 dark:text-rose-300">{item.traditional}</p>
                   </div>
                 ))}
               </div>
 
               {/* Arrow Column */}
               <div className="hidden md:flex flex-col items-center justify-center">
-                <ArrowRight className="w-8 h-8 text-[#233a5e] animate-float" />
-                <span className="text-sm text-[#7a8599] mt-2 font-medium">
+                <ArrowRight className="w-8 h-8 text-slate-400 dark:text-slate-600 animate-float" />
+                <span className="text-sm text-muted-foreground mt-2 font-medium">
                   Chuyển đổi
                 </span>
               </div>
@@ -135,10 +135,10 @@ const ProblemSolutionSection = () => {
                 {comparisons.map((item, index) => (
                   <div 
                     key={index} 
-                    className="p-4 bg-[#23d1600d] border border-[#23d16033] rounded-lg animate-fade-in"
+                    className="p-4 bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-100/50 dark:border-emerald-900/30 rounded-lg animate-fade-in"
                     style={{ animationDelay: `${index * 0.1 + 0.3}s` }}
                   >
-                    <p className="text-sm text-[#233a5e]">{item.smart}</p>
+                    <p className="text-sm text-emerald-800 dark:text-emerald-300">{item.smart}</p>
                   </div>
                 ))}
               </div>
@@ -148,16 +148,16 @@ const ProblemSolutionSection = () => {
 
         {/* Solution Highlight */}
         <div className="mt-16 text-center animate-fade-in">
-          <div className="inline-flex items-center space-x-4 p-6 bg-[linear-gradient(180deg,#ffffff,#e6f3ff)] rounded-2xl border border-[#233a5e33]">
+          <div className="inline-flex items-center space-x-4 p-6 bg-gradient-to-b from-white to-blue-50 dark:from-slate-900 dark:to-slate-950/50 rounded-2xl border border-slate-100 dark:border-slate-800/80">
             <div className="flex items-center space-x-6">
               <div className="text-center">
-                <h5 className="font-semibold text-[#233a5e] text-lg mb-2">iLab</h5>
-                <p className="text-sm text-[#7a8599]">Giải pháp ngoại ngữ</p>
+                <h5 className="font-semibold text-slate-900 dark:text-slate-100 text-lg mb-2">iLab</h5>
+                <p className="text-sm text-muted-foreground">Giải pháp ngoại ngữ</p>
               </div>
-              <div className="w-px h-12 bg-[#e6eaf3]" />
+              <div className="w-px h-12 bg-slate-200 dark:bg-slate-800" />
               <div className="text-center">
-                <h5 className="font-semibold text-[#233a5e] text-lg mb-2">iClass</h5>
-                <p className="text-sm text-[#7a8599]">Giải pháp đa môn</p>
+                <h5 className="font-semibold text-slate-900 dark:text-slate-100 text-lg mb-2">iClass</h5>
+                <p className="text-sm text-muted-foreground">Giải pháp đa môn</p>
               </div>
             </div>
           </div>

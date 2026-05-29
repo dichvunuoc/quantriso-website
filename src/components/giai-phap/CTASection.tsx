@@ -10,7 +10,7 @@ const CTASection = ({ title, ctaText, background = 'gradient' }: CTASectionProps
   const backgroundClasses = {
     gradient: 'bg-gradient-to-r from-blue-600 to-blue-700',
     blue: 'bg-[#5baaff]',
-    white: 'bg-white border-t border-border'
+    white: 'bg-white dark:bg-slate-950 border-t border-border dark:border-slate-800'
   };
 
   const textColor = background === 'white' ? 'text-foreground' : 'text-white';

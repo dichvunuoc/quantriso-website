@@ -1,5 +1,17 @@
 import { BarChart3, Calculator, FileText, GraduationCap, Lightbulb, Users, ShoppingCart, User, Shield, Settings, Video, Image, Book, Bell } from "lucide-react";
 
+export interface BenefitItem {
+  title: string;
+  description: string;
+  iconName?: string;
+}
+
+export interface UseCaseItem {
+  title: string;
+  description: string;
+  step?: string;
+}
+
 export interface MiniApp {
   id: number;
   name: string;
@@ -12,7 +24,10 @@ export interface MiniApp {
   images: string[];
   buyLink?: string;
   trialLink?: string;
+  benefits?: BenefitItem[];
+  useCases?: UseCaseItem[];
 }
+
 
 export const MINI_APPS: Record<string, MiniApp[]> = {
   localGovernment: [
@@ -300,6 +315,40 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       `,
       images: [],
       trialLink: '/he-sinh-thai/cho-ung-dung/20/demo',
+      benefits: [
+        {
+          title: 'Tốc độ sản xuất vượt trội',
+          description: 'Tiết kiệm lên tới 80% thời gian nghiên cứu và soạn thảo bài viết nhờ động cơ AI thế hệ mới.',
+          iconName: 'Zap'
+        },
+        {
+          title: 'Tối ưu hóa chuẩn SEO',
+          description: 'Tích hợp bộ luật phân tích mật độ từ khóa, liên kết và chấm điểm chuẩn On-page thời gian thực.',
+          iconName: 'Search'
+        },
+        {
+          title: 'Đa dạng kênh truyền thông',
+          description: 'Hỗ trợ đồng thời bài viết Blog dài, nội dung quảng cáo mạng xã hội và kịch bản video ngắn.',
+          iconName: 'Sparkles'
+        }
+      ],
+      useCases: [
+        {
+          step: 'Bước 1: Thiết lập mục tiêu',
+          title: 'Nhập từ khóa & Chủ đề',
+          description: 'Người dùng cung cấp từ khóa chính, lựa chọn đối tượng độc giả và giọng điệu truyền thông (vui vẻ, chuyên nghiệp, khoa học).'
+        },
+        {
+          step: 'Bước 2: AI phác thảo dàn ý',
+          title: 'Duyệt cấu trúc bài viết',
+          description: 'QTS AI phân tích xu hướng tìm kiếm và xây dựng bộ khung đề mục (H2, H3, H4) chuẩn SEO để người dùng phê duyệt trước khi viết.'
+        },
+        {
+          step: 'Bước 3: Tự động hoàn thiện',
+          title: 'Sinh nội dung và xuất bản',
+          description: 'Hệ thống hoàn thành bài viết đầy đủ chỉ trong 30 giây, tự động định dạng markdown chuyên nghiệp sẵn sàng đưa lên website.'
+        }
+      ]
     },
     {
       id: 21,
@@ -319,6 +368,40 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
         6. Bảo mật dữ liệu và phân quyền truy cập theo vai trò doanh nghiệp.
       `,
       images: ["/images/miniapp/SCR-20260411-nruo.png"],
+      benefits: [
+        {
+          title: 'Phản hồi tức thì 24/7',
+          description: 'Trả lời mọi câu hỏi của khách hàng ngay lập tức mà không cần nhân viên trực đêm hay ngoài giờ.',
+          iconName: 'Clock'
+        },
+        {
+          title: 'Tuyệt đối chuẩn xác',
+          description: 'Huấn luyện trực tiếp từ dữ liệu nội bộ được doanh nghiệp phê duyệt, không bị ảnh hưởng bởi thông tin rác.',
+          iconName: 'Shield'
+        },
+        {
+          title: 'Tiết kiệm chi phí vận hành',
+          description: 'Giảm tải đến 70% các yêu cầu hỗ trợ trùng lặp, giải phóng năng lực cho đội ngũ tư vấn chuyên sâu.',
+          iconName: 'Target'
+        }
+      ],
+      useCases: [
+        {
+          step: 'Bước 1: Nạp tri thức doanh nghiệp',
+          title: 'Tải lên dữ liệu huấn luyện',
+          description: 'Doanh nghiệp nạp tệp tài liệu PDF, link website hoặc file Excel bảng giá, tính năng dịch vụ vào hệ thống bảo mật.'
+        },
+        {
+          step: 'Bước 2: Cấu hình cá nhân hóa',
+          title: 'Thiết kế hành vi & Giọng điệu',
+          description: 'Thiết lập tên gọi trợ lý ảo, tính cách (chu đáo, lịch thiệp), phân quyền giải đáp và tích hợp kênh Zalo/Messenger/Webchat.'
+        },
+        {
+          step: 'Bước 3: Vận hành & Giám sát',
+          title: 'Trả lời tự động & Chuyển giao',
+          description: 'AI Agent giải đáp khách hàng thông minh. Trường hợp gặp câu hỏi phức tạp hoặc yêu cầu báo giá, Agent tự chuyển quyền về CSKH thực tế.'
+        }
+      ]
     },
     {
       id: 22,
@@ -339,6 +422,40 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       `,
       images: [],
       trialLink: '/he-sinh-thai/cho-ung-dung/22/assessment',
+      benefits: [
+        {
+          title: 'Đo lường khách quan 100%',
+          description: 'Báo cáo điểm số dựa trên bộ tiêu chí chuẩn hóa công nghệ quốc tế, triệt tiêu mọi cảm nhận chủ quan.',
+          iconName: 'LineChart'
+        },
+        {
+          title: 'Hành động thực tế tức thì',
+          description: 'Nhận lộ trình cải thiện công nghệ 6 tháng được cá nhân hóa hoàn toàn phù hợp với thực trạng hiện hữu.',
+          iconName: 'Target'
+        },
+        {
+          title: 'Đồng bộ hóa đội ngũ',
+          description: 'Giúp ban lãnh đạo và bộ phận công nghệ có chung góc nhìn và sự đồng thuận về kế hoạch chuyển đổi số.',
+          iconName: 'Users'
+        }
+      ],
+      useCases: [
+        {
+          step: 'Bước 1: Khảo sát thực tế',
+          title: 'Hoàn thành bộ câu hỏi',
+          description: 'Đại diện doanh nghiệp điền câu hỏi khảo sát ngắn xoay quanh hạ tầng số, quy trình làm việc và chất lượng nguồn nhân lực.'
+        },
+        {
+          step: 'Bước 2: AI chấm điểm & Phân tích',
+          title: 'Tính toán biểu đồ radar',
+          description: 'Scoring engine phân tích phản hồi, tính toán điểm số cho từng nhóm tiêu chí và phác thảo sơ đồ trưởng thành công nghệ.'
+        },
+        {
+          step: 'Bước 3: Nhận tài liệu chiến lược',
+          title: 'Xuất báo cáo PDF & Lộ trình',
+          description: 'Hệ thống gửi trực tiếp báo cáo chiến lược chi tiết, chỉ rõ 3 lỗ hổng bảo mật/vận hành lớn nhất và đề xuất công cụ khắc phục.'
+        }
+      ]
     },
     {
       id: 23,
@@ -360,6 +477,40 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       `,
       images: [],
       trialLink: '/he-sinh-thai/cho-ung-dung/23/tax-calculator',
+      benefits: [
+        {
+          title: 'Cập nhật pháp luật hiện hành',
+          description: 'Tích hợp các văn bản quy phạm pháp luật, mức thuế suất và trần BHXH mới nhất của Bộ Tài chính Việt Nam.',
+          iconName: 'Shield'
+        },
+        {
+          title: 'Báo cáo chi phí tức thời',
+          description: 'Nhập thông số và nhận ngay kết quả biểu đồ phân tích cơ cấu thuế, quỹ lương trực quan dưới 1 giây.',
+          iconName: 'Zap'
+        },
+        {
+          title: 'Bảo mật dữ liệu tài chính',
+          description: 'Hoạt động hoàn toàn trên trình duyệt người dùng, cam kết không ghi nhận hay lưu trữ thông tin nhạy cảm.',
+          iconName: 'Lock'
+        }
+      ],
+      useCases: [
+        {
+          step: 'Bước 1: Lựa chọn nghiệp vụ',
+          title: 'Chọn loại biểu mẫu tính toán',
+          description: 'Kế toán hoặc nhân sự lựa chọn tác vụ mong muốn: Tính lương Gross/Net, Ước tính thuế TNDN hoặc Khai báo hóa đơn VAT.'
+        },
+        {
+          step: 'Bước 2: Nhập số liệu thô',
+          title: 'Điền thông số tài chính',
+          description: 'Điền các trường dữ liệu cần thiết (Lương cơ bản, số người phụ ước tính, doanh thu chịu thuế, chi phí hợp lý).'
+        },
+        {
+          step: 'Bước 3: Nhận cơ cấu chi phí',
+          title: 'Xuất bảng phân rã chi phí',
+          description: 'Nhận kết quả tính toán chi tiết dưới dạng bảng và biểu đồ cấu trúc tiền lương/thuế, dễ dàng copy xuất sang file Excel.'
+        }
+      ]
     },
     {
       id: 24,
@@ -380,6 +531,40 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       `,
       images: [],
       trialLink: '/he-sinh-thai/cho-ung-dung/24/patent',
+      benefits: [
+        {
+          title: 'Đánh giá tính bảo hộ sơ bộ',
+          description: 'Sử dụng công nghệ AI để rà soát giải pháp kỹ thuật so với kho sáng chế hiện hành để chấm điểm khả thi.',
+          iconName: 'Search'
+        },
+        {
+          title: 'Nháp tài liệu kỹ thuật chuẩn',
+          description: 'Tự động hóa xây dựng kết cấu bản mô tả kỹ thuật (Technical Descriptions) và Yêu cầu bảo hộ theo văn phong pháp chế.',
+          iconName: 'FileText'
+        },
+        {
+          title: 'Tối ưu hóa thời gian R&D',
+          description: 'Giúp nhóm nghiên cứu định vị rõ ràng giá trị độc bản của phát minh, giảm rủi ro trùng lặp ý tưởng đã đăng ký.',
+          iconName: 'Clock'
+        }
+      ],
+      useCases: [
+        {
+          step: 'Bước 1: Mô tả giải pháp',
+          title: 'Cung cấp ý tưởng công nghệ',
+          description: 'Nhà sáng chế trả lời các câu hỏi dẫn dắt của AI về vấn đề kỹ thuật cần giải quyết và giải pháp khắc phục hiện tại.'
+        },
+        {
+          step: 'Bước 2: AI rà soát & Đánh giá',
+          title: 'Đối chiếu và Phân tích tính mới',
+          description: 'AI thực hiện phân tích chuyên sâu giải pháp, đánh giá mức độ sáng tạo và xếp hạng khả năng được cấp bằng Patent (0-100%).'
+        },
+        {
+          step: 'Bước 3: Tạo bản thảo hồ sơ',
+          title: 'Tải về cấu trúc đơn xin cấp phép',
+          description: 'Nhận bộ tài liệu hướng dẫn đăng ký, checklist hồ sơ bắt buộc và bản thảo mô tả kỹ thuật hoàn chỉnh để biên tập thêm.'
+        }
+      ]
     },
     {
       id: 25,
@@ -400,7 +585,41 @@ export const MINI_APPS: Record<string, MiniApp[]> = {
       `,
       images: [],
       trialLink: '/he-sinh-thai/cho-ung-dung/25/onboarding',
-    },
+      benefits: [
+        {
+          title: 'Hòa nhập văn hóa siêu tốc',
+          description: 'Nhân viên mới tự tin tra cứu mọi nội quy, giá trị cốt lõi công ty mà không sợ e ngại hay làm phiền đồng nghiệp.',
+          iconName: 'Sparkles'
+        },
+        {
+          title: 'Cắt giảm 70% khối lượng HR',
+          description: 'Tự động giải đáp toàn bộ thắc mắc phổ biến về kỳ hạn lương, quy chế xin nghỉ phép, quyền lợi BHXH.',
+          iconName: 'Users'
+        },
+        {
+          title: 'Số hóa dữ liệu đào tạo',
+          description: 'Quy chuẩn hóa toàn bộ các tài liệu hướng dẫn nội bộ (SOP) thành cổng tri thức thông minh, tương tác trực tiếp.',
+          iconName: 'BookOpen'
+        }
+      ],
+      useCases: [
+        {
+          step: 'Bước 1: Nạp nội quy & SOP',
+          title: 'Đồng bộ hóa cẩm nang nhân viên',
+          description: 'HR tải lên cẩm nang nhân viên, quy chế đãi ngộ, sơ đồ tổ chức và hướng dẫn thiết lập thiết bị CNTT.'
+        },
+        {
+          step: 'Bước 2: Tiếp đón nhân viên mới',
+          title: 'Kích hoạt tài khoản tương tác',
+          description: 'Trong ngày đầu nhận việc, nhân viên nhận được link chat với Bot để bắt đầu hành trình tự học và hỏi đáp tự do.'
+        },
+        {
+          step: 'Bước 3: Theo dõi & Cập nhật',
+          title: 'Phát hiện lỗ hổng tri thức',
+          description: 'Hệ thống báo cáo các chủ đề được nhân viên quan tâm nhiều nhất, giúp bộ phận nhân sự điều chỉnh và tối ưu quy trình đào tạo kịp thời.'
+        }
+      ]
+    }
   ],
 };
 

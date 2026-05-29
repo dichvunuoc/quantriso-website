@@ -43,7 +43,7 @@ export default function VatCalculator({ variant = 'vat' }: VatCalculatorProps) {
           <div className="space-y-2">
             <Label
               htmlFor={`${variant}-rate`}
-              className="text-sm font-semibold text-gray-700"
+              className="text-sm font-semibold text-gray-700 dark:text-slate-300"
             >
               Thuế suất VAT
             </Label>
@@ -67,7 +67,7 @@ export default function VatCalculator({ variant = 'vat' }: VatCalculatorProps) {
               onChange={(e) => setIncludesVat(e.target.checked)}
               className="h-4 w-4 rounded border-gray-300 text-amber-600 focus:ring-amber-500"
             />
-            <span className="text-sm text-gray-700">Đã gồm VAT?</span>
+            <span className="text-sm text-gray-700 dark:text-slate-300">Đã gồm VAT?</span>
           </label>
         </>
       }

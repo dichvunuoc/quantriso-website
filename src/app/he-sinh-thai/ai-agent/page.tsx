@@ -35,7 +35,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
 
       {/* Hero Section */}
-      <section className="pb-20 pt-[120px] px-4 text-center bg-gradient-to-br from-blue-50 to-indigo-100">
+      <section className="pb-20 pt-[120px] px-4 text-center bg-gradient-to-br from-blue-50 dark:from-slate-950 to-indigo-100 dark:to-slate-900/60">
         <div className="container mx-auto max-w-6xl">
           <Badge className="mb-6 bg-blue-100 text-blue-800 border-blue-200">
             🚀 Ra mắt phiên bản mới với AI tiên tiến
@@ -44,7 +44,7 @@ const Index = () => {
             Khám Phá Sức Mạnh <br />
             Quản Trị Số AI Agent
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-600 dark:text-slate-400 mb-8 max-w-3xl mx-auto leading-relaxed">
             Giải pháp AI tự động hóa toàn diện cho doanh nghiệp hiện đại. Tối ưu hóa quy trình, 
             tăng hiệu quả làm việc và giảm chi phí vận hành với công nghệ trí tuệ nhân tạo tiên tiến nhất.
           </p>
@@ -61,7 +61,7 @@ const Index = () => {
           
           {/* Dashboard Preview */}
           <div className="relative max-w-5xl mx-auto">
-            <div className="bg-white rounded-2xl shadow-2xl border border-blue-100 p-8">
+            <div className="bg-white dark:bg-slate-900/40 rounded-2xl shadow-2xl border border-blue-100 p-8">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Card className="border-blue-100">
                   <CardHeader className="pb-3">
@@ -75,7 +75,7 @@ const Index = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="text-3xl font-bold text-blue-600 mb-2">94.8%</div>
-                    <p className="text-sm text-gray-600">Tăng trưởng so với tháng trước</p>
+                    <p className="text-sm text-gray-600 dark:text-slate-400">Tăng trưởng so với tháng trước</p>
                   </CardContent>
                 </Card>
                 
@@ -91,7 +91,7 @@ const Index = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="text-3xl font-bold text-green-600 mb-2">1,847</div>
-                    <p className="text-sm text-gray-600">Trong 30 ngày qua</p>
+                    <p className="text-sm text-gray-600 dark:text-slate-400">Trong 30 ngày qua</p>
                   </CardContent>
                 </Card>
                 
@@ -107,7 +107,7 @@ const Index = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="text-3xl font-bold text-purple-600 mb-2">1,046</div>
-                    <p className="text-sm text-gray-600">Hoàn thành hôm nay</p>
+                    <p className="text-sm text-gray-600 dark:text-slate-400">Hoàn thành hôm nay</p>
                   </CardContent>
                 </Card>
               </div>
@@ -141,14 +141,14 @@ const Index = () => {
       </section>
 
       {/* AI Capabilities Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-white dark:bg-slate-900/40">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">
+            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-slate-100">
               Khả năng AI vượt trội <br />
               <span className="text-blue-600">cho mọi ngành nghề</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-slate-400 max-w-3xl mx-auto">
               Từ phân tích dữ liệu thông minh đến tự động hóa quy trình phức tạp, 
               AI Agent mang đến sức mạnh tính toán không giới hạn.
             </p>
@@ -163,11 +163,11 @@ const Index = () => {
                 <CardTitle className="text-xl">Chat AI Thông Minh</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 dark:text-slate-400 mb-4">
                   Chatbot AI hiểu ngữ cảnh, trả lời chính xác và học hỏi từ mỗi cuộc hội thoại 
                   để cải thiện trải nghiệm khách hàng.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-slate-400">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
                     Xử lý đa ngôn ngữ
@@ -192,11 +192,11 @@ const Index = () => {
                 <CardTitle className="text-xl">Phân Tích Dữ Liệu AI</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 dark:text-slate-400 mb-4">
                   Phân tích dữ liệu phức tạp trong thời gian thực, tạo báo cáo chi tiết 
                   và đưa ra những insight có giá trị.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-slate-400">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
                     Xử lý Big Data
@@ -221,11 +221,11 @@ const Index = () => {
                 <CardTitle className="text-xl">Tự Động Hóa Quy Trình</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 dark:text-slate-400 mb-4">
                   Tự động hóa các tác vụ phức tạp, từ xử lý đơn hàng đến quản lý 
                   dự án với độ chính xác tuyệt đối.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-slate-400">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
                     Workflow thông minh
@@ -250,11 +250,11 @@ const Index = () => {
                 <CardTitle className="text-xl">Bảo Mật Thông Minh</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 dark:text-slate-400 mb-4">
                   Hệ thống bảo mật AI phát hiện và ngăn chặn các mối đe dọa 
                   trước khi chúng gây tổn hại.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-slate-400">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
                     Phát hiện bất thường
@@ -279,11 +279,11 @@ const Index = () => {
                 <CardTitle className="text-xl">Dự Báo Kinh Doanh</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 dark:text-slate-400 mb-4">
                   AI dự đoán xu hướng thị trường, hành vi khách hàng và cơ hội 
                   kinh doanh với độ chính xác cao.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-slate-400">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
                     Mô hình dự báo
@@ -308,11 +308,11 @@ const Index = () => {
                 <CardTitle className="text-xl">Quản Lý Nhân Sự AI</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 dark:text-slate-400 mb-4">
                   Tự động hóa quy trình HR từ tuyển dụng, đánh giá hiệu suất 
                   đến phát triển nhân tài.
                 </p>
-                <ul className="space-y-2 text-sm text-gray-600">
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-slate-400">
                   <li className="flex items-center">
                     <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
                     Tuyển dụng thông minh
@@ -333,14 +333,14 @@ const Index = () => {
       </section>
 
       {/* Integration Section */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section className="py-20 px-4 bg-gray-50 dark:bg-slate-950">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">
+            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-slate-100">
               Tích hợp với <br />
               <span className="text-blue-600">hệ thống hiện tại</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-slate-400 max-w-2xl mx-auto">
               Kết nối dễ dàng với các ứng dụng và dịch vụ bạn đang sử dụng
             </p>
           </div>
@@ -361,10 +361,10 @@ const Index = () => {
               { name: "Figma", icon: Layers }
             ].map((integration, index) => (
               <div key={index} className="flex flex-col items-center p-4 hover:scale-105 transition-transform">
-                <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mb-3 border border-gray-200">
-                  <integration.icon className="w-8 h-8 text-gray-600" />
+                <div className="w-16 h-16 bg-white dark:bg-slate-900/40 rounded-xl shadow-md flex items-center justify-center mb-3 border border-gray-200 dark:border-slate-800/60">
+                  <integration.icon className="w-8 h-8 text-gray-600 dark:text-slate-400" />
                 </div>
-                <span className="text-sm text-gray-600 font-medium">{integration.name}</span>
+                <span className="text-sm text-gray-600 dark:text-slate-400 font-medium">{integration.name}</span>
               </div>
             ))}
           </div>
@@ -372,14 +372,14 @@ const Index = () => {
       </section>
 
       {/* Use Cases Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-white dark:bg-slate-900/40">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">
+            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-slate-100">
               Ứng dụng thực tế <br />
               <span className="text-blue-600">trong các ngành nghề</span>
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-600 dark:text-slate-400">
               Khám phá cách AI Agent đang thay đổi cách làm việc
             </p>
           </div>
@@ -393,7 +393,7 @@ const Index = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3 text-gray-600">
+                <ul className="space-y-3 text-gray-600 dark:text-slate-400">
                   <li className="flex items-start">
                     <ChevronRight className="w-4 h-4 text-blue-600 mr-2 mt-1" />
                     Chatbot tư vấn sản phẩm 24/7
@@ -422,7 +422,7 @@ const Index = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3 text-gray-600">
+                <ul className="space-y-3 text-gray-600 dark:text-slate-400">
                   <li className="flex items-start">
                     <ChevronRight className="w-4 h-4 text-green-600 mr-2 mt-1" />
                     Phát hiện gian lận tự động
@@ -451,7 +451,7 @@ const Index = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3 text-gray-600">
+                <ul className="space-y-3 text-gray-600 dark:text-slate-400">
                   <li className="flex items-start">
                     <ChevronRight className="w-4 h-4 text-purple-600 mr-2 mt-1" />
                     Chẩn đoán hỗ trợ AI
@@ -476,25 +476,25 @@ const Index = () => {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 px-4 bg-gradient-to-br from-blue-50 to-indigo-100">
+      <section className="py-20 px-4 bg-gradient-to-br from-blue-50 dark:from-slate-950 to-indigo-100 dark:to-slate-900/60">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">Bảng Giá Linh Hoạt</h2>
-            <p className="text-xl text-gray-600">
+            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-slate-100">Bảng Giá Linh Hoạt</h2>
+            <p className="text-xl text-gray-600 dark:text-slate-400">
               Lựa chọn gói dịch vụ phù hợp với quy mô và nhu cầu doanh nghiệp
             </p>
             <div className="flex justify-center mt-8">
-              <div className="bg-white rounded-lg p-1 border border-gray-200">
+              <div className="bg-white dark:bg-slate-900/40 rounded-lg p-1 border border-gray-200 dark:border-slate-800/60">
                 <div className="flex">
                   <button className="px-6 py-2 rounded-md bg-blue-600 text-white font-medium">Hàng tháng</button>
-                  <button className="px-6 py-2 rounded-md text-gray-600 font-medium">Hàng năm (Tiết kiệm 20%)</button>
+                  <button className="px-6 py-2 rounded-md text-gray-600 dark:text-slate-400 font-medium">Hàng năm (Tiết kiệm 20%)</button>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <Card className="relative p-8 bg-white">
+            <Card className="relative p-8 bg-white dark:bg-slate-900/40">
               <CardHeader className="text-center pb-6">
                 <CardTitle className="text-2xl font-bold">Khởi Đầu</CardTitle>
                 <div className="text-5xl font-bold text-blue-600 mt-4">
@@ -529,7 +529,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="relative p-8 bg-white border-2 border-blue-600 shadow-xl">
+            <Card className="relative p-8 bg-white dark:bg-slate-900/40 border-2 border-blue-600 shadow-xl">
               <Badge className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-4 py-1 text-sm">
                 Phổ biến nhất
               </Badge>
@@ -575,7 +575,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="relative p-8 bg-white">
+            <Card className="relative p-8 bg-white dark:bg-slate-900/40">
               <CardHeader className="text-center pb-6">
                 <CardTitle className="text-2xl font-bold">Doanh Nghiệp</CardTitle>
                 <div className="text-5xl font-bold text-blue-600 mt-4">
@@ -622,11 +622,11 @@ const Index = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-white dark:bg-slate-900/40">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">Khách Hàng Đánh Giá</h2>
-            <p className="text-xl text-gray-600">
+            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-slate-100">Khách Hàng Đánh Giá</h2>
+            <p className="text-xl text-gray-600 dark:text-slate-400">
               Những câu chuyện thành công từ cộng đồng người dùng
             </p>
           </div>
@@ -639,7 +639,7 @@ const Index = () => {
                     <Star key={i} className="w-5 h-5 text-yellow-500 fill-current" />
                   ))}
                 </div>
-                <p className="text-gray-600 mb-6 text-lg leading-relaxed">
+                <p className="text-gray-600 dark:text-slate-400 mb-6 text-lg leading-relaxed">
                   Quản trị số AI đã thay đổi hoàn toàn cách chúng tôi vận hành. Hiệu quả tăng 400%, 
                   chi phí giảm 60%. Đội ngũ giờ tập trung vào công việc sáng tạo hơn.
                 </p>
@@ -649,7 +649,7 @@ const Index = () => {
                   </div>
                   <div>
                     <div className="font-semibold text-lg">Nguyễn Minh Đức</div>
-                    <div className="text-gray-600">CEO, TechViet Solutions</div>
+                    <div className="text-gray-600 dark:text-slate-400">CEO, TechViet Solutions</div>
                   </div>
                 </div>
               </CardContent>
@@ -662,7 +662,7 @@ const Index = () => {
                     <Star key={i} className="w-5 h-5 text-yellow-500 fill-current" />
                   ))}
                 </div>
-                <p className="text-gray-600 mb-6 text-lg leading-relaxed">
+                <p className="text-gray-600 dark:text-slate-400 mb-6 text-lg leading-relaxed">
                   AI Agent của Quản trị số hiểu rõ khách hàng Việt Nam. Tỷ lệ hài lòng của khách hàng 
                   tăng từ 78% lên 96% chỉ sau 3 tháng triển khai.
                 </p>
@@ -672,7 +672,7 @@ const Index = () => {
                   </div>
                   <div>
                     <div className="font-semibold text-lg">Lê Thị Hương</div>
-                    <div className="text-gray-600">Giám đốc, VietShop Online</div>
+                    <div className="text-gray-600 dark:text-slate-400">Giám đốc, VietShop Online</div>
                   </div>
                 </div>
               </CardContent>
@@ -685,7 +685,7 @@ const Index = () => {
                     <Star key={i} className="w-5 h-5 text-yellow-500 fill-current" />
                   ))}
                 </div>
-                <p className="text-gray-600 mb-6 text-lg leading-relaxed">
+                <p className="text-gray-600 dark:text-slate-400 mb-6 text-lg leading-relaxed">
                   Từ startup 10 người đến công ty 500+ nhân viên, Quản trị số AI luôn đồng hành. 
                   Khả năng mở rộng không giới hạn với chi phí hợp lý.
                 </p>
@@ -695,7 +695,7 @@ const Index = () => {
                   </div>
                   <div>
                     <div className="font-semibold text-lg">Phạm Văn Cường</div>
-                    <div className="text-gray-600">CTO, FinTech Vietnam</div>
+                    <div className="text-gray-600 dark:text-slate-400">CTO, FinTech Vietnam</div>
                   </div>
                 </div>
               </CardContent>
@@ -705,11 +705,11 @@ const Index = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section className="py-20 px-4 bg-gray-50 dark:bg-slate-950">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">Câu Hỏi Thường Gặp</h2>
-            <p className="text-xl text-gray-600">
+            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-slate-100">Câu Hỏi Thường Gặp</h2>
+            <p className="text-xl text-gray-600 dark:text-slate-400">
               Giải đáp những thắc mắc phổ biến về Quản trị số AI
             </p>
           </div>
@@ -739,8 +739,8 @@ const Index = () => {
             ].map((faq, index) => (
               <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                 <CardContent className="pt-2">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{faq.question}</h3>
-                  <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100 mb-3">{faq.question}</h3>
+                  <p className="text-gray-600 dark:text-slate-400 leading-relaxed">{faq.answer}</p>
                 </CardContent>
               </Card>
             ))}
@@ -760,11 +760,11 @@ const Index = () => {
             Bắt đầu miễn phí ngay hôm nay, không cần thẻ tín dụng.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 text-lg px-8 py-4">
+            <Button size="lg" className="bg-white dark:bg-slate-900/40 text-blue-600 hover:bg-blue-50 text-lg px-8 py-4">
               Dùng thử miễn phí
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-4">
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white dark:bg-slate-900/40/10 text-lg px-8 py-4">
               Đặt lịch tư vấn
             </Button>
           </div>

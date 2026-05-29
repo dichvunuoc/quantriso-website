@@ -164,7 +164,7 @@ const Government = () => {
       />
 
       {/* Mobile App Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-white">
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-white dark:from-slate-950 dark:to-slate-900/40">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 flex flex-col items-center justify-center w-full">
@@ -194,7 +194,7 @@ const Government = () => {
                     title={feature.title}
                     description={feature.description}
                     hover={false}
-                    className="bg-white/50"
+                    className="bg-white/50 dark:bg-slate-900/50 border border-slate-100/50 dark:border-slate-800/40"
                   />
                 ))}
               </div>
@@ -242,7 +242,7 @@ const Government = () => {
       </section>
 
       {/* AI Solutions Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-white">
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-white dark:from-slate-950 dark:to-slate-900/40">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-foreground">

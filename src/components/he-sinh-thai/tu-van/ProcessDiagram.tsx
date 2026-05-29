@@ -9,22 +9,21 @@ const ProcessDiagram = () => {
   ];
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 bg-white dark:bg-slate-950 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">
             Quy trình tư vấn
           </h2>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-gray-600 dark:text-slate-400">
             Phương pháp tiếp cận có hệ thống với sự kết hợp giữa chuẩn quốc tế và thực tiễn Việt Nam
           </p>
         </div>
 
         <div className="relative">
-          {/* Circular diagram */}
           <div className="w-80 h-80 mx-auto relative">
             {processes.map((process, index) => {
-              const angle = (index * 72) - 90; // 72 degrees apart, starting from top
+              const angle = (index * 72) - 90;
               const radian = (angle * Math.PI) / 180;
               const radius = 120;
               const x = Math.cos(radian) * radius;
@@ -47,21 +46,19 @@ const ProcessDiagram = () => {
               );
             })}
             
-            {/* Center circle */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center text-white font-bold text-xs">
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gray-800 dark:bg-slate-700 rounded-full flex items-center justify-center text-white font-bold text-xs">
               QTS
             </div>
           </div>
 
-          {/* Process descriptions */}
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-12">
             {processes.map((process, index) => (
               <div key={index} className="text-center">
                 <div className={`w-12 h-12 ${process.color} rounded-full mx-auto mb-2 flex items-center justify-center text-white font-bold`}>
                   {process.step}
                 </div>
-                <h4 className="font-semibold text-gray-900">{process.title}</h4>
-                <p className="text-sm text-gray-600">{process.description}</p>
+                <h4 className="font-semibold text-gray-900 dark:text-slate-100">{process.title}</h4>
+                <p className="text-sm text-gray-600 dark:text-slate-400">{process.description}</p>
               </div>
             ))}
           </div>

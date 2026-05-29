@@ -14,8 +14,8 @@ export default function OnboardingPage({
 
   if (id !== '25') {
     return (
-      <div className="min-h-screen bg-gray-50 pt-header py-12 px-4 text-center">
-        <h2 className="text-2xl font-bold text-gray-800">
+      <div className="min-h-screen bg-gray-50 dark:bg-slate-950 pt-header py-12 px-4 text-center transition-colors duration-300">
+        <h2 className="text-2xl font-bold text-gray-800 dark:text-slate-100">
           Trợ lý Onboarding không khả dụng cho ứng dụng này.
         </h2>
         <Button variant="brand" className="mt-4" asChild>

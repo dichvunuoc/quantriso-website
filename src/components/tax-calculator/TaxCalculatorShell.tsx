@@ -36,20 +36,19 @@ export default function TaxCalculatorShell() {
       subtitle="Công cụ tính nhanh — tham khảo, không thay tư vấn thuế chuyên nghiệp"
       maxWidth="6xl"
       scrollKey={activeTab}
-      contentClassName="p-0"
       belowHeader={
-        <div className="border-b border-gray-200 overflow-x-auto">
-          <div className="flex min-w-max px-2">
+        <div className="border-b border-slate-150 dark:border-slate-800 overflow-x-auto bg-slate-50/50 dark:bg-slate-900/20">
+          <div className="flex min-w-max px-4 py-2.5 gap-1.5">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  'px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap transition-colors',
+                  'px-4 py-2 text-sm font-bold rounded-xl whitespace-nowrap transition-all duration-250 cursor-pointer',
                   activeTab === tab.id
-                    ? `border-amber-500 ${accent.text}`
-                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                    ? 'bg-amber-500 dark:bg-amber-600 text-white shadow-sm shadow-amber-500/20'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-slate-800/40'
                 )}
               >
                 {tab.label}

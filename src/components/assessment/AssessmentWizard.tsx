@@ -152,7 +152,7 @@ export default function AssessmentWizard() {
       progress={showProgress ? progress : undefined}
       footer={
         step !== 'loading' && step !== 'results' ? (
-          <div className="px-6 md:px-8 pb-6 flex justify-between gap-4 border-t border-gray-100 pt-4">
+          <div className="px-6 md:px-8 pb-6 flex justify-between gap-4 border-t border-gray-100 dark:border-slate-800/60 pt-4">
             {canGoBack ? (
               <Button variant="outline" onClick={handleBack}>
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -183,10 +183,10 @@ export default function AssessmentWizard() {
             >
               <BarChart3 className={`w-10 h-10 ${accent.icon}`} />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-2">
               Khám phá mức trưởng thành số của doanh nghiệp bạn
             </h2>
-            <p className="text-gray-600 max-w-lg mx-auto">
+            <p className="text-gray-600 dark:text-slate-400 max-w-lg mx-auto">
               Bài đánh giá miễn phí gồm 22 câu hỏi chia thành 5 nhóm tiêu chí.
               Nhận điểm số, biểu đồ radar, roadmap 6 tháng và báo cáo PDF chi tiết.
             </p>
@@ -196,10 +196,10 @@ export default function AssessmentWizard() {
             {ASSESSMENT_CATEGORIES.map((cat) => (
               <div
                 key={cat.id}
-                className="text-center p-4 bg-gray-50 rounded-xl border border-gray-100"
+                className="text-center p-4 bg-gray-50 dark:bg-slate-900/40 rounded-xl border border-gray-100 dark:border-slate-800/60"
               >
-                <p className="text-sm font-semibold text-gray-800">{cat.label}</p>
-                <p className="text-xs text-gray-500 mt-1">{cat.description}</p>
+                <p className="text-sm font-semibold text-gray-800 dark:text-slate-200">{cat.label}</p>
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{cat.description}</p>
               </div>
             ))}
           </div>
@@ -248,8 +248,8 @@ export default function AssessmentWizard() {
       {step === 'loading' && (
         <div className="py-20 text-center space-y-4">
           <Loader2 className={`w-12 h-12 animate-spin ${accent.icon} mx-auto`} />
-          <p className="font-medium text-gray-700">Đang phân tích kết quả...</p>
-          <p className="text-sm text-gray-500">
+          <p className="font-medium text-gray-700 dark:text-slate-300">Đang phân tích kết quả...</p>
+          <p className="text-sm text-gray-500 dark:text-slate-400">
             Đang phân tích và tính điểm, AI đang viết tóm tắt điều hành
           </p>
         </div>
@@ -265,7 +265,7 @@ export default function AssessmentWizard() {
       )}
 
       {error && (
-        <div className="mt-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg border border-red-100">
+        <div className="mt-4 p-3 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-sm rounded-lg border border-red-100 dark:border-red-900/40">
           {error}
         </div>
       )}

@@ -62,7 +62,7 @@ export default function AppToolShell({
       ref={rootRef}
       style={{ scrollMarginTop: 'var(--header-height)' }}
       className={cn(
-        'min-h-screen bg-gray-50 flex justify-center py-8 px-4 pt-header',
+        'min-h-screen bg-gray-50 dark:bg-slate-950 flex justify-center py-8 px-4 pt-header transition-colors duration-300',
         className
       )}
     >
@@ -73,7 +73,7 @@ export default function AppToolShell({
           fixedHeight && 'h-[calc(100vh-120px)] max-h-[800px]'
         )}
       >
-        <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden flex flex-col flex-1 min-h-0">
+        <div className="bg-white dark:bg-slate-900/80 rounded-xl shadow-lg border border-gray-200 dark:border-slate-800/60 overflow-hidden flex flex-col flex-1 min-h-0 transition-colors duration-300">
           <div
             className={cn(
               accent.headerGradient,

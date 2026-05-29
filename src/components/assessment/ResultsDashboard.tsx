@@ -55,7 +55,7 @@ export default function ResultsDashboard({
         <SectionCard className="p-0">
           <div className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <p className="font-semibold text-gray-900">So sánh benchmark ngành</p>
+            <p className="font-semibold text-gray-900 dark:text-slate-100">So sánh benchmark ngành</p>
             <div className="flex items-center gap-1 text-sm">
               {scoring.benchmark.delta >= 0 ? (
                 <>
@@ -72,12 +72,12 @@ export default function ResultsDashboard({
           </div>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Điểm của bạn</span>
+              <span className="text-gray-600 dark:text-slate-400">Điểm của bạn</span>
               <span className="font-semibold">{scoring.overallScore}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Trung bình ngành</span>
-              <span className="font-semibold text-gray-500">{scoring.benchmark.industryAverage}</span>
+              <span className="text-gray-600 dark:text-slate-400">Trung bình ngành</span>
+              <span className="font-semibold text-gray-500 dark:text-slate-400">{scoring.benchmark.industryAverage}</span>
             </div>
           </div>
           <div className="mt-6">
@@ -95,10 +95,10 @@ export default function ResultsDashboard({
         {scoring.categoryScores.map((cs) => (
           <div
             key={cs.category}
-            className="bg-white border border-gray-200 rounded-xl p-4 text-center"
+            className="bg-white dark:bg-slate-900/40 border border-gray-200 dark:border-slate-800/60 rounded-xl p-4 text-center"
           >
             <p className={`text-2xl font-bold ${accent.text}`}>{cs.score}</p>
-            <p className="text-xs text-gray-500 mt-1 leading-tight">{cs.label}</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 leading-tight">{cs.label}</p>
           </div>
         ))}
       </div>
@@ -107,28 +107,28 @@ export default function ResultsDashboard({
         title="Tóm tắt điều hành"
         icon={<Sparkles className={`w-5 h-5 ${accent.icon}`} />}
       >
-        <p className="text-gray-700 leading-relaxed whitespace-pre-line -mt-2">
+        <p className="text-gray-700 dark:text-slate-300 leading-relaxed whitespace-pre-line -mt-2">
           {analysis.executiveSummary}
         </p>
       </SectionCard>
 
       {/* Weaknesses */}
-      <div className="bg-red-50 border border-red-100 rounded-2xl p-6">
-        <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2 mb-4">
+      <div className="bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/40 rounded-2xl p-6">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-slate-100 flex items-center gap-2 mb-4">
           <AlertTriangle className="w-5 h-5 text-red-500" />
           3 điểm yếu chính
         </h3>
         <div className="space-y-4">
           {analysis.topWeaknesses.map((w, i) => (
-            <div key={i} className="bg-white rounded-xl p-4 border border-red-100">
+            <div key={i} className="bg-white dark:bg-slate-900/60 rounded-xl p-4 border border-red-100 dark:border-red-900/30">
               <div className="flex items-center gap-2 mb-2">
                 <span className="bg-red-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">
                   {i + 1}
                 </span>
-                <span className="font-semibold text-gray-900">{w.area}</span>
+                <span className="font-semibold text-gray-900 dark:text-slate-100">{w.area}</span>
               </div>
-              <p className="text-sm text-gray-600 mb-1">{w.description}</p>
-              <p className="text-xs text-red-600">{w.impact}</p>
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-1">{w.description}</p>
+              <p className="text-xs text-red-600 dark:text-red-400">{w.impact}</p>
             </div>
           ))}
         </div>
@@ -150,7 +150,7 @@ export default function ResultsDashboard({
             ))}
           </div>
           <Link href="/contact">
-            <Button className="mt-4 bg-white text-blue-700 hover:bg-blue-50">
+            <Button className="mt-4 bg-white text-blue-700 hover:bg-blue-50 dark:bg-slate-100 dark:text-blue-800 dark:hover:bg-white">
               Đặt lịch tư vấn miễn phí
             </Button>
           </Link>
@@ -159,7 +159,7 @@ export default function ResultsDashboard({
 
       <EmailReportForm assessmentId={assessmentId} />
 
-      <p className="text-center text-xs text-gray-400">
+      <p className="text-center text-xs text-gray-400 dark:text-slate-500">
         Báo cáo cho {companyName} — QUANTRISO AI Assessment
       </p>
     </div>

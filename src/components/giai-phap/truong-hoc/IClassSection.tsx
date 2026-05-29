@@ -63,7 +63,7 @@ const IClassSection = () => {
   ];
 
   return (
-  <section id="iclass" className="py-20 bg-[#ffffff]">
+    <section id="iclass" className="py-20 bg-background border-t border-slate-100 dark:border-slate-800/80">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Right Column - Image (appears first on mobile) */}
@@ -80,13 +80,13 @@ const IClassSection = () => {
                   {/* Interactive features showcase */}
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-[#ffffffcc] backdrop-blur-sm rounded-lg p-3">
+                      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-800/40 rounded-lg p-3">
                         <div className="flex items-center space-x-2">
-                          <Camera className="w-4 h-4 text-[#233a5e]" />
-                          <span className="text-sm font-medium text-[#233a5e]">AI Điểm danh</span>
+                          <Camera className="w-4 h-4 text-[#1ca7ec] dark:text-[#ff9c3a]" />
+                          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">AI Điểm danh</span>
                         </div>
                       </div>
-                      <div className="bg-[#ffffffcc] backdrop-blur-sm rounded-lg p-3">
+                      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-800/40 rounded-lg p-3">
                         <div className="flex items-center space-x-2">
                           <Bot className="w-4 h-4 text-[#ff9c3a]" />
                           <span className="text-sm font-medium text-[#ff9c3a]">AI Trợ giảng</span>
@@ -106,14 +106,14 @@ const IClassSection = () => {
           {/* Left Column - Content */}
           <div className="space-y-8 order-1 lg:order-2 animate-slide-in-right">
             <div className="space-y-4">
-              <Badge variant="default" className="bg-[#233a5e] text-[#fafafa]">
+              <Badge variant="default" className="bg-[#233a5e] dark:bg-[#ff9c3a] text-white">
                 Giải pháp đa môn học
               </Badge>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#233a5e]">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100">
                 iClass - Hệ thống{" "}
-                <span className="text-[#233a5e]">lớp học thông minh tổng hợp</span>
+                <span className="text-[#1ca7ec] dark:text-[#ff9c3a]">lớp học thông minh tổng hợp</span>
               </h2>
-              <p className="text-xl text-[#7a8599] leading-relaxed">
+              <p className="text-xl text-muted-foreground leading-relaxed">
                 Giải pháp toàn diện cho tất cả các môn học với AI và công nghệ hiện đại nhất.
               </p>
             </div>
@@ -123,19 +123,19 @@ const IClassSection = () => {
               {features.map((feature, index) => (
                 <div 
                   key={feature.title}
-                  className="flex items-start space-x-3 p-4 bg-[#f3f6fa] rounded-lg border border-[#e6eaf3] hover:shadow-[0_4px_20px_-2px_#233a5e1a] hover:bg-[#ffffff] transition-all duration-300 animate-fade-in"
+                  className="flex items-start space-x-3 p-4 bg-[#f3f6fa] dark:bg-slate-900/40 border border-[#e6eaf3] dark:border-slate-800/60 rounded-lg hover:shadow-[0_4px_20px_-2px_#233a5e1a] hover:bg-[#ffffff] dark:hover:bg-slate-900/80 transition-all duration-300 animate-fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className="flex-shrink-0">
-                    <div className="w-10 h-10 bg-[#233a5e1a] rounded-lg flex items-center justify-center">
-                      <feature.icon className="w-5 h-5 text-[#233a5e]" />
+                    <div className="w-10 h-10 bg-[#233a5e1a] dark:bg-sky-500/10 rounded-lg flex items-center justify-center">
+                      <feature.icon className="w-5 h-5 text-[#233a5e] dark:text-[#ff9c3a]" />
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-[#233a5e] text-sm mb-1">
+                    <h4 className="font-semibold text-slate-900 dark:text-slate-100 text-sm mb-1">
                       {feature.title}
                     </h4>
-                    <p className="text-[#7a8599] text-xs leading-relaxed">
+                    <p className="text-muted-foreground text-xs leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
